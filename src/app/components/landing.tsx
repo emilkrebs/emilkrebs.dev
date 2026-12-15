@@ -4,6 +4,7 @@ import { Analytics } from "./analytics";
 import { JsonLd } from "./json-ld";
 import { ProjectCard } from "./project-card";
 import { RouteLocaleSwitcher } from "./route-locale-switcher";
+import { SmartLink } from "./smart-link";
 import { Tag } from "./tag";
 import { TokenMark } from "./token-mark";
 import { WeChatLink } from "./wechat-link";
@@ -249,6 +250,25 @@ function SectionHeading({ id, children }: { id?: string; children: string }) {
     );
 }
 
+const PROOF_LINK = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/;
+const PROOF_LINK_CLASS =
+    "underline decoration-hairline underline-offset-4 hover:text-signal hover:decoration-signal transition-colors duration-150 [overflow-wrap:anywhere]";
+
+/** A proof line; one inline markdown link becomes an anchor, the rest stays text. */
+function Proof({ text }: { text: string }) {
+    const parts = text.split(PROOF_LINK);
+    if (parts.length < 4) return <>{text}</>;
+    return (
+        <>
+            {parts[0]}
+            <SmartLink href={parts[2]} className={PROOF_LINK_CLASS}>
+                {parts[1]}
+            </SmartLink>
+            {parts[3]}
+        </>
+    );
+}
+
 function WhatIDo({ t }: { t: LandingCopy }) {
     return (
         <section className="mx-auto max-w-280 px-6 py-16 md:py-24 border-t border-hairline">
@@ -264,7 +284,7 @@ function WhatIDo({ t }: { t: LandingCopy }) {
                             {strength.title}
                         </h3>
                         <p className="md:col-span-8 text-base md:text-lg leading-relaxed text-ink/85 max-w-[52ch]">
-                            {strength.proof}
+                            <Proof text={strength.proof} />
                         </p>
                     </div>
                 ))}
