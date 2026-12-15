@@ -16,10 +16,10 @@
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
-    "@next/mdx": "^16.4.5",
+    "@next/mdx": "^16.5.1",
     "@tailwindcss/postcss": "^4.3.5",
     "github-slugger": "^2.0.0",
-    "next": "16.4.5",
+    "next": "16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
@@ -28,20 +28,20 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@next/eslint-plugin-next": "^16.4.5",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@next/eslint-plugin-next": "^16.5.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "autoprefixer": "^10.6.2",
-    "eslint": "^10.14.0",
-    "eslint-config-prettier": "^10.1.8",
+    "autoprefixer": "^10.7.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.14.0",
-    "postcss": "^8.5.32",
-    "sharp": "^0.35.5",
+    "globals": "^17.15.0",
+    "postcss": "^8.5.35",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "6.0.3",
-    "typescript-eslint": "^8.72.1"
+    "typescript-eslint": "^8.76.0"
   },
   "workspaces": [
     "playground"
