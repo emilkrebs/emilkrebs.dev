@@ -1,4 +1,4 @@
-<!-- vendored from emilkrebs/med-research-mcp@1d4e0ceecfd9c351ac7b16fd53e16355141c449b README.zh-CN.md; regenerate with scripts/sync-project.mjs, do not edit -->
+<!-- vendored from emilkrebs/med-research-mcp@2fb134fa3317fa57d0c6cbb57074091cd3de3000 README.zh-CN.md; regenerate with scripts/sync-project.mjs, do not edit -->
 <p align="center">
   <img src="https://raw.githubusercontent.com/emilkrebs/med-research-mcp/main/mcpb/icon.png" alt="med-research-mcp 图标" width="120" height="120">
 </p>
@@ -20,6 +20,7 @@
 </p>
 
 <p align="center">
+  <a href="https://emilkrebs.dev/zh/med-research-mcp/">官网</a> ·
   <a href="#安装">安装</a> ·
   <a href="#配置">配置</a> ·
   <a href="#工具">工具</a> ·

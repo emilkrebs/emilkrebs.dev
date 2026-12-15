@@ -1,4 +1,4 @@
-<!-- vendored from emilkrebs/med-research-mcp@1d4e0ceecfd9c351ac7b16fd53e16355141c449b README.md; regenerate with scripts/sync-project.mjs, do not edit -->
+<!-- vendored from emilkrebs/med-research-mcp@2fb134fa3317fa57d0c6cbb57074091cd3de3000 README.md; regenerate with scripts/sync-project.mjs, do not edit -->
 <p align="center">
   <img src="https://raw.githubusercontent.com/emilkrebs/med-research-mcp/main/mcpb/icon.png" alt="med-research-mcp icon" width="120" height="120">
 </p>
@@ -19,6 +19,7 @@
 </p>
 
 <p align="center">
+  <a href="https://emilkrebs.dev/med-research-mcp/">Website</a> ·
   <a href="#install">Install</a> ·
   <a href="#configuration">Configuration</a> ·
   <a href="#tools">Tools</a> ·
