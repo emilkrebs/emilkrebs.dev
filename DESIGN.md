@@ -117,7 +117,7 @@ English is the default and fallback language at `/`. zh-CN variants of the landi
 
 ### Chinese ornamental layer (retired)
 
-The generated paper, cloud, meander, crackle and stone textures were a proposal tuned to the paper palette of an earlier design (the Spec Sheet). They were retired with it on 2026-12-23. The tiles still sit unused in `src/app/zh-textures/`; the CSS that applied them is in the git history of `globals.css`.
+The generated paper, cloud, meander, crackle and stone textures were a proposal tuned to the paper palette of an earlier design (the Spec Sheet). They were retired with it on 2026-12-23. The tiles (`src/app/zh-textures/`) and the CSS that applied them (`globals.css`) are in the git history.
 
 **Language switcher:** a bordered tag in the nav (hairline border, ink-soft, hover ink) so it reads as an action distinct from nav links. On the Chinese pages (`/zh/`, `/zh/story/`) it is always visible, labeled EN, and returns to the English counterpart (`/zh/` to `/`, `/zh/story/` to `/story/`, where it sits at the right end of the back header) — a Chinese reader should always have a way back. On the English pages it switches forward to zh (labeled 中文), but stays hidden by default: showing it to every English visitor regardless of whether they read Chinese would read as noise, or confuse readers into thinking the page has a Chinese-only feature. It only reveals itself (`data-zh-reader` on `<html>`, read by the `zh-reader:` variant) to a visitor whose browser's current primary language is Chinese — the same, purely live check the auto-redirect above uses, so the switcher only ever appears to people who can use it.
 
