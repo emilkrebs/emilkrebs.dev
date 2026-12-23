@@ -52,37 +52,37 @@ export function parseSkill(content: string): { description: string; body: string
 }
 
 /** The document link style, shared with the authored record copy on /healthstack. */
-export const LINK_CLASS = "underline decoration-hairline underline-offset-4 hover:text-signal hover:decoration-signal transition-colors duration-150 [overflow-wrap:anywhere]";
+export const LINK_CLASS = "squiggle [overflow-wrap:anywhere]";
 
 /** Shared by both documents; the plugin decides what survives and how. */
 const components = {
     h2: ({ children, id }: { children?: React.ReactNode; id?: string }) => (
-        <h2 id={id} className="mt-10 mb-4 text-2xl md:text-3xl font-semibold tracking-tight leading-snug">{children}</h2>
+        <h2 id={id} className="display mt-14 mb-4 text-4xl md:text-5xl">{children}</h2>
     ),
     h3: ({ children, id }: { children?: React.ReactNode; id?: string }) => (
-        <h3 id={id} className="mt-8 mb-3 text-xl md:text-2xl font-semibold tracking-tight leading-snug">{children}</h3>
+        <h3 id={id} className="mt-9 mb-3 text-2xl font-bold leading-snug">{children}</h3>
     ),
     h4: ({ children, id }: { children?: React.ReactNode; id?: string }) => (
-        <h4 id={id} className="mt-6 mb-2 text-lg md:text-xl font-semibold tracking-tight">{children}</h4>
+        <h4 id={id} className="mt-6 mb-2 text-xl font-bold">{children}</h4>
     ),
     h5: ({ children, id }: { children?: React.ReactNode; id?: string }) => (
-        <h5 id={id} className="mt-4 mb-2 text-base font-semibold">{children}</h5>
+        <h5 id={id} className="mt-4 mb-2 text-base font-bold">{children}</h5>
     ),
     h6: ({ children, id }: { children?: React.ReactNode; id?: string }) => (
-        <h6 id={id} className="mt-4 mb-2 text-base font-semibold text-ink/85">{children}</h6>
+        <h6 id={id} className="mt-4 mb-2 text-base font-bold text-ink/85">{children}</h6>
     ),
     p: ({ children, className }: { children?: React.ReactNode; className?: string }) => {
         if (className?.includes("readme-contents")) {
             return (
-                <p className="mb-6 flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">
+                <p className="mb-6 flex flex-wrap gap-x-2 gap-y-1 text-base text-ink-soft">
                     {children}
                 </p>
             );
         }
         if (className?.includes("readme-alert-label")) {
             return (
-                <p className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-ink">
-                    <span className="size-1.5 bg-signal" aria-hidden="true" />
+                <p className="mb-2 flex items-center gap-2 font-bold">
+                    <span className="size-2 bg-crab" aria-hidden="true" />
                     {children}
                 </p>
             );
@@ -99,18 +99,18 @@ const components = {
         <ol className={`pl-6 mb-4 list-decimal space-y-1 ${PROSE_MEASURE}`}>{children}</ol>
     ),
     li: ({ children }: { children?: React.ReactNode }) => <li className="leading-relaxed">{children}</li>,
-    strong: ({ children }: { children?: React.ReactNode }) => <strong className="font-semibold">{children}</strong>,
-    em: ({ children }: { children?: React.ReactNode }) => <em className="font-serif italic">{children}</em>,
+    strong: ({ children }: { children?: React.ReactNode }) => <strong className="font-bold">{children}</strong>,
+    em: ({ children }: { children?: React.ReactNode }) => <em className="italic">{children}</em>,
     del: ({ children }: { children?: React.ReactNode }) => <del className="line-through">{children}</del>,
     code: ({ children }: { children?: React.ReactNode }) => (
-        <code className="bg-paper-deep font-mono text-[0.85em] px-1.5 py-0.5 [overflow-wrap:anywhere]">{children}</code>
+        <code className="bg-shoal font-mono text-[0.85em] px-1.5 py-0.5 [overflow-wrap:anywhere]">{children}</code>
     ),
     pre: ({ children }: { children?: React.ReactNode }) => (
-        <pre className="mb-4 overflow-x-auto border border-hairline bg-paper-deep p-4 font-mono text-sm leading-relaxed">{children}</pre>
+        <pre className="mb-4 overflow-x-auto border border-hairline bg-shoal p-4 font-mono text-sm leading-relaxed">{children}</pre>
     ),
     blockquote: ({ children, className }: { children?: React.ReactNode; className?: string }) =>
         className?.includes("readme-alert") ? (
-            <aside className="mb-6 border border-hairline bg-paper-deep p-4 md:p-5">{children}</aside>
+            <aside className="mb-6 border border-hairline bg-shoal p-4 md:p-5">{children}</aside>
         ) : (
             <blockquote className={`mb-4 border-l-2 border-ink/30 pl-4 text-ink/85 ${PROSE_MEASURE}`}>{children}</blockquote>
         ),
@@ -119,12 +119,12 @@ const components = {
         <div className="mb-6 overflow-x-auto border border-hairline">
             {/* The min-width keeps columns legible on phones: the wrapper
                 scrolls, the page never widens. */}
-            <table className="w-full min-w-[560px] border-collapse text-sm">{children}</table>
+            <table className="w-full min-w-[560px] border-collapse text-base md:[&_td:first-child_code]:whitespace-nowrap">{children}</table>
         </div>
     ),
-    thead: ({ children }: { children?: React.ReactNode }) => <thead className="bg-paper-deep">{children}</thead>,
+    thead: ({ children }: { children?: React.ReactNode }) => <thead className="bg-shoal">{children}</thead>,
     th: ({ children }: { children?: React.ReactNode }) => (
-        <th className="border-b border-hairline px-4 py-2.5 text-left font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">{children}</th>
+        <th className="border-b border-hairline px-4 py-2.5 text-left font-bold">{children}</th>
     ),
     td: ({ children }: { children?: React.ReactNode }) => (
         <td className="border-b border-hairline px-4 py-2.5 align-top leading-relaxed [overflow-wrap:anywhere]">{children}</td>

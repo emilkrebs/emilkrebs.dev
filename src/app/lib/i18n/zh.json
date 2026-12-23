@@ -25,11 +25,7 @@
     "navAria": "主导航",
     "nav": { "story": "故事", "work": "工作", "projects": "项目", "contact": "联系" },
     "switcher": { "label": "EN", "aria": "切换到英文版" },
-    "heroTagline": [
-        "德国基尔 TypeFox 的软件工程师。我构建能读取、",
-        "理解",
-        "并转换代码的工具，也开发自己的产品。"
-    ],
+    "heroTagline": "德国基尔 TypeFox 的软件工程师。我构建能读取、理解并转换代码的工具，也开发自己的产品。",
     "ctas": { "github": "GitHub", "linkedin": "LinkedIn", "email": "邮件" },
     "wechat": {
         "label": "微信",
@@ -74,7 +70,6 @@
             "name": "Prami",
             "description": "Prami 是一款主动回忆与间隔重复学习应用，复习日程经精心设计，近乎无感。",
             "status": "预览",
-            "caption": "测试中 - prami.app",
             "linkLabel": "打开 prami.app"
         },
         {
@@ -82,7 +77,6 @@
             "name": "Healthstack",
             "description": "基于 Eclipse Theia 的生活方式优化专用 IDE：生物标记追踪、单位转换，以及为干预协议量身打造的 DSL。其 DSL 的语言服务器直接在你的浏览器中运行。",
             "status": "预览",
-            "caption": "在线 - emilkrebs.dev/playground",
             "linkLabel": "阅读 Healthstack 页面",
             "extraLinkLabel": "在浏览器中试用这门语言"
         }
@@ -92,42 +86,36 @@
             "id": "med-research-mcp",
             "name": "Med Research MCP",
             "description": "Med Research MCP 是面向 AI 代理的循证文献检索 MCP 服务器，支持 PubMed、Europe PMC、ChinaXiv 和 RussiaRxiv。",
-            "caption": "在线 - emilkrebs.dev/zh/med-research-mcp",
             "linkLabel": "阅读 Med Research MCP 页面"
         },
         {
             "id": "vailnote",
             "name": "VailNote",
             "description": "VailNote 是一款隐私优先的笔记分享应用。",
-            "caption": "在线 - vailnote.com",
             "linkLabel": "打开 vailnote.com"
         },
         {
             "id": "watchlock",
             "name": "WatchLock",
             "description": "WatchLock 让你用智能手表锁定手机。支持 WearOS 与 Android，为个人安全而造。",
-            "caption": "源代码 - github.com/emilkrebs/WatchLock",
             "linkLabel": "在 GitHub 查看源代码"
         },
         {
             "id": "bipoc",
             "name": "BIPoC Climate Justice Conference",
             "description": "BIPoC Climate Justice Conference 的官方网站涵盖 2024 与 2025 年的活动，支持本地化，完全由 Markdown 驱动。",
-            "caption": "在线 - bipoclimatejusticenetwork.org",
             "linkLabel": "打开会议网站"
         },
         {
             "id": "langium-showcase",
             "name": "Langium Showcase",
             "description": "Langium Showcase 包含我为 langium.org 构建的状态机、算术、MiniLogo 与领域模型实时编辑器。",
-            "caption": "在线 - langium.org/showcase",
             "linkLabel": "打开示例"
         },
         {
             "id": "this-site",
             "name": "本站",
-            "description": "emilkrebs.dev 是一个静态导出的网站，无服务器，无数据库。按你正在阅读的这份规范排版。",
-            "caption": "在线 - emilkrebs.dev",
+            "description": "emilkrebs.dev 是一个静态导出的网站，无服务器，无数据库。首屏的峡湾由你的浏览器实时绘制。",
             "linkLabel": "在 GitHub 查看源代码"
         }
     ],

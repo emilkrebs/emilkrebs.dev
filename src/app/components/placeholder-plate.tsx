@@ -5,7 +5,7 @@ interface PlaceholderPlateProps {
 /**
  * The shared pending-screenshot plate, rendered inline wherever a product
  * screenshot is promised but not yet supplied: project cards and feature
- * sections. The frame never lies: it reads SCREENSHOT PENDING until a real
+ * sections. The frame never lies: it reads "Screenshot pending" until a real
  * image replaces it in the data. Colors are tokens, so the plate follows
  * both schemes without dark: variants.
  */
@@ -31,18 +31,18 @@ export function PlaceholderPlate({ label }: PlaceholderPlateProps) {
                 <rect x="560" y="384" width="140" height="18" />
                 <rect x="440" y="300" width="84" height="102" />
             </g>
-            <rect x="560" y="452" width="14" height="14" className="fill-signal" />
+            <rect x="560" y="452" width="14" height="14" className="fill-glow" />
             <text
                 x="600"
                 y="508"
-                className="font-mono text-[26px] uppercase tracking-[8px] fill-ink-soft"
+                className="font-display text-[44px] fill-ink-soft"
             >
-                SCREENSHOT PENDING
+                Screenshot pending
             </text>
             <text
                 x="600"
                 y="560"
-                className="font-mono text-[26px] uppercase tracking-[8px] fill-ink"
+                className="font-display text-[44px] fill-ink"
             >
                 {label}
             </text>

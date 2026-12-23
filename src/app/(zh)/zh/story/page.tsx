@@ -18,7 +18,7 @@ export default function ZhStoryPage() {
             <Analytics />
             <JsonLd data={aboutPageSchema({ route: "story", locale: "zh", name: title, description })} />
             <BackHeader route="story" maxWidth="4xl" locale="zh" />
-            <section className="w-full max-w-4xl px-6 pt-10 md:pt-16 pb-24">
+            <section className="w-full max-w-4xl px-5 pt-10 pb-40 md:px-8 md:pt-16 md:pb-56">
                 <StoryContent components={storyComponents.zh} />
             </section>
         </main>

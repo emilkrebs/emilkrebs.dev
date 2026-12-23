@@ -1,404 +1,285 @@
 @import "tailwindcss";
 
+/* The fjord. Day (morning fog) is declared here, night (sea sparkle) in the
+   dark block below. What each token means: DESIGN.md > Colors. */
 @theme {
-    --font-sans: var(--font-schibsted-grotesk), ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-    --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", monospace;
-    --font-serif: var(--font-instrument-serif), Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+    --font-sans: var(--font-averia), "Iowan Old Style", Georgia, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", serif;
+    --font-display: var(--font-handjet), ui-monospace, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", monospace;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Noto Sans CJK SC", monospace;
 
-    --color-paper: #f7f5f0;
-    --color-paper-deep: #ece8df;
-    --color-ink: #141310;
-    --color-ink-soft: #5f5b55;
-    --color-signal: #e8450c;
-    /* green */
-    --color-signal-accent: #22c55e;
-    --color-hairline: rgba(20, 19, 16, 0.14);
+    --color-sky: #dfe9e3;
+    --color-water: #cfdfd7;
+    --color-deep: #b4cbc1;
+    --color-shoal: #dfeae4;
+    --color-sand: #cbbb95;
+    --color-ink: #0b2b32;
+    --color-ink-soft: #36575a;
+    --color-glow: #0a5c61;
+    --color-crab: #b3241d;
+    --color-hairline: rgba(11, 43, 50, 0.2);
+    /* The portrait's face-reticle and chip, nowhere else. */
+    --color-reticle: #22c55e;
 }
 
 /* Visitors who read Chinese, flagged on <html> by the head script in components/root-shell.tsx. */
 @custom-variant zh-reader (html[data-zh-reader] &);
+
+:root {
+    /* The link underline: an editor squiggle, which is also a wave. Drawn in two-pixel steps. */
+    --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='5' shape-rendering='crispEdges'%3E%3Cpath fill='%230a5c61' d='M0 3h2v2h-2zM2 2h2v2h-2zM4 1h2v2h-2zM6 0h2v2h-2zM8 1h2v2h-2zM10 2h2v2h-2z'/%3E%3C/svg%3E");
+    --squiggle-upright: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='12' shape-rendering='crispEdges'%3E%3Cpath fill='%237da48d' d='M3 0h2v2h-2zM2 2h2v2h-2zM1 4h2v2h-2zM0 6h2v2h-2zM1 8h2v2h-2zM2 10h2v2h-2z'/%3E%3C/svg%3E");
+    --seabed: url("./seabed/day.png");
+    /* The colours of the scene's CSS backdrop, for the first paint and for browsers without WebGL. */
+    --fjord-horizon: #f5d8be;
+    --fjord-sea: #bbd5cb;
+    --fjord-near: #a2c2ba;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-sky: #0a2a31;
+        --color-water: #08252c;
+        --color-deep: #05181d;
+        --color-shoal: #10363e;
+        --color-sand: #1a3431;
+        --color-ink: #dcebe2;
+        --color-ink-soft: #93b4b0;
+        --color-glow: #6ff0e0;
+        --color-crab: #ff6b5e;
+        --color-hairline: rgba(220, 235, 226, 0.18);
+
+        --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='5' shape-rendering='crispEdges'%3E%3Cpath fill='%2327a3a0' d='M0 3h2v2h-2zM2 2h2v2h-2zM4 1h2v2h-2zM6 0h2v2h-2zM8 1h2v2h-2zM10 2h2v2h-2z'/%3E%3C/svg%3E");
+        --squiggle-upright: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='12' shape-rendering='crispEdges'%3E%3Cpath fill='%231b6a5b' d='M3 0h2v2h-2zM2 2h2v2h-2zM1 4h2v2h-2zM0 6h2v2h-2zM1 8h2v2h-2zM2 10h2v2h-2z'/%3E%3C/svg%3E");
+        --seabed: url("./seabed/night.png");
+        --fjord-horizon: #2b665f;
+        --fjord-sea: #184e53;
+        --fjord-near: #0b2e36;
+    }
+}
 
 html {
     scroll-behavior: smooth;
     color-scheme: light dark;
 }
 
-/* sections anchor below the sticky nav */
+/* Sections anchor below the sticky nav. */
 section[id] {
     scroll-margin-top: 4.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --color-paper: #141310;
-        --color-paper-deep: #1c1915;
-        --color-ink: #f7f5f0;
-        --color-ink-soft: #9b968c;
-        --color-hairline: rgba(247, 245, 240, 0.14);
-    }
-}
-
-/* Chinese pages: vermilion accent, CJK-first font stacks, CJK-friendly typesetting. */
-html:lang(zh) {
-    --color-signal: #c8102e;
-    --font-sans: var(--font-schibsted-grotesk), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: var(--font-plex-mono), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", ui-monospace, SFMono-Regular, monospace;
-}
-
-/* #c8102e is 3.2:1 on night paper; this red clears 4.5:1 on both night surfaces. */
-@media (prefers-color-scheme: dark) {
-    html:lang(zh) {
-        --color-signal: #f04438;
-    }
-}
-
-html:lang(zh) body {
-    font-family: var(--font-sans);
-    line-height: 1.75;
-    letter-spacing: 0.02em;
-}
-
-html:lang(zh) .leading-relaxed,
-html:lang(zh) [class*="leading-[1.6]"] {
-    line-height: 1.8;
-}
-
-/* Headlines wrap to two lines in Chinese; 1.1 is too tight for full-width glyphs. */
-html:lang(zh) [class*="leading-[1.1]"] {
-    line-height: 1.3;
-}
-
-/* Wide tracking opens gaps between CJK glyphs. */
-html:lang(zh) [class*="tracking-[0.08em]"] {
-    letter-spacing: 0.04em;
-}
-
-/* Negative tracking crowds CJK headings; the Latin h1 wordmark and nav logo keep theirs. */
-html:lang(zh) :is(h2, h3):is(.tracking-tight, [class*="tracking-[-"]) {
-    letter-spacing: 0;
-}
-
-@layer components {
-    @media screen and (not (prefers-contrast: more)) and (not (forced-colors: active)) {
-        html:lang(zh) {
-            /* Fades a strip in and out at both ends, so no cell or vein is cut. */
-            --zh-fade-ends: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
-        }
-
-        /* 1. 宣纸 xuanzhi — handmade-paper grain for the whole page, light mode
-              only. A seamless 1024px tile, pre-normalized to mean #f7f5f0. */
-        @media (prefers-color-scheme: light) {
-            html:lang(zh) body {
-                background-image: url("./zh-textures/05-xuanzhi-paper-pro.webp");
-                background-size: 1024px auto;
-                background-repeat: repeat;
-            }
-        }
-
-        /* 2. 云纹 yunwen — cloud watermark behind each page's title: the hero
-              name (.hero-title) on the landing, the MDX h1 (.page-title) on
-              the story. Both titles isolate, so the watermark sits under
-              their glyphs. The mask fades before the copy below and to the
-              right, and the left edge fades so wide viewports never show a
-              cut column of cloud. */
-        html:lang(zh) :is(.hero-title, .page-title) {
-            isolation: isolate;
-        }
-
-        html:lang(zh) :is(.hero-title, .page-title)::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            pointer-events: none;
-            background-image: url("./zh-textures/02-yunwen-ink.webp");
-            background-repeat: repeat;
-            background-size: 440px auto;
-            mask-image:
-                linear-gradient(to bottom, black 55%, transparent 100%),
-                linear-gradient(to right, transparent 0%, black 8%, black 55%, transparent 75%);
-            mask-composite: intersect;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            html:lang(zh) :is(.hero-title, .page-title)::before {
-                background-image: url("./zh-textures/02-yunwen-paper.webp");
-            }
-        }
-
-        /* Hero: the name is not positioned, so the box spans the hero section
-           (relative) from its top edge, through its pt-16 / md:pt-24 and the
-           name's line, to half a rem short of the tagline's mt-8. It follows
-           the fluid name, so it always stops before the tagline, and on
-           mobile before the portrait plate stacked below. */
-        html:lang(zh) .hero-title::before {
-            top: 0;
-            right: 0;
-            left: 0;
-            height: calc(4rem + 1lh + 1.5rem);
-
-            @variant md {
-                height: calc(6rem + 1lh + 1.5rem);
-            }
-        }
-
-        /* Story title: the box reaches up into the section's top padding
-           (pt-10 / md:pt-16) and out to its side padding, and ends before
-           the lead line. */
-        html:lang(zh) .page-title {
-            position: relative;
-        }
-
-        html:lang(zh) .page-title::before {
-            top: -2.5rem;
-            right: -1.5rem;
-            bottom: -1rem;
-            left: -1.5rem;
-
-            @variant md {
-                top: -4rem;
-            }
-        }
-
-        /* 3. 回纹 huiwen — the divider. On the landing (.landing), a meander
-              strip in place of every section hairline below the hero, so the
-              rhythm reads as a system, not decoration. On the story, one
-              strip parts the contents table from the timeline
-              (.story-timeline), centred in the gap between them. The strip
-              is centred and fades at both ends so no fret is cut mid-cell.
-              The 664x24 tile draws at exactly 332x12, so every repeat meets
-              the next on the same pixel phase. */
-        html:lang(zh) .landing > section + section {
-            position: relative;
-            /* The hairline would strike through the frets. A border-image
-               with zero slices paints nothing in its place, but only once the
-               strip has loaded: before that, or if it fails, the hairline
-               stays. */
-            border-image: url("./zh-textures/01-huiwen-strip-pro.webp") 0;
-        }
-
-        html:lang(zh) .landing > section + section::before,
-        html:lang(zh) .story-timeline::before {
-            content: "";
-            position: absolute;
-            right: 0;
-            left: 0;
-            height: 12px;
-            transform: translateY(-50%);
-            pointer-events: none;
-            background-image: url("./zh-textures/01-huiwen-strip-pro.webp");
-            background-repeat: repeat-x;
-            background-position: center;
-            background-size: auto 12px;
-            opacity: 0.65;
-            mask-image: var(--zh-fade-ends);
-        }
-
-        html:lang(zh) .landing > section + section::before {
-            top: 0;
-        }
-
-        /* Half the timeline's top margin (mt-20, md:mt-24). */
-        html:lang(zh) .story-timeline::before {
-            top: -2.5rem;
-
-            @variant md {
-                top: -3rem;
-            }
-        }
-
-        @media (prefers-color-scheme: dark) {
-            html:lang(zh) .landing > section + section::before,
-            html:lang(zh) .story-timeline::before {
-                opacity: 0.5;
-                filter: invert(1);
-            }
-        }
-
-        /* 4. 冰裂纹 binglie — crackle glaze on the landing's project cards
-              (.project-card) only, ink lines by day and light lines at night.
-              The story's showcase cards stay flat: there are dozens of them,
-              and crackle on each is noise. Both tiles top out near 9% alpha, so
-              ink-soft tags keep 4.5:1 where a line crosses them. The tiles
-              carry their own alpha: no blend modes, no negative z-index. */
-        html:lang(zh) .project-card {
-            background-image: url("./zh-textures/04-binglie-lines-ink.webp");
-            background-repeat: repeat;
-            background-size: 1024px auto;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            html:lang(zh) .project-card {
-                background-image: url("./zh-textures/04-binglie-lines.webp");
-            }
-        }
-
-        /* 5. 碑拓 tapian — rubbing for inscriptions. The story's pull quote
-              (.pull-quote) sits on a rubbing sheet from its signal rule to a
-              faded right edge, 1.5rem above and below with a short feather,
-              so it reads as a sheet, not a shadow. By day the sheet is the
-              ink rubbing (ink on paper, veins left bare); at night it is the
-              stone itself. The quote isolates so the sheet sits under its
-              text. */
-        html:lang(zh) .pull-quote {
-            position: relative;
-            isolation: isolate;
-        }
-
-        html:lang(zh) .pull-quote::before {
-            content: "";
-            position: absolute;
-            top: -1.5rem;
-            right: 0;
-            bottom: -1.5rem;
-            left: 0;
-            z-index: -1;
-            pointer-events: none;
-            background-image: url("./zh-textures/06-tapian-band-ink.webp");
-            background-repeat: repeat;
-            background-size: 512px auto;
-            mask-image:
-                linear-gradient(to bottom, transparent 0, black 6px, black calc(100% - 6px), transparent 100%),
-                linear-gradient(to right, black 0%, black 60%, transparent 100%);
-            mask-composite: intersect;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            html:lang(zh) .pull-quote::before {
-                background-image: url("./zh-textures/06-tapian-band.webp");
-                background-size: 1024px auto;
-            }
-
-            /* At night the stone also runs as a 40px band just under the
-               footer hairline, across the footer's column (.footer-column),
-               fading at both ends and ending inside its 64px top padding
-               before any footer copy. The column holds the WeChat link, so
-               the band sits in the root stacking context. */
-            html:lang(zh) .footer-column {
-                position: relative;
-            }
-
-            html:lang(zh) .footer-column::before {
-                content: "";
-                position: absolute;
-                top: 0;
-                right: 0;
-                left: 0;
-                height: 40px;
-                z-index: -1;
-                pointer-events: none;
-                background-image: url("./zh-textures/06-tapian-band.webp");
-                background-repeat: repeat;
-                background-size: 1024px auto;
-                mask-image:
-                    linear-gradient(to bottom, black 0%, black 60%, transparent 100%),
-                    var(--zh-fade-ends);
-                mask-composite: intersect;
-            }
-        }
-    }
-}
-
+/* The page is the water column: it gets deeper towards the seabed in the footer. */
 body {
-    background-color: var(--color-paper);
+    background: linear-gradient(var(--color-water), var(--color-deep));
     color: var(--color-ink);
-    font-family: var(--font-schibsted-grotesk), ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
 }
 
+em,
+i {
+    font-family: var(--font-averia-italic), var(--font-sans);
+}
+
 ::selection {
-    background-color: var(--color-signal);
-    color: var(--color-paper);
+    background-color: var(--color-glow);
+    color: var(--color-water);
 }
 
 *:focus-visible {
-    outline: 2px solid var(--color-signal);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-glow);
+    outline-offset: 4px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-}
-
-.duotone-frame {
-    background-color: var(--color-paper-deep);
-}
-
-.duotone-frame img {
-    filter: grayscale(100%) contrast(1.12);
-    mix-blend-mode: multiply;
-    opacity: 0.95;
-    transition: opacity 300ms, filter 600ms ease;
-}
-
-.duotone-frame .duotone-tint {
-    background-color: var(--color-signal);
-    mix-blend-mode: multiply;
-    opacity: 0.35;
-    pointer-events: none;
-    transition: opacity 600ms ease;
-}
-
-.duotone-frame .duotone-lift {
-    background-color: var(--color-paper);
-    mix-blend-mode: screen;
-    opacity: 0.18;
-    pointer-events: none;
-    transition: opacity 600ms ease;
-}
-
-@media (prefers-color-scheme: dark) {
-    .duotone-frame img {
-        mix-blend-mode: screen;
+@layer components {
+    /* Handjet draws every letter from a grid of elements. Headings use the fine
+       2x2 grid; the name on the horizon uses the coarse one. */
+    .display {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-variation-settings: "ELGR" 2;
+        line-height: 0.95;
+        text-wrap: balance;
     }
 
-    .duotone-frame .duotone-tint {
-        mix-blend-mode: screen;
-        opacity: 0.22;
+    .display-name {
+        font-family: var(--font-display);
+        font-weight: 600;
+        line-height: 1;
+        /* Handjet's baseline sits 3/17em above the line box: this puts it on the box's bottom edge. */
+        margin-bottom: calc(-3em / 17);
+        margin-left: -0.047em;
+        white-space: nowrap;
     }
 
-    .duotone-frame .duotone-lift {
-        mix-blend-mode: multiply;
-        opacity: 0.28;
+    .squiggle {
+        --wave: 12px;
+        background: var(--squiggle) 0 100% / var(--wave) auto repeat-x;
+        padding-bottom: 0.3em;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
     }
-}
 
-.duotone-frame:hover img {
-    filter: none;
-}
-
-.duotone-frame:hover .duotone-tint,
-.duotone-frame:hover .duotone-lift {
-    opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .duotone-frame img,
-    .duotone-frame .duotone-tint,
-    .duotone-frame .duotone-lift {
-        transition: none;
+    .squiggle-lg {
+        --wave: 24px;
+        padding-bottom: max(0.15em, 0.6rem);
     }
-}
 
-/* TypeFox logo asset is a white wordmark — invert to ink on the light card */
-.typefox-logo {
-    width: 200px;
-    height: auto;
-    max-width: 100%;
-    filter: brightness(0);
-}
+    /* The wave travels while the pointer is on the link, or on the project it belongs to. */
+    @media (prefers-reduced-motion: no-preference) {
+        .squiggle:hover,
+        .group:hover .squiggle-lead {
+            animation: squiggle 0.6s steps(6) infinite;
+        }
+    }
 
-@media (prefers-color-scheme: dark) {
-    .typefox-logo {
+    /* Rounding the way a pixel grid rounds: two steps per corner. */
+    .pixel-corners {
+        --step: 5px;
+        clip-path: polygon(
+            0 calc(3 * var(--step)), var(--step) calc(3 * var(--step)), var(--step) var(--step), calc(3 * var(--step)) var(--step), calc(3 * var(--step)) 0,
+            calc(100% - 3 * var(--step)) 0, calc(100% - 3 * var(--step)) var(--step), calc(100% - var(--step)) var(--step), calc(100% - var(--step)) calc(3 * var(--step)), 100% calc(3 * var(--step)),
+            100% calc(100% - 3 * var(--step)), calc(100% - var(--step)) calc(100% - 3 * var(--step)), calc(100% - var(--step)) calc(100% - var(--step)), calc(100% - 3 * var(--step)) calc(100% - var(--step)), calc(100% - 3 * var(--step)) 100%,
+            calc(3 * var(--step)) 100%, calc(3 * var(--step)) calc(100% - var(--step)), var(--step) calc(100% - var(--step)), var(--step) calc(100% - 3 * var(--step)), 0 calc(100% - 3 * var(--step))
+        );
+    }
+
+    .button {
+        --step: 3px;
+        background-color: var(--color-ink);
+        color: var(--color-water);
+        padding: 0.7rem 1.5rem;
+        font-weight: 700;
+        transition: background-color 150ms;
+    }
+
+    .button:hover {
+        background-color: var(--color-glow);
+    }
+
+    /* The clip would cut an outer outline off. */
+    .button:focus-visible {
+        outline-color: var(--color-water);
+        outline-offset: -6px;
+    }
+
+    /* The story's timeline: a mooring line, the squiggle turned upright. */
+    .mooring {
+        background: var(--squiggle-upright) 0 0 / 5px 12px repeat-y;
+    }
+
+    /* Work under NDA: fog, dithered. */
+    .fog {
+        background: repeating-conic-gradient(var(--color-shoal) 0 25%, transparent 0 50%) 0 0 / 6px 6px;
+    }
+
+    /* The scene's backdrop. The horizon is the bottom edge of .fjord-sky. */
+    .fjord {
+        background-color: var(--fjord-near);
+    }
+
+    .fjord-canvas {
+        image-rendering: pixelated;
+        max-width: none;
+    }
+
+    .fjord-sky {
+        --sky: clamp(17rem, 45svh, 31rem);
+        height: var(--sky);
+        /* Whole scene pixels, so the name's feet meet the water exactly. */
+        height: round(var(--sky), 12px);
+        position: relative;
+    }
+
+    @media (min-width: 40rem) {
+        .fjord-sky {
+            --sky: clamp(17rem, 50svh, 31rem);
+        }
+    }
+
+    .fjord-sky::before,
+    .fjord-sky::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        left: 0;
+        z-index: -20;
+    }
+
+    .fjord-sky::before {
+        inset-block: 0;
+        background: linear-gradient(var(--color-sky) 55%, var(--fjord-horizon));
+    }
+
+    .fjord-sky::after {
+        top: 100%;
+        height: 60svh;
+        background: linear-gradient(var(--fjord-sea), var(--fjord-near));
+    }
+
+    /* The seabed the crab walks on. The tile is drawn at 1x and shown at 3x. */
+    .seabed {
+        position: relative;
+        background-color: var(--color-sand);
+    }
+
+    .seabed::before {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: calc(100% - 9px);
+        left: 0;
+        height: 192px;
+        background: var(--seabed) 50% 100% / 1920px 192px repeat-x;
+        image-rendering: pixelated;
+        pointer-events: none;
+    }
+
+    /* The portrait belongs to the scene until someone looks at it. */
+    .portrait img {
+        filter: saturate(0.45) contrast(1.05);
+        transition: filter 500ms ease;
+    }
+
+    .portrait .portrait-light {
+        background-color: var(--color-glow);
+        mix-blend-mode: soft-light;
+        opacity: 0.35;
+        transition: opacity 500ms ease;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .portrait .portrait-light {
+            opacity: 0.7;
+        }
+    }
+
+    .portrait:hover img {
         filter: none;
     }
-}
 
-/* Vendored project documents (components/readme.tsx): the inline-code chip
-   resets inside code blocks, anchored headings clear the sticky back header,
-   and the table's last row does not double the frame's bottom hairline. */
-@layer components {
+    .portrait:hover .portrait-light {
+        opacity: 0;
+    }
+
+    /* The TypeFox asset is a white wordmark: printed in ink by day. */
+    .typefox-logo {
+        width: 200px;
+        max-width: 100%;
+        height: auto;
+        filter: brightness(0) opacity(0.85);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .typefox-logo {
+            filter: none;
+        }
+    }
+
+    /* Vendored project documents (components/readme.tsx): the inline-code chip
+       resets inside code blocks, anchored headings clear the sticky back header,
+       and the table's last row does not double the frame's bottom hairline. */
     .readme-doc pre code {
         background-color: transparent;
         padding: 0;
@@ -414,15 +295,39 @@ body {
     }
 }
 
-/* Project record page: the README's h2s open spec sections with a hairline,
-   so the long document scans as sections instead of one prose block. Scoped
-   to the README body (.project-readme); skill bodies keep their compact
-   cards, and the heading's own utilities set its margins. */
-@layer components {
-    .project-readme h2 {
-        border-top: 1px solid var(--color-hairline);
-        padding-top: 1.5rem;
+@keyframes squiggle {
+    to {
+        background-position-x: var(--wave);
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 
+    .portrait img,
+    .portrait .portrait-light {
+        transition: none;
+    }
+}
+
+/* Chinese pages: no Latin webfont carries Chinese, so the system CJK faces take
+   over, with the line height and tracking full-width glyphs need. */
+html:lang(zh) body {
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+}
+
+html:lang(zh) .leading-relaxed {
+    line-height: 1.85;
+}
+
+html:lang(zh) em {
+    font-family: inherit;
+}
+
+html:lang(zh) .display:not(:lang(en)) {
+    font-weight: 600;
+    line-height: 1.25;
+}

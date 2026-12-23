@@ -23,7 +23,6 @@ export function WeChatLink({ copy, className }: WeChatLinkProps) {
         <>
             <button type="button" onClick={() => setOpen(true)} className={className}>
                 {copy.label}
-                <span className="text-signal" aria-hidden="true">→</span>
             </button>
 
             {/* Portaled to <body>: a stacking context around the trigger would otherwise bury it under the sticky nav. */}
@@ -38,24 +37,24 @@ export function WeChatLink({ copy, className }: WeChatLinkProps) {
                         type="button"
                         aria-label={copy.closeAria}
                         onClick={() => setOpen(false)}
-                        className="absolute inset-0 bg-paper-deep"
+                        className="absolute inset-0 bg-deep"
                     />
                     <div
                         ref={dialogRef}
                         tabIndex={-1}
-                        className="relative w-full max-w-sm bg-paper border border-hairline p-6 md:p-8 focus:outline-none"
+                        className="relative w-full max-w-sm bg-water border-[3px] border-ink p-6 md:p-8 focus:outline-none"
                     >
                         <div className="flex items-start justify-between gap-4">
                             <h2
                                 id="wechat-title"
-                                className="font-mono text-xs uppercase tracking-[0.08em] text-signal"
+                                className="text-base text-ink-soft"
                             >
                                 {copy.heading}
                             </h2>
                             <button
                                 type="button"
                                 onClick={() => setOpen(false)}
-                                className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft hover:text-ink transition-colors duration-150"
+                                className="squiggle cursor-pointer text-base"
                             >
                                 {copy.close}
                             </button>
@@ -70,8 +69,8 @@ export function WeChatLink({ copy, className }: WeChatLinkProps) {
                             className="mt-6 mx-auto h-auto w-auto max-h-[60vh] border border-hairline"
                         />
 
-                        <p className="mt-6 font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">
-                            {copy.idLabel}: <span className="text-ink normal-case select-all">{WECHAT_ID}</span>
+                        <p className="mt-6 text-base text-ink-soft">
+                            {copy.idLabel}: <span className="text-ink select-all">{WECHAT_ID}</span>
                         </p>
                     </div>
                 </div>,

@@ -1,6 +1,7 @@
 import "./globals.css";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Fjord } from "./components/fjord";
 import { fontVariables } from "./lib/fonts";
 
 /**
@@ -16,29 +17,25 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
     return (
         <html lang="en" className={fontVariables} data-scroll-behavior="smooth">
-            <body className="min-h-screen flex flex-col bg-paper text-ink antialiased">
-                <main id="main" className="flex-1">
-                    <section className="mx-auto max-w-[1120px] px-6 py-24 md:py-32">
-                        <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">
-                            404 - not in the spec
-                        </p>
-                        <h1 className="mt-6 text-3xl md:text-4xl font-semibold tracking-tight">
-                            This page does not exist.
-                        </h1>
-                        <p className="mt-4 text-base leading-relaxed text-ink/85 max-w-[52ch]">
-                            The address is not part of this document. Head back to the
-                            start of the spec.
-                        </p>
-                        <div className="mt-10">
-                            <Link
-                                href="/"
-                                className="inline-flex items-center gap-2 font-medium hover:text-signal transition-colors duration-150"
-                            >
-                                <span className="text-signal" aria-hidden="true">←</span>
-                                Back to home
-                            </Link>
+            <body>
+                <main id="main">
+                    <Fjord className="flex min-h-svh flex-col">
+                        <div className="fjord-sky" data-fjord-horizon>
+                            <div className="mx-auto flex h-full max-w-[76rem] items-end px-5 md:px-8">
+                                <p data-fjord-text aria-hidden="true" className="display-name text-[8.5rem] lg:text-[15.9375rem]">
+                                    404
+                                </p>
+                            </div>
                         </div>
-                    </section>
+                        <div className="mx-auto flex w-full max-w-[76rem] flex-1 flex-col justify-end px-5 pt-40 pb-28 md:px-8">
+                            <div data-fjord-calm className="w-fit">
+                                <h1 className="text-2xl leading-snug">This page does not exist. There is only water here.</h1>
+                                <p className="mt-4 font-bold">
+                                    <Link href="/" className="squiggle">Back to home</Link>
+                                </p>
+                            </div>
+                        </div>
+                    </Fjord>
                 </main>
             </body>
         </html>

@@ -23,11 +23,7 @@
     "navAria": "Primary",
     "nav": { "story": "Story", "work": "Work", "projects": "Projects", "contact": "Contact" },
     "switcher": { "label": "中文", "aria": "Switch to the Chinese version" },
-    "heroTagline": [
-        "Software engineer at TypeFox in Kiel, Germany. I build the tools that read, ",
-        "understand",
-        ", and transform code, and ship products of my own."
-    ],
+    "heroTagline": "Software engineer at TypeFox in Kiel, Germany. I build the tools that read, understand, and transform code, and ship products of my own.",
     "ctas": { "github": "GitHub", "linkedin": "LinkedIn", "email": "Email" },
     "portraitAlt": "Emil Krebs, Software engineer",
     "thinking": "Thinking...",
@@ -64,7 +60,6 @@
             "name": "Prami",
             "description": "Prami is an active-recall and spaced-repetition app, engineered so the review schedule fades into the background.",
             "status": "Preview",
-            "caption": "In testing - prami.app",
             "linkLabel": "Open prami.app"
         },
         {
@@ -72,7 +67,6 @@
             "name": "Healthstack",
             "description": "A specialized IDE for lifestyle optimization on Eclipse Theia: biomarker tracking, unit conversion, and a purpose-built DSL for intervention protocols. The DSL's language server runs in your browser.",
             "status": "Preview",
-            "caption": "Live - emilkrebs.dev/playground",
             "linkLabel": "Read the Healthstack page",
             "extraLinkLabel": "Try the language in your browser"
         }
@@ -82,42 +76,36 @@
             "id": "med-research-mcp",
             "name": "Med Research MCP",
             "description": "Med Research MCP is an MCP server for evidence-graded scientific literature search for AI agents, covering PubMed, Europe PMC, ChinaXiv and RussiaRxiv.",
-            "caption": "Online - emilkrebs.dev/med-research-mcp",
             "linkLabel": "Read the Med Research MCP page"
         },
         {
             "id": "vailnote",
             "name": "VailNote",
             "description": "VailNote is an encrypted note-sharing app with zero-knowledge encryption and self-destructing notes.",
-            "caption": "Live - vailnote.com",
             "linkLabel": "Open vailnote.com"
         },
         {
             "id": "watchlock",
             "name": "WatchLock",
             "description": "WatchLock lets you lock your phone with your smartwatch. WearOS and Android, built for personal security.",
-            "caption": "Source - github.com/emilkrebs/WatchLock",
             "linkLabel": "Source on GitHub"
         },
         {
             "id": "bipoc",
             "name": "BIPoC Climate Justice Conference",
             "description": "The BIPoC Climate Justice Conference website covers the 2024 and 2025 events, is localized, and is fully markdown-driven.",
-            "caption": "Live - bipoclimatejusticenetwork.org",
             "linkLabel": "Open the conference site"
         },
         {
             "id": "langium-showcase",
             "name": "Langium Showcase",
             "description": "The Langium Showcase includes the state machine, arithmetics, MiniLogo, and domain model editors I built for langium.org.",
-            "caption": "Live - langium.org/showcase",
             "linkLabel": "Open the showcase"
         },
         {
             "id": "this-site",
             "name": "This site",
-            "description": "emilkrebs.dev is a statically exported site with no server or database. Typeset per the spec you are reading.",
-            "caption": "Live - emilkrebs.dev",
+            "description": "emilkrebs.dev is a statically exported site with no server or database. The fjord on the first screen is drawn live in your browser.",
             "linkLabel": "Source on GitHub"
         }
     ],

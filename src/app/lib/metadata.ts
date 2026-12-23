@@ -22,8 +22,8 @@ const DEFAULT_OG_IMAGE = { url: "/og/default.jpg", width: 1200, height: 630 };
 
 export const viewport: Viewport = {
     themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#f7f5f0" },
-        { media: "(prefers-color-scheme: dark)", color: "#141310" },
+        { media: "(prefers-color-scheme: light)", color: "#dfe9e3" },
+        { media: "(prefers-color-scheme: dark)", color: "#0a2a31" },
     ],
     colorScheme: "light dark",
     initialScale: 1,

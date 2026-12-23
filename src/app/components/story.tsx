@@ -2,8 +2,7 @@ import type { MDXComponents } from "mdx/types";
 import { Children, isValidElement } from "react";
 import { ProjectCard } from "./project-card";
 import { SmartLink } from "./smart-link";
-import { Tag } from "./tag";
-import { TokenMark } from "./token-mark";
+import { TagLine } from "./tag";
 import { storyCopy, type Locale } from "../lib/i18n";
 import { STORY_CARD_SIZES, STORY_COMPACT_CARD_SIZES } from "../lib/image-sizes";
 import { routePath, type RouteKey } from "../lib/routes";
@@ -20,14 +19,12 @@ function Era({ id, period, title, children }: EraProps) {
         // --era-gutter: the indent between the rail and the text; event markers reach back across it.
         <section
             id={id}
-            className="relative mt-20 md:mt-24 [--era-gutter:2.5rem] md:[--era-gutter:3.5rem] pl-(--era-gutter) first:mt-0"
+            className="relative mt-20 [--era-gutter:2.5rem] md:mt-28 md:[--era-gutter:4rem] pl-(--era-gutter) first:mt-0"
         >
-            <span className="absolute left-0 top-1.5 size-2.5 bg-signal" aria-hidden="true" />
-            <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">{period}</p>
-            <h2 className="mt-3 text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.01em]">
-                {title}
-            </h2>
-            <div className="mt-5 text-[1.0625rem] leading-[1.6] text-ink/85">{children}</div>
+            <span className="absolute top-2 left-0 size-3 bg-crab" aria-hidden="true" />
+            <p className="text-ink-soft">{period}</p>
+            <h2 className="display mt-1 text-4xl md:text-5xl">{title}</h2>
+            <div className="mt-5">{children}</div>
         </section>
     );
 }
@@ -53,9 +50,9 @@ function Timeline({ children, locale = "en" }: TimelineProps) {
                     title: era.props.title,
                 }))}
             />
-            <div className="story-timeline relative mt-20 md:mt-24">
+            <div className="relative mt-20 md:mt-28">
                 {/* Before the eras, so their markers paint over the rail. */}
-                <span className="absolute left-[4px] top-0 bottom-0 w-px bg-hairline" aria-hidden="true" />
+                <span className="mooring absolute top-2 bottom-0 left-[3.5px] w-[5px]" aria-hidden="true" />
                 {children}
             </div>
         </>
@@ -76,26 +73,14 @@ interface ContentsProps {
 function Contents({ items, locale = "en" }: ContentsProps) {
     const t = storyCopy[locale];
     return (
-        <nav aria-label={t.contents} className="mt-20 md:mt-24 border border-hairline">
-            <div className="flex items-center justify-between gap-6 px-8 py-4 border-b border-hairline">
-                <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">{t.contents}</p>
-                <TokenMark count={8} className="max-md:hidden" />
-            </div>
-            <ul>
+        <nav aria-label={t.contents} className="mt-14">
+            <ul className="grid gap-y-3">
                 {items.map((item) => (
-                    <li key={item.href} className="border-b border-hairline last:border-b-0">
-                        <a
-                            href={item.href}
-                            className="group flex flex-col md:flex-row md:items-baseline justify-between gap-1 md:gap-6 px-8 py-5 hover:bg-paper-deep transition-colors duration-150"
-                        >
-                            <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft whitespace-nowrap">
-                                {item.period}
-                            </span>
-                            <span className="text-base md:text-lg font-medium text-ink text-left md:text-right">
-                                {item.title}
-                                <span className="text-signal ml-2" aria-hidden="true">→</span>
-                            </span>
-                        </a>
+                    <li key={item.href} className="grid gap-x-8 md:grid-cols-[13rem_1fr]">
+                        <span className="text-ink-soft">{item.period}</span>
+                        <span>
+                            <a href={item.href} className="squiggle">{item.title}</a>
+                        </span>
                     </li>
                 ))}
             </ul>
@@ -116,7 +101,6 @@ interface ShowcaseProps {
     /** Comma-separated. */
     tags?: string;
     image?: string;
-    caption?: string;
     preview?: string;
     placeholder?: boolean;
     compact?: boolean;
@@ -140,7 +124,6 @@ function Showcase({ tags, route, href, confidential, compact, locale = "en", ...
             confidential={isConfidential}
             variant={compact ? "compact" : undefined}
             sizes={compact ? STORY_COMPACT_CARD_SIZES : STORY_CARD_SIZES}
-            filledTags
             locale={locale}
         />
     );
@@ -149,7 +132,7 @@ function Showcase({ tags, route, href, confidential, compact, locale = "en", ...
 function ShowcaseGrid({ children, compact }: { children: React.ReactNode; compact?: boolean }) {
     return (
         <div
-            className={`mt-10 grid grid-cols-1 ${compact ? "md:grid-cols-3 gap-4" : "md:grid-cols-2 gap-6"
+            className={`mt-10 grid grid-cols-1 ${compact ? "gap-x-6 gap-y-10 md:grid-cols-3" : "gap-x-7 gap-y-12 md:grid-cols-2"
             }`}
         >
             {children}
@@ -159,16 +142,7 @@ function ShowcaseGrid({ children, compact }: { children: React.ReactNode; compac
 
 function TagRow({ label, items }: { label?: string; items: string }) {
     const tags = items.split(",").map((tag) => tag.trim());
-    return (
-        <div className="mt-6 flex flex-wrap items-center gap-2">
-            {label && (
-                <p className="mr-2 font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">{label}</p>
-            )}
-            {tags.map((tag) => (
-                <Tag key={tag} filled>{tag}</Tag>
-            ))}
-        </div>
-    );
+    return <TagLine tags={label ? [`${label}: ${tags[0]}`, ...tags.slice(1)] : tags} className="mt-5" />;
 }
 
 interface EventRowProps {
@@ -181,29 +155,29 @@ interface EventRowProps {
 
 function EventRow({ date, name, place, role, href }: EventRowProps) {
     return (
-        <li className="relative flex items-baseline gap-x-4 text-sm leading-6">
+        <li className="relative flex items-baseline gap-x-4 text-base leading-7">
             {/*
-              * A minor stop on the timeline rail: hollow, smaller than the era mark.
-              * Centered on the rail (4px + 0.5px) from an EventList placed directly in an Era.
+              * A minor stop on the mooring line: hollow, smaller than the era mark.
+              * Centered on the line (6px) from an EventList placed directly in an Era.
               */}
             <span
-                className="absolute top-2 left-[calc(1px_-_var(--era-gutter))] size-[7px] border border-ink-soft bg-paper"
+                className="absolute top-2.5 left-[calc(2px_-_var(--era-gutter))] size-2 border-2 border-ink-soft bg-water"
                 aria-hidden="true"
             />
-            <span className="w-24 shrink-0 font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">
+            <span className="w-24 shrink-0 text-ink-soft">
                 {date}
             </span>
             <span className="flex flex-wrap items-baseline gap-x-4">
                 {href ? (
-                    <SmartLink href={href} className="text-ink hover:text-signal transition-colors duration-150">
+                    <SmartLink href={href} className="squiggle">
                         {name}
                     </SmartLink>
                 ) : (
                     <span className="text-ink">{name}</span>
                 )}
-                <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">
+                <span className="text-ink-soft">
                     {place}
-                    {role && ` · ${role}`}
+                    {role && `, ${role}`}
                 </span>
             </span>
         </li>
@@ -225,7 +199,7 @@ interface EventListProps {
 
 function EventList({ label, children, locale = "en" }: EventListProps) {
     return (
-        <ul aria-label={label ?? storyCopy[locale].events} className="my-8 space-y-1.5">
+        <ul aria-label={label ?? storyCopy[locale].events} className="my-8 space-y-2">
             {children}
         </ul>
     );
@@ -233,7 +207,7 @@ function EventList({ label, children, locale = "en" }: EventListProps) {
 
 function Lead({ children }: { children: React.ReactNode }) {
     return (
-        <p className="mt-6 mb-10 font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">
+        <p className="mt-5 mb-10 max-w-[40ch] text-balance text-xl leading-relaxed text-ink-soft md:text-2xl md:leading-relaxed">
             {children}
         </p>
     );
@@ -241,13 +215,13 @@ function Lead({ children }: { children: React.ReactNode }) {
 
 function PullQuote({ children }: { children: React.ReactNode }) {
     return (
-        <blockquote className="pull-quote mt-20 md:mt-24 border-l border-signal pl-6 md:pl-8 [&>p]:mb-0 [&>p]:max-w-[52ch] [&>p]:text-xl [&>p]:leading-relaxed md:[&>p]:text-2xl">
+        <blockquote className="mt-24 md:mt-32 [&>p]:mb-0 [&>p]:max-w-[34ch] [&>p]:text-2xl [&>p]:leading-snug md:[&>p]:text-3xl md:[&>p]:leading-snug">
             {children}
         </blockquote>
     );
 }
 
-const shared = { Era, ShowcaseGrid, TagRow, EventRow, Lead, TokenMark, PullQuote };
+const shared = { Era, ShowcaseGrid, TagRow, EventRow, Lead, PullQuote };
 
 /**
  * The /story grammar per locale. English is the default set that
@@ -263,7 +237,7 @@ export const storyComponents: Record<Locale, MDXComponents> = {
         Showcase: (props: ShowcaseProps) => <Showcase {...props} locale="zh" />,
         EventList: (props: EventListProps) => <EventList {...props} locale="zh" />,
         Waterkant: (props: { date: string }) => <Waterkant {...props} locale="zh" />,
-        // CJK has no true italic; the accent stays upright and contrasts by the serif face alone.
-        em: ({ children }) => <em className="font-serif not-italic">{children}</em>,
+        // CJK has no true italic; the accent stays upright and is carried by weight.
+        em: ({ children }) => <em className="font-bold not-italic">{children}</em>,
     },
 };

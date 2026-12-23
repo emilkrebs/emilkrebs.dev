@@ -77,12 +77,11 @@ export interface ProjectCopy {
     name: string;
     description: string;
     status?: string;
-    caption?: string;
     /** Names the link's destination; falls back to the generic "Open". */
     linkLabel?: string;
     /** Overrides the href; used for special routing cases. */
     linkOverride?: string;
-    /** A second arrow link on the card, e.g. Healthstack's live playground. */
+    /** A second link on the card, e.g. Healthstack's live playground. */
     extraLinkLabel?: string;
 }
 
@@ -91,8 +90,8 @@ export interface LandingCopy {
     navAria: string;
     nav: { story: string; work: string; projects: string; contact: string };
     switcher: LocaleSwitcherCopy;
-    /** [before, accent, after]: the title and the claim; the middle part is set in the serif accent. */
-    heroTagline: string[];
+    /** The title and the claim, in one breath. */
+    heroTagline: string;
     ctas: { github: string; linkedin: string; email: string };
     /** Chinese locale only. */
     wechat?: WeChatCopy;

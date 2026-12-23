@@ -29,11 +29,10 @@ export function ExternalNotice({ href, title, copy, label }: ExternalNoticeProps
             <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="inline-flex items-center gap-2 font-medium group-hover:text-signal transition-colors duration-150"
+                className="squiggle squiggle-lead cursor-pointer font-bold"
             >
                 {label ?? copy.open}
                 <span className="sr-only">: {title}</span>
-                <span className="text-signal" aria-hidden="true">→</span>
             </button>
 
             {/* Portaled to <body>: a stacking context around the trigger would otherwise bury it under the sticky nav. */}
@@ -48,34 +47,34 @@ export function ExternalNotice({ href, title, copy, label }: ExternalNoticeProps
                         type="button"
                         aria-label={copy.closeNoticeAria}
                         onClick={() => setOpen(false)}
-                        className="absolute inset-0 bg-paper-deep"
+                        className="absolute inset-0 bg-deep"
                     />
                     <div
                         ref={dialogRef}
                         tabIndex={-1}
-                        className="relative w-full max-w-lg bg-paper border border-hairline p-8 md:p-10 focus:outline-none"
+                        className="relative w-full max-w-lg bg-water border-[3px] border-ink p-8 md:p-10 focus:outline-none"
                     >
                         <div className="flex items-start justify-between gap-4">
                             <h2
                                 id="external-notice-title"
-                                className="font-mono text-xs uppercase tracking-[0.08em] text-signal"
+                                className="text-base text-ink-soft"
                             >
                                 {copy.heading}
                             </h2>
                             <button
                                 type="button"
                                 onClick={() => setOpen(false)}
-                                className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft hover:text-ink transition-colors duration-150"
+                                className="squiggle cursor-pointer text-base"
                             >
                                 {copy.close}
                             </button>
                         </div>
 
-                        <h3 className="mt-4 text-2xl md:text-3xl font-semibold tracking-tight">
+                        <h3 className="display mt-3 text-4xl md:text-5xl">
                             {copy.prototype[0]}{title}{copy.prototype[1]}
                         </h3>
 
-                        <div className="mt-4 space-y-3 text-base leading-relaxed text-ink/85">
+                        <div className="mt-4 space-y-3 text-base">
                             <p>
                                 {copy.testing[0]}{title}{copy.testing[1]}
                             </p>
@@ -89,15 +88,14 @@ export function ExternalNotice({ href, title, copy, label }: ExternalNoticeProps
                                 href={href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 bg-ink px-6 py-3 font-mono text-xs uppercase tracking-[0.08em] text-paper hover:bg-signal transition-colors duration-150"
+                                className="button pixel-corners inline-block text-base"
                             >
                                 {copy.accept}
-                                <span aria-hidden="true">→</span>
                             </a>
                             <button
                                 type="button"
                                 onClick={() => setOpen(false)}
-                                className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft hover:text-ink transition-colors duration-150"
+                                className="squiggle cursor-pointer text-base"
                             >
                                 {copy.back}
                             </button>

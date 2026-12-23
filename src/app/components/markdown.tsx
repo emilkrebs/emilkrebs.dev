@@ -13,18 +13,18 @@ export default function RenderMarkdown(props: MarkdownProps) {
             <Markdown
                 components={{
                     h1: ({ children }) => (
-                        <h1 className="text-3xl font-bold mb-8 mt-6 tracking-tight">{children}</h1>
+                        <h1 className="display text-6xl mb-8 mt-6">{children}</h1>
                     ),
                     h2: ({ children }) => (
-                        <h2 className="text-2xl font-semibold mb-3 mt-10 tracking-tight">{children}</h2>
+                        <h2 className="display text-4xl mb-3 mt-12">{children}</h2>
                     ),
                     h3: ({ children }) => (
-                        <h3 className="text-xl font-semibold mb-3 mt-8 tracking-tight">{children}</h3>
+                        <h3 className="text-xl font-bold mb-3 mt-8">{children}</h3>
                     ),
                     a: ({ children, href }) => (
                         <SmartLink
                             href={href ?? ""}
-                            className="text-ink hover:text-signal transition-colors duration-150"
+                            className="squiggle"
                         >
                             {children}
                         </SmartLink>
@@ -34,11 +34,11 @@ export default function RenderMarkdown(props: MarkdownProps) {
                     ol: ({ children }) => <ol className="pl-6 mb-4 list-decimal space-y-1">{children}</ol>,
                     li: ({ children }) => <li className="leading-relaxed">{children}</li>,
                     hr: () => <hr className="my-6 border-hairline" />,
-                    sup: ({ children }) => <sup className="font-bold px-1 text-signal">{children}</sup>,
+                    sup: ({ children }) => <sup className="font-bold px-1 text-ink-soft">{children}</sup>,
                     strong: ({ children }) => <strong className="font-bold">{children}</strong>,
-                    em: ({ children }) => <em className="font-serif italic">{children}</em>,
+                    em: ({ children }) => <em className="italic">{children}</em>,
                     code: ({ children }) => (
-                        <code className="bg-paper-deep font-mono text-sm px-1.5 py-0.5">{children}</code>
+                        <code className="bg-shoal font-mono text-[0.85em] px-1.5 py-0.5">{children}</code>
                     ),
                 }}
             >

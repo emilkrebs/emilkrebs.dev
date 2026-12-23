@@ -1,30 +1,30 @@
-import {
-    IBM_Plex_Mono,
-    Instrument_Serif,
-    Schibsted_Grotesk,
-} from "next/font/google";
+import { Averia_Serif_Libre, Handjet } from "next/font/google";
 
-const schibstedGrotesk = Schibsted_Grotesk({
+/** The machine: letters built from a grid of elements. ELGR picks how fine that grid is. */
+const handjet = Handjet({
     subsets: ["latin"],
-    weight: ["400", "500", "600", "700"],
-    variable: "--font-schibsted-grotesk",
+    axes: ["ELGR"],
+    variable: "--font-handjet",
     display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
+/** The dream: a typeface made by averaging every font on its author's computer. */
+const averia = Averia_Serif_Libre({
     subsets: ["latin"],
-    weight: ["400", "500"],
-    variable: "--font-plex-mono",
+    weight: ["400", "700"],
+    variable: "--font-averia",
     display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
+/** Only running prose (the story, the project documents) has italics, so it is not preloaded. */
+const averiaItalic = Averia_Serif_Libre({
     subsets: ["latin"],
     weight: "400",
     style: "italic",
-    variable: "--font-instrument-serif",
+    variable: "--font-averia-italic",
     display: "swap",
+    preload: false,
 });
 
 /** The CSS variable classes for `<html>`; globals.css maps them to font families. */
-export const fontVariables = `${schibstedGrotesk.variable} ${plexMono.variable} ${instrumentSerif.variable}`;
+export const fontVariables = `${handjet.variable} ${averia.variable} ${averiaItalic.variable}`;

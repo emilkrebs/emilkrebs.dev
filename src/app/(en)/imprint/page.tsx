@@ -22,7 +22,7 @@ export default function Imprint() {
         <main id="main" className="flex min-h-screen w-full flex-col items-center justify-start">
             <Analytics />
             <BackHeader route="imprint" maxWidth="3xl" />
-            <section className="w-full max-w-3xl px-6 pt-10 md:pt-16 pb-24">
+            <section className="w-full max-w-3xl px-5 pt-10 pb-40 md:px-8 md:pt-16 md:pb-56">
                 <RenderMarkdown content={markdown} />
             </section>
         </main>
