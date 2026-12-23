@@ -91,7 +91,7 @@ export function CutUp({ name, city, portraitAlt, thinking, television, children 
     const portrait = {
         src: "/pictures/portrait.webp",
         width: 1078,
-        height: 1366,
+        height: 1374,
         sizes: "(min-width: 64rem) 22vw, (min-width: 48rem) 34vw, 52vw",
         preload: true,
         className: `portrait ${channel === "portrait" ? "" : "invisible"}`,

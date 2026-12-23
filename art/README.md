@@ -56,7 +56,7 @@ commercial use and changes.
 | `qingdao/skyline.jpg` | The skyline from the water | © Emil Krebs |
 | `qingdao/shore.jpg` | The walkway on the shore | © Emil Krebs |
 | `qingdao/pier.jpg` | Zhanqiao pier at night | © Emil Krebs |
-| `portrait.png` | Emil, lifted with `cutout.swift`, the chair's armrest removed | © Emil Krebs |
+| `portrait.png` | Emil, cut out by hand in Affinity, the empty margin trimmed off | © Emil Krebs |
 | `hand.jpg` | [La main de Madame Hugo](https://commons.wikimedia.org/wiki/File:Auguste_Vacquerie_-_La_main_de_Madame_Hugo_-_Google_Art_Project.jpg), Auguste Vacquerie, about 1853 | public domain |
 | `tv.jpg` | [Vintage television](https://www.rawpixel.com/image/5904973/vintage-television-free-public-domain-cc0-photo), rawpixel | CC0 |
 
