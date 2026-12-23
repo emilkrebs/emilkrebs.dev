@@ -20,7 +20,7 @@ Most developer portfolios claim broad full-stack competence. This site claims th
 
 ## Operating Context
 
-Static-exported site built with Next.js 16, TypeScript, and Tailwind CSS v4, deployed to GitHub Pages (behind Cloudflare) via GitHub Actions. Content is hand-edited source; no CMS. SimpleAnalytics for traffic. Performance is part of the identity: the site must stay a static export. Client JavaScript is the Next.js/React runtime (about 140 KB gzipped per page) plus three small client components; nothing beyond that ships without a reason.
+Static-exported site built with Next.js 16, TypeScript, and Tailwind CSS v4, deployed to GitHub Pages (behind Cloudflare) via GitHub Actions. Content is hand-edited source; no CMS. SimpleAnalytics for traffic. Performance is part of the identity: the site must stay a static export. Client JavaScript is the Next.js/React runtime (about 140 KB gzipped per page) plus the fjord scene (hand-written WebGL, no library, a few KB) and a handful of small client components; nothing beyond that ships without a reason.
 
 ## Capabilities and Constraints
 
@@ -30,15 +30,16 @@ Static-exported site built with Next.js 16, TypeScript, and Tailwind CSS v4, dep
 - Contact surface: email, GitHub, LinkedIn. Social links stay plain and quiet.
 - WatchLock tester call (Android 11+ / WearOS 3+): currently a loud notification; redesign moves it to a sober row in Projects with a plain link to the tester signup.
 - Resume download (PDF) exists today; keep it available, restyle as a plain link.
-- Dark mode follows the system setting (`prefers-color-scheme`); paper/ink stays the primary, light scheme.
+- Dark mode follows the system setting (`prefers-color-scheme`): the fjord at night or in morning fog.
 
 ## Brand Commitments
 
 - Name: Emil Krebs. Domain: emilkrebs.dev. Home: Kiel, Germany. Employer: TypeFox GmbH (Software engineering, LSP, Langium).
 - Voice: dry, direct, factual, no hype, no emoji, no exclamation marks. Northern-German, engineering-first.
-- The hero identity, binding: the portrait plate keeps its "Thinking..." chip and green face-reticle (see DESIGN.md photo-plate). Owner decision, 2026-10-19: the playful touch stays because it says there is a human behind the page, which matters in the AI era. It replaces the earlier "Cooking:" line of current projects.
+- The hero identity, binding: the portrait plate keeps its "Thinking..." chip and green face-reticle (see DESIGN.md > Portrait). Owner decision, 2026-10-19: the playful touch stays because it says there is a human behind the page, which matters in the AI era. It replaces the earlier "Cooking:" line of current projects.
+- Visual direction (owner request, 2026-12-23): minimal cyberpunk, dreamcore and nature, mixed, personal and unique. How that is done: DESIGN.md.
 - Anti-references, binding: AI-purple gradients, glassmorphism, pulsing status dots, floating profile picture, tech-icon walls, emoji CTAs, "Hi there!" greetings, three-equal-card rows, generic template hero.
-- Photography, binding: the site shows a real, unretouched photograph of Emil as a small duotone ID plate in the hero (spec-sheet identity record). No stock photos, no AI portraits, no decorated avatar styling. Casual-but-professional register (the same as his everyday profile pictures), head-and-shoulders, natural light. Until the photo is supplied, the shipped placeholder is `public/pictures/photo-plate.svg`; the component is final, only the asset swaps.
+- Photography, binding: the site shows a real, unretouched photograph of Emil as a sign standing on the hero's horizon. No stock photos, no AI portraits, no decorated avatar styling. Casual-but-professional register (the same as his everyday profile pictures), head-and-shoulders, natural light.
 
 ## Evidence on Hand
 
@@ -58,4 +59,4 @@ Static-exported site built with Next.js 16, TypeScript, and Tailwind CSS v4, dep
 ## Accessibility & Inclusion
 
 - Legal: German imprint (Impressum) required.
-- WCAG AA contrast on the paper/ink palette; keyboard-navigable; no motion to speak of, so prefers-reduced-motion is trivially honored.
+- WCAG AA contrast in both schemes; keyboard-navigable; under prefers-reduced-motion the fjord is a still picture.
