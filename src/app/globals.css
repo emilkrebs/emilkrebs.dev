@@ -2,6 +2,7 @@
 @import "./city/cuts.css" layer(components);
 @import "./city/cutup.css" layer(components);
 @import "./city/room.css" layer(components);
+@import "./city/pages.css" layer(components);
 
 /* One night, no light variant. The world is black toner and white paper; only
    what runs is in colour. What each token means: DESIGN.md > Colors. */

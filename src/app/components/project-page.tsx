@@ -1,7 +1,7 @@
 import { readFileSync } from "fs";
 import { join } from "path";
 import { ProjectDemo } from "./project-demo";
-import { HeadLink, HeadMeta, JumpRow, PageSection, ProjectHero, ProjectShell, type HeadExit } from "./project-layout";
+import { DOC_HEADING, HeadLink, HeadMeta, JumpRow, PageSection, PROSE, PROSE_MEASURE, ProjectHero, ProjectShell, type HeadExit } from "./project-layout";
 import { parseSkill, parseContents, Readme, SkillBody } from "./readme";
 import { copy, type Locale, type ProjectPageCopy } from "../lib/i18n";
 import type { OgImage } from "../lib/metadata";
@@ -14,7 +14,7 @@ import meta from "../content/med-research-mcp/meta.json";
  * script runs here (see components/analytics.tsx).
  *
  * One document, one heading system: the README's own h2s are the page's
- * sections, so the page carries no mono "DEMO"/"README" wrapper labels on top
+ * sections, so the page carries no "DEMO"/"README" wrapper labels on top
  * of them. The skills section is the only section this shell introduces, and
  * it is set in the same heading grammar.
  *
@@ -85,9 +85,9 @@ function SkillCard({ slug, description, t, locale }: SkillCardProps) {
     const content = skillFiles[slug];
     const frontmatter = parseSkill(content);
     return (
-        <article className="flex h-full flex-col border-2 border-hairline md:[&:has(details[open])]:col-span-3">
+        <article className="sheet skill on-paper min-w-0 md:[&:has(details[open])]:col-span-3">
             <details className="group flex flex-1 flex-col">
-                <summary className="flex flex-1 cursor-pointer list-none flex-col p-5 [&::-webkit-details-marker]:hidden">
+                <summary className="flex flex-1 cursor-pointer list-none flex-col p-6 [&::-webkit-details-marker]:hidden">
                     <span className="flex items-center gap-3">
                         {/* eslint-disable-next-line @next/next/no-img-element -- the skill mark keeps its own colour; an inline SVG would inherit the ink */}
                         <img
@@ -106,23 +106,23 @@ function SkillCard({ slug, description, t, locale }: SkillCardProps) {
                         <span className="hidden group-open:inline">{t.skillClose} <span aria-hidden="true">-</span></span>
                     </span>
                 </summary>
-                <div className="border-t border-hairline px-5 py-5" lang={locale === "zh" ? "en" : undefined}>
+                <div className="px-6 pt-2 pb-8" lang={locale === "zh" ? "en" : undefined}>
                     {frontmatter.description && (
-                        <p className="mb-6 text-base">
+                        <p className={`mb-6 text-base ${PROSE_MEASURE}`}>
                             {frontmatter.description}
                         </p>
                     )}
                     <SkillBody content={content} sha={meta.sha} slug={slug} />
                 </div>
             </details>
-            <div className="mt-auto flex items-center justify-between gap-x-4 border-t border-hairline px-5 py-3">
+            <div className="mt-auto flex items-baseline justify-between gap-x-4 px-6 pb-7">
                 <span className="text-base text-ink-soft">
                     {skillKilobytes(content)} KB
                 </span>
                 <a
                     href={`/downloads/${slug}.md`}
                     download
-                    className="squiggle text-base font-bold"
+                    className="link text-base font-bold"
                 >
                     {t.skillDownload}
                 </a>
@@ -144,29 +144,29 @@ export function ProjectPage({ locale }: { locale: Locale }) {
             image="/og/med-research-mcp.jpg"
             analytics={false}
         >
-            <ProjectHero title={PROJECT_NAME} mark="/pictures/med-research-mcp.svg" lead={lead}>
+            <ProjectHero title={PROJECT_NAME} mark="med-research" lead={lead}>
                 <HeadLink href={`#${INSTALL_ANCHOR[locale]}`}>{t.installGuide}</HeadLink>
                 {contents.length > 0 && <JumpRow label={t.contentsAria} items={contents} />}
                 <HeadMeta meta={`v${meta.version}, ${meta.license} license`} exits={OUTBOUND_LINKS} />
             </ProjectHero>
 
-            <PageSection className="py-10 md:py-12">
+            <PageSection>
                 <ProjectDemo locale={locale} alt={t.demoAlt} note={t.demoNote} />
             </PageSection>
 
-            <PageSection className="py-12 md:py-16">
+            <PageSection className="pt-14 md:pt-20">
                 <Readme content={readme[locale]} sha={meta.sha} liftContents={contents.length > 0} />
             </PageSection>
 
-            <PageSection className="pt-12 pb-40 md:pt-16 md:pb-56">
+            <PageSection className="pb-28 md:pb-40">
                 <h2
                     id={SKILLS_ANCHOR[locale]}
-                    className="display mb-4 scroll-mt-18 text-4xl md:text-5xl"
+                    className={DOC_HEADING}
                 >
                     {t.skillsHeading}
                 </h2>
-                <p className="max-w-[58ch]">{t.skillsLead}</p>
-                <div className="mt-8 grid gap-4 md:grid-cols-3">
+                <p className={PROSE}>{t.skillsLead}</p>
+                <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-2">
                     {SKILL_SLUGS.map((slug) => (
                         <SkillCard
                             key={slug}

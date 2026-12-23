@@ -30,7 +30,7 @@ export function ProjectDemo({ locale, alt, note }: ProjectDemoProps) {
         // The label sits above the plate: the recording opens on an empty chat
         // window, so without a line there the first second reads as a broken
         // embed rather than a demo.
-        <Plate caption={note} captionAbove className="aspect-video bg-shoal">
+        <Plate caption={note} captionAbove className="aspect-video bg-panel">
             {/* eslint-disable-next-line @next/next/no-img-element -- animated WebP: an animation is not an image the responsive pipeline can serve */}
             <img
                 src={DEMO[locale]}

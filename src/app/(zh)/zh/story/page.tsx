@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Analytics } from "../../../components/analytics";
 import BackHeader from "../../../components/back-header";
 import { JsonLd } from "../../../components/json-ld";
-import { storyComponents } from "../../../components/story";
+import { StoryFrame, storyComponents } from "../../../components/story";
 import { pageMetadata } from "../../../lib/metadata";
 import { aboutPageSchema } from "../../../lib/structured-data";
 
@@ -14,13 +14,13 @@ export const metadata: Metadata = pageMetadata({ route: "story", locale: "zh", t
 
 export default function ZhStoryPage() {
     return (
-        <main id="main" className="flex min-h-screen w-full flex-col items-center justify-start">
+        <main id="main" className="w-full flex-1">
             <Analytics />
             <JsonLd data={aboutPageSchema({ route: "story", locale: "zh", name: title, description })} />
-            <BackHeader route="story" maxWidth="4xl" locale="zh" />
-            <section className="w-full max-w-4xl px-5 pt-10 pb-40 md:px-8 md:pt-16 md:pb-56">
+            <BackHeader route="story" locale="zh" />
+            <StoryFrame>
                 <StoryContent components={storyComponents.zh} />
-            </section>
+            </StoryFrame>
         </main>
     );
 }

@@ -1,0 +1,585 @@
+/* The subpages: story, project records, legal pages, dialogs. One rule for all
+   of them: what is written on paper is a date or a document, what is told
+   stands on the black page, and only a product has colour. */
+
+/* ---------- The story ----------
+   The road into the city hangs down the page as a strip, the strip runs on as
+   blank paper, and the years are written on it. Measured in --u, a hundredth
+   of the window, so the picture, the strip and the text column stay locked. */
+
+.story {
+    --u: min(1vw, 17px);
+    --strip: calc(18 * var(--u));
+    --text: calc(33.34 * var(--u));
+
+    display: grid;
+    grid-template-columns: var(--text) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr auto auto auto;
+    padding-bottom: 9rem;
+    overflow-x: clip;
+}
+
+.story > * {
+    grid-column: 2;
+    margin-right: var(--gutter);
+}
+
+.story-art {
+    position: relative;
+    grid-row: 1 / 6;
+    grid-column: 1 / -1;
+    margin-right: 0;
+}
+
+/* The road's print ends, its paper does not. */
+.story-art::after {
+    content: "";
+    position: absolute;
+    top: calc(76.4 * var(--u));
+    bottom: 0;
+    left: 0;
+    width: var(--strip);
+    background: var(--color-paper);
+    clip-path: polygon(0 0, 100% 0, 98.6% 100%, 0 calc(100% - 0.9rem));
+}
+
+.story-city {
+    position: relative;
+    width: calc(100 * var(--u));
+    aspect-ratio: 1440 / 1102;
+}
+
+.story-road-small {
+    display: none;
+}
+
+.story-title {
+    position: relative;
+    grid-row: 1;
+    margin-top: calc(1.1 * var(--u));
+    margin-left: -0.05em;
+    font-size: calc(10 * var(--u));
+    letter-spacing: -0.03em;
+    line-height: 0.71;
+}
+
+/* Chinese characters fill their square: smaller, on a full line, so they stand on the same horizon. */
+.story-title:not(:lang(en)) {
+    margin-top: calc(0.4 * var(--u));
+    font-size: calc(7.8 * var(--u));
+    line-height: 1;
+}
+
+/* The road passes on the left until here. */
+.story-lead {
+    position: relative;
+    grid-row: 2;
+    max-width: 24em;
+    margin-top: calc(35.6 * var(--u));
+    font-size: clamp(1.375rem, 1.95vw, 2rem);
+    line-height: 1.3;
+    text-wrap: pretty;
+}
+
+.story-lead + p {
+    position: relative;
+    grid-row: 3;
+    margin-top: 1.75rem;
+}
+
+.story-lead + p + p {
+    position: relative;
+    grid-row: 4;
+}
+
+.story-contents {
+    position: relative;
+    grid-row: 5;
+    padding-block: 2.5rem 1rem;
+}
+
+.story-contents li {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 0 1.5rem;
+    padding-block: 0.3rem;
+}
+
+.eras {
+    grid-row: 6;
+    grid-column: 1 / -1;
+    margin-right: 0;
+}
+
+.era {
+    display: grid;
+    grid-template-columns: var(--strip) minmax(0, 1fr);
+}
+
+/* One length of the strip per era. The gap between two lengths is the cut. */
+.era-paper {
+    --a: 100%;
+    --b: 97%;
+    --tilt-top: 1rem;
+    --tilt-bottom: 0.2rem;
+
+    margin-top: 0.4rem;
+    background: var(--color-paper);
+    color: var(--color-ground);
+    clip-path: polygon(0 0, var(--a) var(--tilt-top), var(--b) calc(100% - var(--tilt-bottom)), 0 calc(100% - 0.9rem));
+}
+
+.era:nth-child(even) .era-paper {
+    --a: 96%;
+    --b: 100%;
+    --tilt-top: 0.3rem;
+    --tilt-bottom: 1.1rem;
+}
+
+.era:nth-child(3n) .era-paper {
+    --a: 98%;
+    --b: 95%;
+    --tilt-top: 1.4rem;
+    --tilt-bottom: 0.4rem;
+}
+
+.era-period {
+    position: sticky;
+    top: 4rem;
+    padding: 5.6rem 1.25rem 1.5rem var(--gutter);
+    font-size: clamp(1.125rem, 1.6vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.era-text {
+    padding: 5.25rem var(--gutter) 5.5rem calc(var(--text) - var(--strip));
+}
+
+.era-title {
+    max-width: 18em;
+    margin-bottom: 1.75rem;
+    font-size: clamp(1.75rem, 3.75vw, 4rem);
+}
+
+/* The dates of an era lie on a tab of the same strip, above it, so a period that sticks slides underneath. */
+.events {
+    position: relative;
+    z-index: 1;
+    width: min(100vw - 2 * var(--gutter), var(--text) + 38rem);
+    margin: 2.75rem 0 2.75rem calc(var(--text) * -1);
+    padding-block: 1.6rem 1.75rem;
+    clip-path: polygon(0 0.5rem, 99.2% 0, 100% calc(100% - 0.6rem), 0 100%);
+}
+
+.events li {
+    display: grid;
+    grid-template-columns: calc(var(--text) - var(--gutter)) minmax(0, 1fr);
+    padding: 0.35rem 1.5rem 0.35rem var(--gutter);
+}
+
+.event-date {
+    font-size: clamp(1.125rem, 1.6vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.event-what {
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0 1.5rem;
+}
+
+.story-quote {
+    grid-row: 7;
+    padding-top: 7rem;
+}
+
+.story-quote p {
+    max-width: 24em;
+    margin: 0;
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    line-height: 1.25;
+    text-wrap: pretty;
+}
+
+@media (width < 48rem) {
+    .story {
+        --u: 1vw;
+
+        display: block;
+        position: relative;
+        padding: 0 var(--gutter) 6rem;
+    }
+
+    .story > * {
+        margin-right: 0;
+    }
+
+    .story-art {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+
+    .story-art::after,
+    .story-road {
+        display: none;
+    }
+
+    .story-road-small {
+        display: block;
+    }
+
+    .story-city {
+        aspect-ratio: 390 / 500;
+    }
+
+    .story-title,
+    .story-title:not(:lang(en)) {
+        margin-top: 1.25rem;
+        font-size: 17vw;
+        line-height: 0.71;
+    }
+
+    /* Beside the road, under the towers. */
+    .story-lead {
+        min-height: 41vw;
+        margin-top: 78vw;
+        margin-left: 40vw;
+        font-size: 1.25rem;
+        line-height: 1.35;
+    }
+
+    .story-lead + p {
+        margin-top: 2.25rem;
+    }
+
+    .story-contents {
+        padding-block: 1.75rem 0;
+    }
+
+    .story-contents li {
+        display: block;
+        padding-block: 0.45rem;
+    }
+
+    .story-contents li > * {
+        display: block;
+        width: fit-content;
+    }
+
+    .era {
+        display: block;
+        padding-top: 6rem;
+    }
+
+    /* On a phone the strip is off the page, and only its tabs reach in. */
+    .era-paper,
+    .era:nth-child(n) .era-paper {
+        width: fit-content;
+        margin: 0 0 1.5rem calc(var(--gutter) * -1);
+        clip-path: polygon(0 0.25rem, 100% 0, calc(100% - 0.6rem) 100%, 0 calc(100% - 0.15rem));
+    }
+
+    .era-period {
+        position: static;
+        padding: 0.6rem 1.5rem 0.65rem var(--gutter);
+        font-size: 1.125rem;
+    }
+
+    .era-text {
+        padding: 0;
+    }
+
+    .era-title {
+        margin-bottom: 1.25rem;
+        font-size: clamp(5.4vw, calc((100vw - 2 * var(--gutter)) / (var(--length) * 0.345)), 8.2vw);
+    }
+
+    .events {
+        width: calc(100vw - var(--gutter));
+        margin-left: calc(var(--gutter) * -1);
+        padding-block: 1.1rem 1.25rem;
+    }
+
+    .events li {
+        grid-template-columns: 6.25rem minmax(0, 1fr);
+        padding-block: 0.4rem;
+    }
+
+    .event-date {
+        font-size: inherit;
+        line-height: inherit;
+    }
+
+    .event-what {
+        display: block;
+    }
+
+    .event-what > * {
+        display: block;
+    }
+
+    .story-quote {
+        padding-top: 6rem;
+    }
+}
+
+/* ---------- The project pages ----------
+   A piece of the city, and the product's own mark standing in it at the size
+   of a building: the one thing on the first screen in colour. */
+
+.project-head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 1.5rem;
+    padding: 2.75rem var(--gutter) 5rem;
+    overflow-x: clip;
+}
+
+.display.project-name,
+.display.story-title {
+    text-wrap: nowrap;
+}
+
+/* One line at every width: --chars is the length of the name. */
+.project-name {
+    position: relative;
+    z-index: 1;
+    grid-row: 1;
+    grid-column: 1 / -1;
+    margin-left: -0.05em;
+    font-size: min(9vw, 11rem, calc((100vw - 2 * var(--gutter)) / (var(--chars) * 0.68)));
+    line-height: 0.9;
+}
+
+.project-words {
+    grid-row: 2;
+    grid-column: 1;
+    padding-top: 1.75rem;
+}
+
+.project-lead {
+    max-width: 26em;
+    margin-top: 1.25rem;
+    font-size: clamp(1.25rem, 1.67vw, 1.625rem);
+    line-height: 1.38;
+    text-wrap: pretty;
+}
+
+.project-lead:first-child {
+    margin-top: 0;
+}
+
+.project-scene {
+    position: relative;
+    grid-row: 1 / 3;
+    grid-column: 2;
+    align-self: center;
+    margin-right: calc(var(--gutter) * -1);
+}
+
+.scene-city {
+    position: relative;
+}
+
+.scene-mark {
+    position: absolute;
+    aspect-ratio: 560 / 540;
+}
+
+.scene-mark img {
+    position: absolute;
+    top: 5.56%;
+    left: 5.36%;
+    width: 89.3%;
+    height: auto;
+}
+
+.scene-healthstack .scene-city {
+    aspect-ratio: 800 / 560;
+}
+
+.scene-healthstack .scene-mark {
+    bottom: 12%;
+    left: 2%;
+    width: 44%;
+}
+
+/* This name reaches the right margin, so the picture stays below it. */
+.scene-med-research {
+    grid-row: 2;
+}
+
+.scene-med-research .scene-city {
+    width: 80%;
+    margin-left: auto;
+    aspect-ratio: 700 / 566;
+}
+
+.scene-med-research .scene-mark {
+    bottom: 0;
+    left: 12%;
+    width: 50%;
+}
+
+.doc-heading {
+    margin: 8.5rem 0 1.75rem -0.05em;
+    font-size: clamp(2.25rem, 5vw, 5.5rem);
+    scroll-margin-top: 6rem;
+}
+
+/* ---------- The legal pages: no picture, every heading beside its text ---------- */
+
+.legal {
+    padding: 2.75rem var(--gutter) 9rem;
+}
+
+.legal h1 {
+    margin-left: -0.05em;
+    font-size: min(9vw, 11rem);
+    line-height: 0.9;
+}
+
+.legal section {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 1.5rem;
+    padding-top: 4.5rem;
+}
+
+.legal section > :last-child {
+    max-width: 42rem;
+}
+
+.legal section:has(> :empty) + section {
+    padding-top: 1.75rem;
+}
+
+@media (width < 64rem) {
+    .legal section {
+        display: block;
+    }
+
+    .legal section > :last-child {
+        margin-top: 0.75rem;
+    }
+}
+
+/* ---------- Sheets: a document lies on the page as white paper ---------- */
+
+.sheet {
+    --color-panel: #dfdfda;
+
+    clip-path: polygon(0 0.45rem, 100% 0, calc(100% - 0.35rem) 100%, 0.25rem calc(100% - 0.3rem));
+}
+
+.sheet .button {
+    background: var(--color-ground);
+    color: var(--color-paper);
+}
+
+/* The dialogs are such sheets, put down in the collage's held frames. */
+@media (prefers-reduced-motion: no-preference) {
+    .dialog {
+        --from-x: 26px;
+        --from-y: -34px;
+        --from-turn: -4deg;
+
+        animation: lay 0.32s steps(1, end) both;
+    }
+
+    .story-city .paper,
+    .scene-city .paper,
+    .scene-mark {
+        --wait: 0.08s;
+        --from-x: -34px;
+        --from-y: -26px;
+        --from-turn: -3deg;
+
+        animation: lay 0.36s steps(1, end) var(--wait) both;
+    }
+
+    .scene-mark {
+        --wait: 0.4s;
+        --from-x: 44px;
+        --from-y: -38px;
+        --from-turn: 7deg;
+    }
+}
+
+/* A slip laid over a picture: the consent gate. */
+.slip {
+    clip-path: polygon(0 0.3rem, 100% 0, calc(100% - 0.3rem) 100%, 0.2rem calc(100% - 0.25rem));
+}
+
+.skill {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.skill .doc-heading {
+    margin: 2.5rem 0 0.75rem;
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+}
+
+/* Inside the cut edge, which would swallow a ring drawn outside. */
+.skill summary:focus-visible {
+    outline-offset: -0.75rem !important;
+}
+
+.skill:nth-child(2) {
+    clip-path: polygon(0.2rem 0, 100% 0.4rem, 100% calc(100% - 0.35rem), 0 100%);
+}
+
+.skill:nth-child(3) {
+    clip-path: polygon(0 0.3rem, calc(100% - 0.3rem) 0, 100% 100%, 0.3rem calc(100% - 0.4rem));
+}
+
+@media (width < 48rem) {
+    .project-head {
+        display: flex;
+        flex-direction: column;
+        padding-block: 0 4rem;
+    }
+
+    .project-scene {
+        order: -1;
+        align-self: stretch;
+        margin: 0.5rem calc(var(--gutter) * -1) 1.75rem;
+    }
+
+    .project-name {
+        font-size: min(14vw, calc((100vw - 2 * var(--gutter)) / (var(--chars) * 0.68)));
+    }
+
+    .doc-heading {
+        margin-block: 6rem 1.25rem;
+        font-size: min(9.4vw, 3rem);
+    }
+
+    .legal {
+        padding-bottom: 6rem;
+    }
+
+    .legal h1 {
+        font-size: 15vw;
+    }
+
+    .legal section {
+        padding-top: 3.25rem;
+    }
+
+    .skill .doc-heading {
+        font-family: var(--font-sans);
+        font-size: 1.375rem;
+        font-weight: 700;
+        letter-spacing: 0;
+        line-height: 1.2;
+    }
+}

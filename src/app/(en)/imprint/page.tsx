@@ -19,12 +19,10 @@ const markdown = readFileSync(join(process.cwd(), "src/app/content/imprint.md"),
 
 export default function Imprint() {
     return (
-        <main id="main" className="flex min-h-screen w-full flex-col items-center justify-start">
+        <main id="main" className="w-full flex-1">
             <Analytics />
-            <BackHeader route="imprint" maxWidth="3xl" />
-            <section className="w-full max-w-3xl px-5 pt-10 pb-40 md:px-8 md:pt-16 md:pb-56">
-                <RenderMarkdown content={markdown} />
-            </section>
+            <BackHeader route="imprint" />
+            <RenderMarkdown content={markdown} />
         </main>
     );
 }

@@ -4,8 +4,15 @@ import { ProjectCard } from "./project-card";
 import { SmartLink } from "./smart-link";
 import { TagLine } from "./tag";
 import { storyCopy, type Locale } from "../lib/i18n";
-import { STORY_CARD_SIZES, STORY_COMPACT_CARD_SIZES } from "../lib/image-sizes";
 import { routePath, type RouteKey } from "../lib/routes";
+
+/** The cards' rendered widths: two or three beside each other in the column right of the strip. */
+const CARD_SIZES = "(min-width: 48rem) 34vw, 100vw";
+const COMPACT_CARD_SIZES = "(min-width: 64rem) 22vw, (min-width: 48rem) 34vw, 7rem";
+
+/** Phones set the small early projects as a list, plate beside the words, and flatten the blank NDA plates. */
+const COMPACT_ON_PHONES =
+    "max-md:[&_article:not(:has(.redacted))]:grid max-md:[&_article:not(:has(.redacted))]:grid-cols-[6.5rem_1fr] max-md:[&_article:not(:has(.redacted))_h3]:text-[clamp(1rem,4.9vw,1.5rem)] max-md:[&_.redacted]:aspect-[5/2]";
 
 interface EraProps {
     id: string;
@@ -14,17 +21,19 @@ interface EraProps {
     children: React.ReactNode;
 }
 
+/** One chapter: its period on the paper strip, everything told about it beside the strip. */
 function Era({ id, period, title, children }: EraProps) {
     return (
-        // --era-gutter: the indent between the rail and the text; event markers reach back across it.
-        <section
-            id={id}
-            className="relative mt-20 [--era-gutter:2.5rem] md:mt-28 md:[--era-gutter:4rem] pl-(--era-gutter) first:mt-0"
-        >
-            <span className="absolute top-2 left-0 size-3 bg-crab" aria-hidden="true" />
-            <p className="text-ink-soft">{period}</p>
-            <h2 className="display mt-1 text-4xl md:text-5xl">{title}</h2>
-            <div className="mt-5">{children}</div>
+        <section id={id} className="era">
+            <div className="era-paper">
+                {/* The dash stays with the word before it: no line of a period starts with one. */}
+                <p className="era-period">{period.replace(" - ", "\u00a0- ")}</p>
+            </div>
+            <div className="era-text">
+                {/* The length lets the phone size a long title down to two lines (city/pages.css). */}
+                <h2 className="display era-title" style={{ "--length": title.length } as React.CSSProperties}>{title}</h2>
+                {children}
+            </div>
         </section>
     );
 }
@@ -50,11 +59,7 @@ function Timeline({ children, locale = "en" }: TimelineProps) {
                     title: era.props.title,
                 }))}
             />
-            <div className="relative mt-20 md:mt-28">
-                {/* Before the eras, so their markers paint over the rail. */}
-                <span className="mooring absolute top-2 bottom-0 left-[3.5px] w-[5px]" aria-hidden="true" />
-                {children}
-            </div>
+            <div className="eras">{children}</div>
         </>
     );
 }
@@ -73,14 +78,12 @@ interface ContentsProps {
 function Contents({ items, locale = "en" }: ContentsProps) {
     const t = storyCopy[locale];
     return (
-        <nav aria-label={t.contents} className="mt-14">
-            <ul className="grid gap-y-3">
+        <nav aria-label={t.contents} className="story-contents">
+            <ul>
                 {items.map((item) => (
-                    <li key={item.href} className="grid gap-x-8 md:grid-cols-[13rem_1fr]">
+                    <li key={item.href}>
                         <span className="text-ink-soft">{item.period}</span>
-                        <span>
-                            <a href={item.href} className="squiggle">{item.title}</a>
-                        </span>
+                        <a href={item.href} className="link">{item.title}</a>
                     </li>
                 ))}
             </ul>
@@ -123,7 +126,7 @@ function Showcase({ tags, route, href, confidential, compact, locale = "en", ...
             href={route ? routePath(route, locale) : href}
             confidential={isConfidential}
             variant={compact ? "compact" : undefined}
-            sizes={compact ? STORY_COMPACT_CARD_SIZES : STORY_CARD_SIZES}
+            sizes={compact ? COMPACT_CARD_SIZES : CARD_SIZES}
             locale={locale}
         />
     );
@@ -132,8 +135,9 @@ function Showcase({ tags, route, href, confidential, compact, locale = "en", ...
 function ShowcaseGrid({ children, compact }: { children: React.ReactNode; compact?: boolean }) {
     return (
         <div
-            className={`mt-10 grid grid-cols-1 ${compact ? "gap-x-6 gap-y-10 md:grid-cols-3" : "gap-x-7 gap-y-12 md:grid-cols-2"
-            }`}
+            className={`mt-12 grid grid-cols-1 gap-x-6 ${compact
+                ? `${COMPACT_ON_PHONES} gap-y-10 md:grid-cols-2 lg:grid-cols-3 md:[&_h3]:text-[clamp(1.125rem,1.8vw,1.5rem)]`
+                : "gap-y-14 md:grid-cols-2 md:[&_h3]:text-[clamp(1.25rem,2.5vw,1.875rem)]"}`}
         >
             {children}
         </div>
@@ -155,25 +159,15 @@ interface EventRowProps {
 
 function EventRow({ date, name, place, role, href }: EventRowProps) {
     return (
-        <li className="relative flex items-baseline gap-x-4 text-base leading-7">
-            {/*
-              * A minor stop on the mooring line: hollow, smaller than the era mark.
-              * Centered on the line (6px) from an EventList placed directly in an Era.
-              */}
-            <span
-                className="absolute top-2.5 left-[calc(2px_-_var(--era-gutter))] size-2 border-2 border-ink-soft bg-water"
-                aria-hidden="true"
-            />
-            <span className="w-24 shrink-0 text-ink-soft">
-                {date}
-            </span>
-            <span className="flex flex-wrap items-baseline gap-x-4">
+        <li>
+            <span className="event-date">{date}</span>
+            <span className="event-what">
                 {href ? (
-                    <SmartLink href={href} className="squiggle">
+                    <SmartLink href={href} className="link font-bold">
                         {name}
                     </SmartLink>
                 ) : (
-                    <span className="text-ink">{name}</span>
+                    <span className="font-bold">{name}</span>
                 )}
                 <span className="text-ink-soft">
                     {place}
@@ -197,9 +191,10 @@ interface EventListProps {
     locale?: Locale;
 }
 
+/** The events of an era: a tab of the strip, reaching into the story with the dates still on it. */
 function EventList({ label, children, locale = "en" }: EventListProps) {
     return (
-        <ul aria-label={label ?? storyCopy[locale].events} className="my-8 space-y-2">
+        <ul aria-label={label ?? storyCopy[locale].events} className="events on-paper">
             {children}
         </ul>
     );
@@ -207,17 +202,32 @@ function EventList({ label, children, locale = "en" }: EventListProps) {
 
 function Lead({ children }: { children: React.ReactNode }) {
     return (
-        <p className="mt-5 mb-10 max-w-[40ch] text-balance text-xl leading-relaxed text-ink-soft md:text-2xl md:leading-relaxed">
-            {children}
-        </p>
+        <p className="story-lead">{children}</p>
     );
 }
 
 function PullQuote({ children }: { children: React.ReactNode }) {
     return (
-        <blockquote className="mt-24 md:mt-32 [&>p]:mb-0 [&>p]:max-w-[34ch] [&>p]:text-2xl [&>p]:leading-snug md:[&>p]:text-3xl md:[&>p]:leading-snug">
+        <blockquote className="story-quote">{children}</blockquote>
+    );
+}
+
+/**
+ * The story page: the collage of its head, then the document. The road in the
+ * picture runs down into the strip of paper that carries the periods
+ * (city/pages.css > The story).
+ */
+export function StoryFrame({ children }: { children: React.ReactNode }) {
+    return (
+        <section className="story">
+            <div className="story-art" aria-hidden="true">
+                <div className="story-city paper-box">
+                    <div className="paper story-road" />
+                    <div className="paper story-road-small" />
+                </div>
+            </div>
             {children}
-        </blockquote>
+        </section>
     );
 }
 
@@ -237,7 +247,6 @@ export const storyComponents: Record<Locale, MDXComponents> = {
         Showcase: (props: ShowcaseProps) => <Showcase {...props} locale="zh" />,
         EventList: (props: EventListProps) => <EventList {...props} locale="zh" />,
         Waterkant: (props: { date: string }) => <Waterkant {...props} locale="zh" />,
-        // CJK has no true italic; the accent stays upright and is carried by weight.
-        em: ({ children }) => <em className="font-bold not-italic">{children}</em>,
+        em: ({ children }) => <em className="font-bold">{children}</em>,
     },
 };

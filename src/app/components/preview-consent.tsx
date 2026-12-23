@@ -64,15 +64,15 @@ export function PreviewConsent({ id, src, title, backdrop, backdropAlt = "", cop
                             className="absolute inset-0 object-cover object-top blur-sm scale-105"
                         />
                     )}
-                    {/* A small solid panel, centered: the notice reads at full contrast over the blurred screenshot. */}
-                    <div className="relative flex max-w-[17rem] flex-col items-center gap-3 bg-water border-[3px] border-ink px-4 py-4 text-center">
+                    {/* A small slip of black paper, centered: the notice reads at full contrast over the blurred screenshot. */}
+                    <div className="slip relative flex max-w-[18rem] flex-col items-center gap-4 bg-ground px-6 pt-5 pb-6 text-center">
                         <p className="text-base leading-snug">
                             {copy.notice}
                         </p>
                         <button
                             type="button"
                             onClick={() => setLoaded(true)}
-                            className="button pixel-corners cursor-pointer text-base"
+                            className="button cursor-pointer text-base"
                         >
                             {copy.load}
                         </button>
