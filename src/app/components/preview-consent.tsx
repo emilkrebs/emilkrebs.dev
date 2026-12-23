@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import type { PreviewConsentCopy } from "../lib/i18n";
 
 interface PreviewConsentProps {
-    id: string;
     src: string;
     title: string;
     /** A real screenshot of the previewed page, shown until the visitor loads the live version. */
@@ -24,7 +23,7 @@ interface PreviewConsentProps {
  * mounted after the click, so nothing is requested from the third party
  * before the visitor agrees.
  */
-export function PreviewConsent({ id, src, title, backdrop, backdropAlt = "", copy, sizes = "100vw" }: PreviewConsentProps) {
+export function PreviewConsent({ src, title, backdrop, backdropAlt = "", copy, sizes = "100vw" }: PreviewConsentProps) {
     const [loaded, setLoaded] = useState(false);
     const [fadeIn, setFadeIn] = useState(false);
     const [gone, setGone] = useState(false);
@@ -36,7 +35,7 @@ export function PreviewConsent({ id, src, title, backdrop, backdropAlt = "", cop
     }, [loaded]);
 
     return (
-        <div id={id} className="relative size-full">
+        <div className="relative size-full">
             {loaded && (
                 <iframe
                     src={src}
@@ -72,7 +71,7 @@ export function PreviewConsent({ id, src, title, backdrop, backdropAlt = "", cop
                         <button
                             type="button"
                             onClick={() => setLoaded(true)}
-                            className="button cursor-pointer text-base"
+                            className="button text-base"
                         >
                             {copy.load}
                         </button>

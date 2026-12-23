@@ -2,7 +2,7 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import { rehypeProjectDoc } from "../lib/rehype-project-doc";
-import { DOC_HEADING, PROSE, PROSE_MEASURE } from "./project-layout";
+import { AlertLabel, DocHeading, PROSE, PROSE_MEASURE } from "./project-layout";
 import { SmartLink } from "./smart-link";
 
 /**
@@ -57,7 +57,7 @@ export const LINK_CLASS = "link [overflow-wrap:anywhere]";
 /** Shared by both documents; the plugin decides what survives and how. */
 const components = {
     h2: ({ children, id }: { children?: React.ReactNode; id?: string }) => (
-        <h2 id={id} className={DOC_HEADING}>{children}</h2>
+        <DocHeading id={id}>{children}</DocHeading>
     ),
     h3: ({ children, id }: { children?: React.ReactNode; id?: string }) => (
         <h3 id={id} className="mt-12 mb-3 text-2xl font-bold leading-snug">{children}</h3>
@@ -81,10 +81,9 @@ const components = {
         }
         if (className?.includes("readme-alert-label")) {
             return (
-                <p className="mb-2 flex items-center gap-2 font-bold">
-                    <span className="size-2 bg-signal" aria-hidden="true" />
+                <AlertLabel>
                     <span className="inline-block lowercase first-letter:uppercase">{children}</span>
-                </p>
+                </AlertLabel>
             );
         }
         return <p className={`mb-5 ${PROSE}`}>{children}</p>;
@@ -98,15 +97,10 @@ const components = {
     ol: ({ children }: { children?: React.ReactNode }) => (
         <ol className={`mb-5 list-decimal space-y-2 pl-6 ${PROSE}`}>{children}</ol>
     ),
-    li: ({ children }: { children?: React.ReactNode }) => <li>{children}</li>,
     strong: ({ children }: { children?: React.ReactNode }) => <strong className="font-bold">{children}</strong>,
-    em: ({ children }: { children?: React.ReactNode }) => <em>{children}</em>,
     del: ({ children }: { children?: React.ReactNode }) => <del className="line-through">{children}</del>,
-    code: ({ children }: { children?: React.ReactNode }) => (
-        <code className="bg-panel font-mono text-[0.85em] px-1.5 py-0.5 [overflow-wrap:anywhere]">{children}</code>
-    ),
     pre: ({ children }: { children?: React.ReactNode }) => (
-        <pre className="mt-1 mb-6 overflow-x-auto bg-panel px-5 py-4.5 font-mono text-base leading-relaxed [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-[length:inherit]">{children}</pre>
+        <pre className="mt-1 mb-6 overflow-x-auto bg-panel px-5 py-4.5 font-mono text-base leading-relaxed">{children}</pre>
     ),
     blockquote: ({ children, className }: { children?: React.ReactNode; className?: string }) =>
         className?.includes("readme-alert") ? (
@@ -122,7 +116,6 @@ const components = {
             <table className="w-full min-w-[560px] border-collapse text-base md:[&_td:first-child_code]:whitespace-nowrap">{children}</table>
         </div>
     ),
-    thead: ({ children }: { children?: React.ReactNode }) => <thead>{children}</thead>,
     th: ({ children }: { children?: React.ReactNode }) => (
         <th className="border-b-2 border-ink py-2.5 pr-8 text-left font-bold">{children}</th>
     ),
@@ -144,7 +137,7 @@ interface ReadmeProps {
 /** The project README, GitHub chrome stripped, anchors and all. */
 export function Readme({ content, sha, liftContents }: ReadmeProps) {
     return (
-        <div className="readme-doc project-readme">
+        <div className="readme-doc">
             <Markdown
                 remarkPlugins={[remarkGfm]}
                 rehypePlugins={[rehypeRaw, [rehypeProjectDoc, { sha, mode: "readme", liftContents }]]}

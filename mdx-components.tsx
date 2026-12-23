@@ -15,7 +15,6 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
             <h3 className="text-xl font-bold mb-3 mt-8">{children}</h3>
         ),
         p: ({ children }) => <p className="mb-5 max-w-[42rem]">{children}</p>,
-        em: ({ children }) => <em>{children}</em>,
         strong: ({ children }) => <strong className="font-bold">{children}</strong>,
         a: ({ children, href }) => (
             <SmartLink className="link" href={href ?? ""}>
@@ -28,9 +27,6 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         hr: () => <hr className="my-10 border-0" />,
         blockquote: ({ children }) => (
             <blockquote className="mb-4 bg-panel px-6 py-5">{children}</blockquote>
-        ),
-        code: ({ children }) => (
-            <code className="bg-panel font-mono text-[0.85em] px-1.5 py-0.5">{children}</code>
         ),
         ...storyComponents.en,
     };

@@ -1,7 +1,7 @@
 import { readFileSync } from "fs";
 import { join } from "path";
 import { ProjectDemo } from "./project-demo";
-import { DOC_HEADING, HeadLink, HeadMeta, JumpRow, PageSection, PROSE, PROSE_MEASURE, ProjectHero, ProjectShell, type HeadExit } from "./project-layout";
+import { DocHeading, HeadLink, HeadMeta, JumpRow, PageSection, PROSE, PROSE_MEASURE, ProjectHero, ProjectShell, type HeadExit } from "./project-layout";
 import { parseSkill, parseContents, Readme, SkillBody } from "./readme";
 import { copy, type Locale, type ProjectPageCopy } from "../lib/i18n";
 import type { OgImage } from "../lib/metadata";
@@ -159,12 +159,7 @@ export function ProjectPage({ locale }: { locale: Locale }) {
             </PageSection>
 
             <PageSection className="pb-28 md:pb-40">
-                <h2
-                    id={SKILLS_ANCHOR[locale]}
-                    className={DOC_HEADING}
-                >
-                    {t.skillsHeading}
-                </h2>
+                <DocHeading id={SKILLS_ANCHOR[locale]}>{t.skillsHeading}</DocHeading>
                 <p className={PROSE}>{t.skillsLead}</p>
                 <div className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-2">
                     {SKILL_SLUGS.map((slug) => (

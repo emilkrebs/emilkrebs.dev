@@ -6,7 +6,8 @@ import { join } from "path";
 import content from "../../content/healthstack.json";
 import { PlaceholderPlate } from "../../components/placeholder-plate";
 import {
-    DOC_HEADING,
+    AlertLabel,
+    DocHeading,
     HeadLink,
     HeadMeta,
     JumpRow,
@@ -148,9 +149,7 @@ function InlineText({ text }: { text: string }) {
         }
         if (part.length > 2 && part.startsWith("`") && part.endsWith("`")) {
             return (
-                <code key={i} className="bg-panel font-mono text-[0.85em] px-1.5 py-0.5">
-                    {part.slice(1, -1)}
-                </code>
+                <code key={i}>{part.slice(1, -1)}</code>
             );
         }
         const link = /^\[([^\]]+)\]\(route:([a-z_]+)\)$/.exec(part);
@@ -165,15 +164,6 @@ function InlineText({ text }: { text: string }) {
         }
         return part;
     });
-}
-
-/** An h2 set like the README's on /med-research-mcp. */
-function DocHeading({ id, children }: { id: string; children: string }) {
-    return (
-        <h2 id={id} className={DOC_HEADING}>
-            {children}
-        </h2>
-    );
 }
 
 /** A capability's facts, in the columns the prose leaves free. */
@@ -331,10 +321,7 @@ export default function HealthstackPage() {
                     <Prose text={page.intro} className="lg:col-span-6" />
                     {/* Set like the README's [!IMPORTANT] alert on /med-research-mcp. */}
                     <aside className="bg-panel p-6 md:p-7 lg:col-span-6">
-                        <p className="mb-2 flex items-center gap-2 font-bold">
-                            <span className="size-2 bg-signal" aria-hidden="true" />
-                            {preview.label}
-                        </p>
+                        <AlertLabel>{preview.label}</AlertLabel>
                         <Prose text={preview.body} />
                     </aside>
                 </div>

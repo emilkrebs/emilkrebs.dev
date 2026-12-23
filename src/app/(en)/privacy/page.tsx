@@ -1,10 +1,8 @@
-import RenderMarkdown from "../../components/markdown";
-import { Metadata } from "next";
 import { readFileSync } from "fs";
+import type { Metadata } from "next";
 import { join } from "path";
+import { LegalPage } from "../../components/legal-page";
 import { pageMetadata } from "../../lib/metadata";
-import { Analytics } from "../../components/analytics";
-import BackHeader from "../../components/back-header";
 
 export const metadata: Metadata = pageMetadata({
     route: "privacy",
@@ -15,11 +13,5 @@ export const metadata: Metadata = pageMetadata({
 const markdown = readFileSync(join(process.cwd(), "src/app/content/privacy.md"), "utf-8");
 
 export default function PrivacyPolicy() {
-    return (
-        <main id="main" className="w-full flex-1">
-            <Analytics />
-            <BackHeader route="privacy" />
-            <RenderMarkdown content={markdown} />
-        </main>
-    );
+    return <LegalPage route="privacy" content={markdown} />;
 }

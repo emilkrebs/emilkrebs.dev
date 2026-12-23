@@ -9,7 +9,7 @@ import { projectPageSchema } from "../lib/structured-data";
 
 /**
  * The parts /healthstack and /med-research-mcp set the same way: the page
- * shell, the head and its rows (block-link, jump row, metadata line with the
+ * shell, the head and its rows (button, jump row, metadata line with the
  * exits), the section, the prose measure and the captioned plate.
  * What is a page's own (the playground, spec tables and agent cards on
  * /healthstack, the README and skill cards on /med-research-mcp) stays in
@@ -173,7 +173,19 @@ interface PageSectionProps {
 }
 
 /** The heading of every section of a project page, authored or vendored. */
-export const DOC_HEADING = "display doc-heading";
+export function DocHeading({ id, children }: { id?: string; children?: ReactNode }) {
+    return <h2 id={id} className="display doc-heading">{children}</h2>;
+}
+
+/** The first line of a notice: a red mark and what kind of notice it is. */
+export function AlertLabel({ children }: { children: ReactNode }) {
+    return (
+        <p className="mb-2 flex items-center gap-2 font-bold">
+            <span className="size-2 bg-signal" aria-hidden="true" />
+            {children}
+        </p>
+    );
+}
 
 /** A section on the site's full measure: margin to margin. */
 export function PageSection({ id, className = "", children }: PageSectionProps) {

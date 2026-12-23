@@ -1,10 +1,52 @@
 import Image from "next/image";
 import { ExternalNotice } from "./external-notice";
-import { PlaceholderPlate } from "./placeholder-plate";
 import { PreviewConsent } from "./preview-consent";
 import { SmartLink } from "./smart-link";
 import { StatusLabel, TagLine } from "./tag";
 import { copy, storyCopy, type Locale } from "../lib/i18n";
+
+/** The looks a card can have. Each owns its sizes, so no page restyles a card from outside. */
+const VARIANTS = {
+    default: {
+        card: "flex flex-col gap-5",
+        plate: "aspect-16/10",
+        words: "",
+        title: "text-[1.75rem] md:text-3xl",
+        description: "",
+    },
+    /** A large plate with the text beside it. */
+    flagship: {
+        card: "grid items-end gap-x-6 gap-y-6 md:grid-cols-12",
+        plate: "aspect-16/10 md:col-span-8",
+        words: "md:col-span-4",
+        title: "text-4xl lg:text-5xl xl:text-[3.5rem]",
+        description: "",
+    },
+    /** In the story's narrower column. */
+    story: {
+        card: "flex flex-col gap-5",
+        plate: "aspect-16/10",
+        words: "",
+        title: "text-[1.75rem] md:text-[clamp(1.25rem,2.5vw,1.875rem)]/[1.2]",
+        description: "",
+    },
+    /** A small early project: square media, smaller type, and on phones a list with the plate beside the words. */
+    compact: {
+        card: "flex flex-col gap-5 max-md:grid max-md:grid-cols-[6.5rem_1fr]",
+        plate: "aspect-square",
+        words: "",
+        title: "text-[clamp(1rem,4.9vw,1.5rem)]/[calc(4/3)] md:text-[clamp(1.125rem,1.8vw,1.5rem)]/[calc(4/3)]",
+        description: "text-base",
+    },
+    /** NDA work: a blank plate, flatter on phones, no media and no details. */
+    confidential: {
+        card: "flex flex-col gap-5",
+        plate: "aspect-[5/2] md:aspect-square",
+        words: "",
+        title: "text-2xl md:text-[clamp(1.125rem,1.8vw,1.5rem)]/[calc(4/3)]",
+        description: "text-base",
+    },
+};
 
 export interface ProjectCardProps {
     name: string;
@@ -19,18 +61,11 @@ export interface ProjectCardProps {
     image?: string;
     /** A third-party live page, loaded only on click; the image stays visible until then. */
     preview?: string;
-    /** No screenshot yet: shows the shared pending plate instead. */
-    placeholder?: boolean;
     /** Names the link's destination; falls back to the generic "Open". */
     linkLabel?: string;
-    // Overrides the href with a different URL, if provided.
-    linkOverride?: string;
     /** A second link beside the main one. A plain anchor: it may leave the Next app (e.g. /playground/). */
     extraLink?: { href: string; label: string };
-    /** NDA work: a blank plate, no media, no details. */
-    confidential?: boolean;
-    /** flagship: large plate with the text beside it. compact: square media, smaller type. */
-    variant?: "flagship" | "compact";
+    variant?: keyof typeof VARIANTS;
     /** Flagship only: the plate on the right, the text on the left. */
     mirrored?: boolean;
     /** The media's rendered width, for srcset selection. */
@@ -48,34 +83,27 @@ export function ProjectCard({
     status,
     image,
     preview,
-    placeholder,
     linkLabel,
-    linkOverride,
     extraLink,
-    confidential,
-    variant,
+    variant = "default",
     mirrored,
     sizes = "100vw",
 }: ProjectCardProps) {
     const t = copy[locale];
-    const compact = variant === "compact";
-    const flagship = variant === "flagship";
+    const look = VARIANTS[variant];
+    const confidential = variant === "confidential";
     const label = linkLabel ?? t.open;
-    const link = linkOverride ?? href;
 
     return (
-        <article className={`group ${flagship ? "grid items-end gap-x-6 gap-y-6 md:grid-cols-12" : "flex flex-col gap-5"}`}>
-            {(preview || image || placeholder || confidential) && (
-                <div
-                    className={`relative overflow-hidden ${compact ? "aspect-square" : "aspect-16/10"} ${confidential ? "redacted" : "bg-panel"} ${flagship ? `md:col-span-8 ${mirrored ? "md:order-last" : ""}` : ""}`}
-                >
+        <article className={`group ${look.card}`}>
+            {(preview || image || confidential) && (
+                <div className={`relative overflow-hidden bg-panel ${look.plate} ${mirrored ? "md:order-last" : ""}`}>
                     {confidential ? (
                         <div className="absolute inset-0 grid place-items-center p-6">
                             <p className="bg-ground px-3 py-2 text-center text-base">{storyCopy[locale].confidentialNotice}</p>
                         </div>
                     ) : preview ? (
                         <PreviewConsent
-                            id={`consent-${name.toLowerCase().replace(/\s+/g, "-")}`}
                             src={preview}
                             title={`${name}${t.previewTitleSuffix}`}
                             backdrop={image}
@@ -83,7 +111,7 @@ export function ProjectCard({
                             copy={t.consent}
                             sizes={sizes}
                         />
-                    ) : image ? (
+                    ) : image && (
                         <Image
                             src={image}
                             alt={`${name}${t.screenshotAltSuffix}`}
@@ -92,24 +120,22 @@ export function ProjectCard({
                             unoptimized={image.endsWith(".svg")}
                             className={image.endsWith(".svg") ? "object-contain p-6 sm:p-8" : "object-cover object-top"}
                         />
-                    ) : (
-                        <PlaceholderPlate label={name} />
                     )}
                 </div>
             )}
-            <div className={flagship ? "md:col-span-4" : ""}>
+            <div className={look.words}>
                 <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                    <h3 className={`display ${flagship ? "text-4xl lg:text-5xl xl:text-[3.5rem]" : compact ? "text-2xl" : "text-[1.75rem] md:text-3xl"}`}>{name}</h3>
+                    <h3 className={`display ${look.title}`}>{name}</h3>
                     {status && <StatusLabel>{status}</StatusLabel>}
                 </div>
-                <p className={`mt-3 max-w-[46ch] ${compact ? "text-base" : ""}`}>{description}</p>
+                <p className={`mt-3 max-w-[46ch] ${look.description}`}>{description}</p>
                 {tags.length > 0 && <TagLine tags={tags} className="mt-2" />}
                 <div className="mt-4 flex flex-wrap items-baseline gap-x-7 gap-y-2">
-                    {link ? (
+                    {href ? (
                         notice ? (
-                            <ExternalNotice href={link} title={name} copy={t.externalNotice} label={label} />
+                            <ExternalNotice href={href} title={name} copy={t.externalNotice} label={label} />
                         ) : (
-                            <SmartLink href={link} className="link link-lead font-bold">
+                            <SmartLink href={href} className="link link-lead font-bold">
                                 {label}
                                 <span className="sr-only">: {name}</span>
                             </SmartLink>

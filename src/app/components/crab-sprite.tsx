@@ -5,9 +5,9 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 /**
  * The footer's one gated easter egg: a simple pixel-art crab (Krebs = crab)
  * living on the edge of the footer's paper: a low, wide, symmetric 32x40 sprite with
- * a 1px black outline (black in both schemes), flat red shell and two open side
+ * a 1px black outline, flat red shell and two open side
  * pincers, redrawn from Emil's 8-bit crab references. All eight poses live in
- * one 256x40 sprite sheet shared by both color schemes, so the whole egg costs
+ * one 256x40 sprite sheet, so the whole egg costs
  * a single image request and the pose is a background-position offset, not a
  * URL swap. Inert on load; hovering blinks once, a click holds the whole
  * pincers up in a wave, then the arrow keys scuttle it sideways along the edge.
