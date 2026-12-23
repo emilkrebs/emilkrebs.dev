@@ -42,7 +42,7 @@ The two halves of that request are two kinds of thing on the page, and neither a
 
 **References, not material.** The covers are a reference for the language (a night city in hard black and white, a photograph used as the walls of a room, scissored photocopies, one shot of colour). Nothing from them is used or redrawn.
 
-**Anti-references (binding).** The first design: purple-blue gradients, gradient text, glassmorphism, a pulsing status dot, a bouncing avatar, emoji buttons, icon walls, tag pills. The fjord: pixel art, dithering, anything that reads as a game. The usual cyberpunk: acid green on black, glitch text, scan lines, HUD frames, fake terminals. And because one of the two is a real city in China: no cameras, watching eyes, masks, police or crowds, nothing that turns it into a comment on surveillance.
+**Anti-references (binding).** The first design: purple-blue gradients, gradient text, glassmorphism, a pulsing status dot, a bouncing avatar, emoji buttons, icon walls, tag pills. The fjord: pixel art, dithering, anything that reads as a game. The usual cyberpunk: acid green on black, glitch text, scan lines, HUD frames, fake terminals. And because one of the two is a real city in China: no cameras, watching eyes, masks, police or crowds, nothing that turns it into a comment on surveillance. The one exception is the English page's VailNote card, which shows no city: see The eyes.
 
 ## Colors
 
@@ -83,6 +83,15 @@ Rules: sentence case everywhere, no letterspaced capitals, no small label above 
 
 `src/app/components/folded-room.tsx`, `src/app/city/room.css`. The page ends inside the city: one photograph whose lines all run to one point (the promenade at night in Kiel, the stairs into the metro in Qingdao), folded in CSS 3D into a floor, two walls and a ceiling, with Contact on the back wall. It folds up while it scrolls into view and turns a few degrees towards the pointer. Without scroll-driven animation, without JavaScript and with reduced motion it is simply a room. The text on the back wall is flat, selectable text.
 
+## The eyes
+
+`src/app/components/watched.tsx`, `src/app/city/watched.css`, cut in `art/eyes.mjs`. Five eyes lie on VailNote's plate and look at the note field: you are being watched. Point at the card, or reach its link with the keyboard, and a second sheet with VailNote on it is laid over them; leave, and they come back one after the other (owner request, 2026-12-24). It is the product that covers them, so under the pointer the plate is the plain screenshot.
+
+- **One eye, five times:** all of them are cut from a photograph from the 1860s in which a woman looks through a picture frame. The ones on the left are mirrored. The headline on the screenshot, "Share secrets that vanish.", and the note field stay free.
+- **On a touch screen** the scroll lays the sheet down while the plate passes the middle of the screen. Where nothing could cover them (no scroll timelines, or reduced motion on a touch screen) there are no eyes.
+- **English only.** The Chinese page shows a real city in China, and there the same picture would be a comment on it (see Overview). `watched` in `landing.tsx` names the language.
+- Used nowhere else: not on the story's VailNote card, not on another product.
+
 ## Portrait
 
 The real, unretouched photo of Emil, cut out with scissors and leaning out of the television: his head is in front of the set, the rest of him behind its glass, his folded arm on its lower edge like on a windowsill. It keeps the green face-reticle and the "Thinking..." chip: owner decision, 2026-10-19, they say that there is a human behind the page. Do not propose removing or reshooting them. The reticle is decorative, static, and used nowhere else.
@@ -95,7 +104,7 @@ Pictures of the city run to the edges of the window; everything that is read, an
 
 - **Hero:** the picture, the name, then the claim on the left and the plain links with one button (Email) on the right. Fits the first viewport. No scroll cue.
 - **What I do / Work:** see The cut-up. Four strengths, each naming concrete artifacts, no links except the Eclipse Langium Committer phrase, which links to its public election record (owner decision, 2026-12-15).
-- **Projects:** Prami and Healthstack lead with an eight-column plate and their text beside it, mirrored. The other six run in pairs of seven and five columns, the wider plate changing sides (`PAIRS` in `landing.tsx`). Nothing here is crooked: the products are the exact half. Order: VailNote, Med Research MCP, WatchLock, BIPoC, Langium Showcase, This site; the Langium Showcase stays near the end and never leads (owner decision, 2026-11-23). Healthstack carries a second link straight to `/playground/`. The list closes with one link into /story.
+- **Projects:** Prami and Healthstack lead with an eight-column plate and their text beside it, mirrored. The other six run in pairs of seven and five columns, the wider plate changing sides (`PAIRS` in `landing.tsx`). Nothing here is crooked, except the eyes on VailNote: the products are the exact half. Order: VailNote, Med Research MCP, WatchLock, BIPoC, Langium Showcase, This site; the Langium Showcase stays near the end and never leads (owner decision, 2026-11-23). Healthstack carries a second link straight to `/playground/`. The list closes with one link into /story.
 - **Contact:** one line of intent, then the address itself at display size. No form, no icon row.
 - **Footer:** a strip of white paper. Name, place, copyright, every link, the resume, the photo credits.
 
@@ -143,7 +152,7 @@ A collage is made by hand, so it moves by hand: in held frames, put down, nudged
 
 - **Once, on load:** the sheets of the first screen are laid down, the hand finds the dial, the television switches on. About two seconds. The name and the claim are there from the start.
 - **Once, on arrival:** the four pieces of the waterfront are laid down, and the room folds up with the scroll.
-- **In answer to the visitor:** the sheets shift a few pixels against each other with the pointer, the portrait turns to colour, the dial turns, links and buttons react.
+- **In answer to the visitor:** the sheets shift a few pixels against each other with the pointer, the portrait turns to colour, the dial turns, VailNote covers the eyes, links and buttons react.
 
 Nothing moves by itself after that. The demo recording on `/med-research-mcp` is the only thing that plays by itself, because it is that page's evidence. `prefers-reduced-motion` stops all of it, and without JavaScript the finished picture is simply there.
 
@@ -164,4 +173,4 @@ Don't:
 - No fake terminals, dashboards or chat windows.
 - No numbered section prefixes, no letterspaced capitals, no arrow glyphs on links.
 - No emoji, no stock portraits, no AI portraits.
-- No collage moment on every section. A page gets one at its head, the landing page has four, legal pages have none.
+- No collage moment on every section. A page gets one at its head, the landing page has four and the eyes on VailNote, legal pages have none.

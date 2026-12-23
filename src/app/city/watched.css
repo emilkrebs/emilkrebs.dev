@@ -1,0 +1,122 @@
+/* The eyes on VailNote's plate and the sheet that covers them
+   (components/watched.tsx). DESIGN.md > The eyes. */
+
+/* Nobody is watched who has no way to stop it: the eyes only appear where the
+   pointer or the scroll can cover them. Everywhere else the product is simply there. */
+.eyes {
+    position: absolute;
+    inset: 0;
+    display: none;
+}
+
+/* The product again, on a sheet of its own. Its white edge is only there while it moves (paper-edge): at rest it
+   would lie outside the plate, but a plate that ends between two pixels lets a white line through. */
+.veil {
+    --from-x: 7%;
+    --from-y: -58%;
+    --from-turn: -5deg;
+
+    position: absolute;
+    inset: 0;
+    outline: 0.6rem solid transparent;
+    visibility: hidden;
+}
+
+.eye-1 {
+    --at: rotate(3deg);
+    --from-x: 20px;
+    --from-y: -30px;
+    --from-turn: 6deg;
+
+    scale: -1 1;
+}
+
+.eye-2 {
+    --at: rotate(-2deg);
+    --wait: 0.16s;
+    --from-x: 24px;
+    --from-y: 26px;
+    --from-turn: -5deg;
+
+    scale: -1 1;
+}
+
+.eye-3 {
+    --at: rotate(2deg);
+    --wait: 0.08s;
+    --from-x: 30px;
+    --from-y: 14px;
+    --from-turn: 7deg;
+}
+
+.eye-4 {
+    --at: rotate(-4deg);
+    --wait: 0.3s;
+    --from-x: 26px;
+    --from-y: -18px;
+    --from-turn: -6deg;
+}
+
+.eye-5 {
+    --at: rotate(5deg);
+    --wait: 0.24s;
+    --from-x: -14px;
+    --from-y: 22px;
+    --from-turn: 8deg;
+
+    scale: -1 1;
+}
+
+@media (hover: hover) {
+    .eyes {
+        display: block;
+    }
+
+    .group:is(:hover, :has(:focus-visible)) .veil {
+        visibility: visible;
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    /* Once the sheet is gone they are back, one after the other. */
+    .group:not(:hover, :has(:focus-visible)) .eyes .paper {
+        animation: lay 0.3s steps(1, end) var(--wait, 0s) both;
+    }
+
+    .group:is(:hover, :has(:focus-visible)) .veil {
+        animation: lay 0.42s steps(1, end) both, paper-edge 0.42s steps(1, end) both;
+    }
+}
+
+@keyframes paper-edge {
+    0% {
+        outline-color: var(--color-paper);
+    }
+
+    98%,
+    100% {
+        outline-color: transparent;
+    }
+}
+
+/* A touch screen cannot point: there the sheet is laid down in the same held
+   frames while the plate passes the middle of the screen. The timeline belongs to the
+   plate, because for everything in it the nearest scroller is the plate's clipping box. */
+@supports (animation-timeline: view()) {
+    @media (hover: none) and (prefers-reduced-motion: no-preference) {
+        .watched {
+            view-timeline: --watched;
+        }
+
+        .eyes {
+            display: block;
+        }
+
+        .veil {
+            visibility: visible;
+            animation: lay steps(1, end) both, paper-edge steps(1, end) both;
+            animation-timeline: --watched;
+            animation-range: cover 42% cover 56%;
+        }
+    }
+}

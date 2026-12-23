@@ -3,6 +3,7 @@
 @import "./city/cuts.css" layer(components);
 @import "./city/paper.css" layer(components);
 @import "./city/landing.css" layer(components);
+@import "./city/watched.css" layer(components);
 @import "./city/room.css" layer(components);
 @import "./city/story.css" layer(components);
 @import "./city/project.css" layer(components);

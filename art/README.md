@@ -8,6 +8,7 @@
 - `cuts.mjs`: the scissors. Writes every piece of paper, a list of points, and
   the print each city's room is folded from to `src/app/city/cuts.css`. It
   needs no photographs, and CI fails when the file is not up to date.
+- `eyes.mjs`: the eyes on VailNote's plate, for the same two tools.
 - `cities`: what the two tools above work on, one file per city: the crops,
   how each is printed, and the corners of every piece. After changing a crop,
   run both.
@@ -26,7 +27,7 @@ Emil's own photographs, taken with a phone in 2026.
 the time, the place and the device they were taken with. The scripts drop all
 of it, so only the printed results are published, and a build never needs the
 sources. To run `collage.mjs` again, copy the photographs to `art/source`
-under the names below and lift the two found ones off their backgrounds:
+under the names below and lift the hand and the television off their backgrounds:
 
 ```sh
 swift art/cutout.swift art/source/hand.jpg art/source/hand.png
@@ -57,6 +58,7 @@ commercial use and changes.
 | `qingdao/shore.jpg` | The walkway on the shore | © Emil Krebs |
 | `qingdao/pier.jpg` | Zhanqiao pier at night | © Emil Krebs |
 | `portrait.png` | Emil, cut out by hand in Affinity, the empty margin trimmed off | © Emil Krebs |
+| `eyes/pierson.jpg` | [Scherzo di Follia](https://www.metmuseum.org/art/collection/search/285608), Pierre-Louis Pierson, 1861-67, printed about 1930, The Metropolitan Museum of Art | CC0 |
 | `hand.jpg` | [La main de Madame Hugo](https://commons.wikimedia.org/wiki/File:Auguste_Vacquerie_-_La_main_de_Madame_Hugo_-_Google_Art_Project.jpg), Auguste Vacquerie, about 1853 | public domain |
 | `tv.jpg` | [Vintage television](https://www.rawpixel.com/image/5904973/vintage-television-free-public-domain-cc0-photo), rawpixel | CC0 |
 

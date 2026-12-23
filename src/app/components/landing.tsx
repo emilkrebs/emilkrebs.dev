@@ -27,6 +27,8 @@ interface ProjectBase {
     image?: string | Record<Locale, string>;
     /** A third-party live page, loaded on click over the image. */
     preview?: string;
+    /** The one language whose page lays eyes on the image. */
+    watched?: Locale;
     notice?: boolean;
     /** Target of the card's second link; its label comes from the copy. */
     extraHref?: string;
@@ -58,6 +60,8 @@ const PROJECT_BASE: ProjectBase[] = [
         href: "https://vailnote.com/",
         tags: ["TypeScript", "Fresh", "Deno", "MongoDB"],
         image: "/pictures/vailnote.webp",
+        // Never on the Chinese page: there they would be a comment on a real city. DESIGN.md > The eyes.
+        watched: "en",
     },
     {
         id: "med-research-mcp",
@@ -240,6 +244,7 @@ function ProjectEntry({ project, locale, sizes, flagship, mirrored }: ProjectEnt
             notice={project.notice}
             image={image}
             preview={project.preview}
+            watched={project.watched === locale}
             linkLabel={project.linkLabel}
             extraLink={
                 project.extraHref && project.extraLinkLabel

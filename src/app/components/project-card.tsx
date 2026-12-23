@@ -3,6 +3,7 @@ import { ExternalNotice } from "./external-notice";
 import { PreviewConsent } from "./preview-consent";
 import { SmartLink } from "./smart-link";
 import { StatusLabel, TagLine } from "./tag";
+import { Watched } from "./watched";
 import { copy, storyCopy, type Locale } from "../lib/i18n";
 
 /** The looks a card can have. Each owns its sizes, so no page restyles a card from outside. */
@@ -61,6 +62,8 @@ export interface ProjectCardProps {
     image?: string;
     /** A third-party live page, loaded only on click; the image stays visible until then. */
     preview?: string;
+    /** Eyes lie on the image until a visitor points at the card. */
+    watched?: boolean;
     /** Names the link's destination; falls back to the generic "Open". */
     linkLabel?: string;
     /** A second link beside the main one. A plain anchor: it may leave the Next app (e.g. /playground/). */
@@ -83,6 +86,7 @@ export function ProjectCard({
     status,
     image,
     preview,
+    watched,
     linkLabel,
     extraLink,
     variant = "default",
@@ -93,11 +97,18 @@ export function ProjectCard({
     const look = VARIANTS[variant];
     const confidential = variant === "confidential";
     const label = linkLabel ?? t.open;
+    const picture = image && {
+        src: image,
+        fill: true,
+        sizes,
+        unoptimized: image.endsWith(".svg"),
+        className: image.endsWith(".svg") ? "object-contain p-6 sm:p-8" : "object-cover object-top",
+    };
 
     return (
         <article className={`group ${look.card}`}>
             {(preview || image || confidential) && (
-                <div className={`relative overflow-hidden bg-panel ${look.plate} ${mirrored ? "md:order-last" : ""}`}>
+                <div className={`relative overflow-hidden bg-panel ${look.plate} ${mirrored ? "md:order-last" : ""} ${watched ? "watched" : ""}`}>
                     {confidential ? (
                         <div className="absolute inset-0 grid place-items-center p-6">
                             <p className="bg-ground px-3 py-2 text-center text-base">{storyCopy[locale].confidentialNotice}</p>
@@ -111,15 +122,15 @@ export function ProjectCard({
                             copy={t.consent}
                             sizes={sizes}
                         />
-                    ) : image && (
-                        <Image
-                            src={image}
-                            alt={`${name}${t.screenshotAltSuffix}`}
-                            fill
-                            sizes={sizes}
-                            unoptimized={image.endsWith(".svg")}
-                            className={image.endsWith(".svg") ? "object-contain p-6 sm:p-8" : "object-cover object-top"}
-                        />
+                    ) : picture && (
+                        <>
+                            <Image {...picture} alt={`${name}${t.screenshotAltSuffix}`} />
+                            {watched && (
+                                <Watched>
+                                    <Image {...picture} alt="" />
+                                </Watched>
+                            )}
+                        </>
                     )}
                 </div>
             )}

@@ -3,7 +3,8 @@
  * The scissors. Writes src/app/city/cuts.css: every piece of paper the
  * collage is laid from, as clip-path polygons.
  *
- * The pieces of a city are in art/cities. A piece is a sheet collage.mjs has
+ * The pieces of a city are in art/cities, the eyes on VailNote's plate in
+ * art/eyes.mjs. A piece is a sheet collage.mjs has
  * printed, its corners in that photograph's own units, and where the
  * photograph lies in the box all pieces of a picture share (scale k, offset
  * x y, in box units). A box has its own size in every city, and the CSS reads
@@ -22,6 +23,7 @@
  */
 import { writeFile } from "node:fs/promises";
 import * as CITIES from "./cities/index.mjs";
+import * as EYES from "./eyes.mjs";
 
 /** The two products' marks, cut out of black paper. The mark itself is an image on top, in its own colours. */
 const MARK_BOX = [560, 540];
@@ -62,9 +64,9 @@ const share = (value, whole) => round((value / whole) * 100);
 const boxes = (entries) => entries.map(([name, [width, height]]) => `    --box-${name}: ${width} / ${height};\n`).join("");
 
 /** The photograph under a piece: the file, and the crop's width and corner as shares of the box. */
-function photograph({ print, k, x, y }, { area, unit }, city, width) {
+function photograph({ print, k, x, y }, { area, unit }, folder, width) {
     return `
-    --print: url("./${city}/${print}");
+    --print: url("./${folder}/${print}");
     --print-size: ${share((area.width / unit) * k, width)}% auto;
     --print-at: ${share(x + (area.left / unit) * k, width)}cqw ${share(y + (area.top / unit) * k, width)}cqw;`;
 }
@@ -115,7 +117,9 @@ function cityRules(city, { PRINTS, BOXES, PIECES, ROOM }) {
 const rules = [
     `:root {\n${boxes([["mark", MARK_BOX]])}}\n`,
     ...Object.entries(MARKS).map(([name, piece]) => `.${name} {${outlines(name, piece, MARK_BOX)}\n}\n`),
+    ...Object.entries(EYES.PIECES).map(([name, piece]) =>
+        `.${name} {${photograph(piece, EYES.PRINTS[piece.print], "eyes", EYES.BOX[0])}${outlines(name, piece, EYES.BOX)}\n}\n`),
     ...Object.entries(CITIES).flatMap(([name, city]) => cityRules(name, city)),
 ];
-await writeFile("src/app/city/cuts.css", `/* Written by art/cuts.mjs: change the corner points in art/cities, not here. */\n\n${rules.join("\n")}`);
+await writeFile("src/app/city/cuts.css", `/* Written by art/cuts.mjs: change the corner points in art/cities or art/eyes.mjs, not here. */\n\n${rules.join("\n")}`);
 console.log(`cuts.css: ${Object.entries(CITIES).map(([name, { PIECES }]) => `${Object.keys(PIECES).length} pieces of ${name}`).join(", ")}`);

@@ -3,7 +3,8 @@
  * The photocopier. Turns the photographs in art/source into the site's
  * collage: the sheets of each city (src/app/city/<city>, CSS backgrounds), its
  * channel on the television and the scissored cut-outs
- * (public/pictures/collage). What a city prints, and how, is in art/cities;
+ * (public/pictures/collage). What a city prints, and how, is in art/cities,
+ * the eyes on VailNote's plate are in art/eyes.mjs;
  * where every photograph comes from, and under which licence, in art/README.md.
  *
  * Run it from the repository root: node art/collage.mjs [name...]
@@ -12,6 +13,7 @@
 import { stat } from "node:fs/promises";
 import sharp from "sharp";
 import * as CITIES from "./cities/index.mjs";
+import { PRINTS as EYES } from "./eyes.mjs";
 
 const SOURCE = "art/source";
 const PAPER = "#f1f1ee";
@@ -147,15 +149,19 @@ const cut = (options) => async (name, out) =>
 const photo = ({ area, width, gain = 1.2, offset = 0 }) => async (name, out) =>
     sharp(`${SOURCE}/${name}.jpg`).autoOrient().extract(area).resize({ width }).linear(gain, offset).webp({ quality: 76 }).toFile(out);
 
+/** The sheets in one folder of src/app/city. */
+const sheetJobs = (folder, prints) => Object.entries(prints).map(([file, print]) =>
+    [`${folder}/${print.photo}`, `src/app/city/${folder}/${file}`, print.colour ? photo(print) : plate(print)]);
+
 /** A city's sheets, and its channel on the television. */
 const cityJobs = ([city, { PRINTS, CHANNEL }]) => [
-    ...Object.entries(PRINTS).map(([file, print]) =>
-        [`${city}/${print.photo}`, `src/app/city/${city}/${file}`, print.colour ? photo(print) : plate(print)]),
+    ...sheetJobs(city, PRINTS),
     [`${city}/${CHANNEL.photo}`, `public/pictures/collage/${city}.webp`, photo(CHANNEL)],
 ];
 
 const JOBS = [
     ...Object.entries(CITIES).flatMap(cityJobs),
+    ...sheetJobs("eyes", EYES),
     ["portrait", "public/pictures/portrait.webp", cut({ print: original, width: 1000, edge: 13, tolerance: 4 })],
     ["hand", "public/pictures/collage/hand.webp", cut({ width: 1300, lo: 0.2, hi: 0.78, clahe: 4, grain: 30 })],
     ["tv", "public/pictures/collage/television.webp", cut({ width: 1200, tolerance: 4, lo: 0.1, hi: 0.8, clahe: 4, grain: 26, hole: screen })],
