@@ -9,6 +9,7 @@ colors:
   paper: "#f1f1ee"
   hairline: "rgb(241 241 238 / 26%)"
   signal: "#ff4530"
+  orange: "#ff8a1f"
   reticle: "#22c55e"
 typography:
   display:
@@ -49,7 +50,8 @@ Tokens live in `src/app/globals.css`. There is one dark world and no light varia
 - **Panel** - the one raised tone: plates behind transparent marks, code, alerts.
 - **Ink, ink-soft** - text, and secondary text. Both hold 4.5:1 on ground and panel.
 - **Paper** - the white of the sheets. `.on-paper` turns a whole field into paper and swaps the inks (Work, the footer).
-- **Signal** - the red of the May Wind sculpture in Fushan Bay. Marks, focus rings and hover only, never running text, never a surface at rest.
+- **Signal** - the red of the May Wind sculpture in Fushan Bay. Marks and focus rings only, never running text, never a surface at rest.
+- **Orange** - a link's underline under the pointer, nowhere else (owner request, 2026-12-23). On paper it is darker (`#d95f00`), so the line stays visible.
 - **Reticle** - the portrait's face-reticle and chip, nowhere else.
 
 ## Typography
@@ -121,8 +123,8 @@ The generated paper, cloud, meander, crackle and stone textures were a proposal 
 
 ## Components
 
-- **link:** a 2px underline in the ink. On hover, or when the project it belongs to is hovered, it turns into a red wave: the squiggle an editor puts under code that needs attention. It replaces arrows; links carry no arrow glyphs. `link-lead` is the bold link of a project, `link-lg` the address in Contact.
-- **button:** a slip of paper, square, bold, red on hover. Rare: Email on the first screen, the head of a project page, the two consent gates.
+- **link:** a 2px underline in the ink. On hover, or when the project it belongs to is hovered, the line turns orange and stays straight; a wavy line was tried and rejected (owner, 2026-12-23). It replaces arrows; links carry no arrow glyphs. `link-lead` is the bold link of a project, `link-lg` the address in Contact.
+- **button:** a slip of paper, square, bold, lifted and slightly crooked on hover. Rare: Email on the first screen, the head of a project page, the two consent gates.
 - **project-card:** a plate and the words under or beside it. No box around them. Name, one sentence, the stack as a plain comma-separated line, the link naming its destination ("Open vailnote.com"), whose accessible name includes the project.
 - **product plate:** 16:10 (square on compact cards), square corners. The project's own designed banner or mark where one exists (Prami, Healthstack, Med Research MCP, WatchLock), otherwise a real screenshot. Owner decision, 2026-11-23: the banners stay, do not propose replacing them with screenshots. Full colour, never tinted. The "This site" plate is a screenshot of the current hero and is retaken whenever the hero changes, together with `public/og/default.jpg`. The project page's share image, `public/og/med-research-mcp.jpg`, is its head without the buttons.
 - **consent-gated preview:** a third-party page loads only after a click. Until then its real screenshot stands in, blurred (the one sanctioned blur, owner decision, 2026-11-23), behind a small solid panel with the notice and the button.

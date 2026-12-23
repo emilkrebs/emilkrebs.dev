@@ -17,8 +17,10 @@
     --color-ink-soft: #aeaea8;
     --color-paper: #f1f1ee;
     --color-hairline: rgb(241 241 238 / 26%);
-    /* The red of Fushan Bay at night: marks, focus and the answer to a pointer. */
+    /* The red of Fushan Bay at night: marks and focus. */
     --color-signal: #ff4530;
+    /* A link's underline under the pointer, nowhere else. */
+    --color-orange: #ff8a1f;
     /* The portrait's face-reticle and chip, nowhere else. */
     --color-reticle: #22c55e;
 }
@@ -73,7 +75,7 @@ i {
         text-wrap: balance;
     }
 
-    /* A link is underlined. Under the pointer the line turns into the squiggle an editor draws below code. */
+    /* A link is underlined. Under the pointer the line turns orange. */
     .link {
         text-decoration: underline 2px;
         text-underline-offset: 0.26em;
@@ -82,8 +84,7 @@ i {
 
     .link:hover,
     .group:hover .link-lead {
-        text-decoration-style: wavy;
-        text-decoration-color: var(--color-signal);
+        text-decoration-color: var(--color-orange);
     }
 
     .link-lg {
@@ -116,6 +117,7 @@ i {
         --color-ink: #000;
         --color-ink-soft: #4b4b47;
         --color-hairline: rgb(0 0 0 / 24%);
+        --color-orange: #d95f00;
         background-color: var(--color-paper);
         color: var(--color-ink);
     }

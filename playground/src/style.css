@@ -29,8 +29,10 @@
   --ink-soft: #aeaea8;
   --paper: #f1f1ee;
   --hairline: rgb(241 241 238 / 26%);
-  /* Marks, focus and the answer to a pointer. */
+  /* Marks and focus. */
   --signal: #ff4530;
+  /* A link's underline under the pointer. */
+  --orange: #ff8a1f;
   /* A warning, here and in the editor: between the signal and the yellow ink. */
   --amber: #ff9f1c;
   --margin: 1.25rem;
@@ -89,10 +91,10 @@ a {
   text-decoration-skip-ink: none;
 }
 
-/* The site's hover: the line turns into the squiggle an editor draws below code. */
+/* The site's hover: the line turns orange. */
 a:hover,
 button:hover {
-  text-decoration: underline wavy 2px var(--signal);
+  text-decoration: underline 2px var(--orange);
   text-underline-offset: 0.26em;
   text-decoration-skip-ink: none;
 }

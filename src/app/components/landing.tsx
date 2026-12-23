@@ -106,7 +106,7 @@ const EDGE = "px-4 md:px-6";
 const H2 = "display text-[15vw] leading-[0.8] md:text-[clamp(3.5rem,7.4vw,9rem)]";
 
 function Nav({ t, locale }: { t: LandingCopy; locale: Locale }) {
-    const linkClass = "py-2 hover:underline hover:decoration-2 hover:underline-offset-[0.3em]";
+    const linkClass = "py-2 hover:underline hover:decoration-orange hover:decoration-2 hover:underline-offset-[0.3em]";
     return (
         <nav aria-label={t.navAria} className="nav-sky sticky top-0 z-50">
             <div className={`flex h-16 items-center gap-3 max-md:justify-between md:gap-11 ${EDGE}`}>
