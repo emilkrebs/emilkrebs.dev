@@ -2,6 +2,13 @@
    creased into five planes. Its lines meet behind the back wall. The prints are
    made by art/collage.mjs; the idea is in DESIGN.md > The room. */
 
+/* The promenade along the harbour: night on the ceiling, lamps and water on the walls, slabs on the floor. */
+[data-city="kiel"] {
+    --room-print: url("./kiel/promenade.avif");
+    --room-print-small: url("./kiel/promenade-small.avif");
+    --room-ratio: 1.101; /* height by width */
+}
+
 /* The stairs into the metro: lamps on the ceiling, steel on the walls, steps on the floor. */
 [data-city="qingdao"] {
     --room-print: url("./qingdao/metro.avif");

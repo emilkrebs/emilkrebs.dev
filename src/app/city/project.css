@@ -11,7 +11,7 @@
     overflow-x: clip;
 }
 
-/* One line at every width: --chars is the length of the name. A short name ends before the clock tower. */
+/* One line at every width: --chars is the length of the name. A short name ends before the tower. */
 .project-name {
     position: relative;
     z-index: 1;
@@ -91,6 +91,11 @@
     bottom: 0;
     left: 12%;
     width: 50%;
+}
+
+/* The railing runs away to the right: the mark lies on the cobbles beside it. */
+[data-city="kiel"] .scene-med-research .scene-mark {
+    left: 50%;
 }
 
 .doc-heading {

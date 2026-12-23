@@ -143,9 +143,9 @@ const plate = (options, quality = 40) => async (name, out) => {
 const cut = (options) => async (name, out) =>
     (await scissor(`${SOURCE}/${name}.png`, options)).webp({ quality: 76, alphaQuality: 90 }).toFile(out);
 
-/** A photograph that keeps its colours. sharp drops the camera's data, so no place or phone is published. */
-const photo = ({ area, width }) => async (name, out) =>
-    sharp(`${SOURCE}/${name}.jpg`).autoOrient().extract(area).resize({ width }).linear(1.2).webp({ quality: 76 }).toFile(out);
+/** A photograph that keeps its colours, with its contrast raised (`gain`) and darkened (`offset`). sharp drops the camera's data, so no place or phone is published. */
+const photo = ({ area, width, gain = 1.2, offset = 0 }) => async (name, out) =>
+    sharp(`${SOURCE}/${name}.jpg`).autoOrient().extract(area).resize({ width }).linear(gain, offset).webp({ quality: 76 }).toFile(out);
 
 /** A city's sheets, and its channel on the television. */
 const cityJobs = ([city, { PRINTS, CHANNEL }]) => [

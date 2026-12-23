@@ -19,7 +19,8 @@ The scripts run from the repository root with `node`.
 
 # Photographs
 
-The city is Qingdao in Emil's own photographs, taken with a phone in 2026.
+The cities are Kiel (the English pages) and Qingdao (the Chinese ones) in
+Emil's own photographs, taken with a phone in 2026.
 `art/source` is not in the repository: the originals are his, and they carry
 the time, the place and the device they were taken with. The scripts drop all
 of it, so only the printed results are published, and a build never needs the
@@ -31,7 +32,7 @@ swift art/cutout.swift art/source/hand.jpg art/source/hand.png
 swift art/cutout.swift art/source/tv.jpg art/source/tv.png
 ```
 
-`node art/collage.mjs qingdao/pier qingdao/towers` prints only those
+`node art/collage.mjs kiel/tower qingdao/pier` prints only those
 photographs.
 
 The credits are on the site at `/imprint/#photo-credits`; a new photograph
@@ -40,6 +41,14 @@ commercial use and changes.
 
 | File | Photograph | Rights |
 | --- | --- | --- |
+| `kiel/university.jpg` | The tower block of Kiel University and the brick house in front of it | © Emil Krebs |
+| `kiel/campus.jpg` | A brick building at the science park | © Emil Krebs |
+| `kiel/railing.jpg` | The quay by night, with its railing and the harbour behind it | © Emil Krebs |
+| `kiel/quay.jpg` | The other end of the railing, at dawn | © Emil Krebs |
+| `kiel/promenade.jpg` | The promenade by night | © Emil Krebs |
+| `kiel/harbour.jpg` | The harbour by night | © Emil Krebs |
+| `kiel/tower.jpg` | The building at the harbour where TypeFox has its office | © Emil Krebs |
+| `kiel/wheel.jpg` | The view from the TypeFox office: the bridge and the Ferris wheel | © Emil Krebs |
 | `qingdao/city.jpg` | The city under the Laoshan mountains | © Emil Krebs |
 | `qingdao/metro.jpg` | Stairs into the metro | © Emil Krebs |
 | `qingdao/towers.jpg` | Towers behind the beach at dusk | © Emil Krebs |

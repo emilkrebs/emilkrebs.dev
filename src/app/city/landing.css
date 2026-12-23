@@ -1,5 +1,5 @@
 /* The landing page (components/landing.tsx): the first screen, the waterfront under
-   "What I do" and the skyline under Work. The closing room is in room.css. */
+   "What I do" and the city under Work. The closing room is in room.css. */
 
 /* ---------- The first screen ---------- */
 
@@ -204,11 +204,60 @@
     }
 }
 
+/* ---------- How each city's pictures lie in What I do and Work: the rules below only read this ----------
+   Work is a grid. --words is its first row, down to where the tall tower begins, and --rise the height by
+   which that tower overtops the rest. */
+
+[data-city="kiel"] {
+    --words: calc(4rem + 8.6vw); /* the tower climbs in steps, so its roof may begin beside the heading */
+    --rise: calc(20vw - 1.5rem);
+}
+
+[data-city="qingdao"] {
+    --words: 8rem;
+    --rise: calc(22.5vw - 1.5rem);
+}
+
+/* From here on the heading would reach Qingdao's tower, so the tower starts below it. */
+@media (width >= 115rem) {
+    [data-city="qingdao"] {
+        --words: 17.5rem;
+    }
+}
+
+/* Here the words begin in the middle of the page: Kiel's tower moves out of their way. */
+@media (48rem <= width < 64rem) {
+    [data-city="kiel"] {
+        --rise: calc(24vw - 1.5rem);
+        --town-width: 120vw;
+        --town-left: -20vw;
+    }
+}
+
+/* A phone shows a part of each picture, larger. */
+@media (width < 48rem) {
+    [data-city="kiel"] {
+        --town-width: 220vw;
+        --town-left: -38vw;
+        --water-width: 193vw;
+        --water-left: calc(-43.6vw - var(--gutter)); /* the tower on the water and the houses beside it */
+    }
+
+    [data-city="qingdao"] {
+        --town-width: 220vw;
+        --town-left: -57vw;
+        --water-width: 195vw;
+        --water-left: calc(-95vw - var(--gutter) - 0.4rem); /* the pavilion at the end of the pier */
+    }
+}
+
 /* ---------- What I do: one photograph cut into four, each piece standing on its words ---------- */
 
 .waterfront {
     position: relative;
+    width: var(--water-width, auto);
     margin-top: clamp(3rem, 6.4vw, 7.6rem); /* clear of the heading */
+    margin-left: var(--water-left, 0);
     aspect-ratio: var(--box-water);
 }
 
@@ -233,18 +282,18 @@
 
 .work-city {
     position: relative;
+    width: var(--town-width, auto);
+    margin-left: var(--town-left, 0);
     aspect-ratio: var(--box-town);
     mix-blend-mode: multiply;
 }
 
-/* The tall tower rises between the heading and the text, the others stay below the text: the second row is
-   the height by which it overtops them, and both the words and the city lie in it. */
+/* The tall tower rises between the heading and the text, the others stay below the text: both the words and
+   the city lie in the second row. */
 @media (width >= 48rem) {
     .work {
-        --words: 8rem; /* the first row: down to where the tower begins */
-
         display: grid;
-        grid-template-rows: minmax(var(--words), auto) calc(22.5vw - 1.5rem) auto;
+        grid-template-rows: minmax(var(--words), auto) var(--rise) auto;
     }
 
     .work-words {
@@ -253,13 +302,6 @@
 
     .work-city {
         grid-area: 2 / 1 / 4 / 2;
-    }
-}
-
-/* From here on the heading would reach the tower, so the tower starts below it. */
-@media (width >= 115rem) {
-    .work {
-        --words: 17.5rem;
     }
 }
 
@@ -275,6 +317,11 @@
         --city: 200vw;
 
         left: -22vw;
+    }
+
+    /* Off the page here, so it is not fetched either. */
+    .city-towers {
+        display: none;
     }
 
     .cutup-name {
@@ -303,6 +350,10 @@
         --city: 285vw;
 
         left: -38vw;
+    }
+
+    .city-towers {
+        display: none;
     }
 
     .cutup-name {
@@ -349,15 +400,11 @@
     }
 
     .work-city {
-        width: 220vw;
         margin-top: 1rem;
-        margin-left: -57vw;
     }
 
     .waterfront {
-        width: 195vw;
         margin-top: 0;
-        margin-left: calc(-95vw - var(--gutter) - 0.4rem); /* the pavilion at the end of the pier */
     }
 
     .waterfront-words {
