@@ -84,8 +84,6 @@ export interface ProjectCopy {
     name: string;
     description: string;
     status?: string;
-    /** A plate that shows this language's own page. */
-    image?: string;
     /** Names the link's destination; falls back to the generic "Open". */
     linkLabel?: string;
     /** A second link on the card, e.g. Healthstack's live playground. */

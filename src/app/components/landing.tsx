@@ -23,7 +23,8 @@ interface ProjectBase {
     /** Internal page, linked in the current locale. */
     route?: RouteKey;
     tags: string[];
-    image?: string;
+    /** One picture, or one per language where it shows this site's own page. */
+    image?: string | Record<Locale, string>;
     /** A third-party live page, loaded on click over the image. */
     preview?: string;
     notice?: boolean;
@@ -87,6 +88,7 @@ const PROJECT_BASE: ProjectBase[] = [
         id: "this-site",
         href: "https://github.com/emilkrebs/emilkrebs.dev",
         tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+        image: { en: "/pictures/this-site.webp", zh: "/pictures/this-site-zh.webp" },
     },
 ];
 
@@ -227,6 +229,7 @@ interface ProjectEntryProps {
 
 function ProjectEntry({ project, locale, sizes, flagship, mirrored }: ProjectEntryProps) {
     const href = project.route ? routePath(project.route, locale) : project.href;
+    const image = typeof project.image === "string" ? project.image : project.image?.[locale];
     return (
         <ProjectCard
             name={project.name}
@@ -235,7 +238,7 @@ function ProjectEntry({ project, locale, sizes, flagship, mirrored }: ProjectEnt
             tags={project.tags}
             href={href}
             notice={project.notice}
-            image={project.image}
+            image={image}
             preview={project.preview}
             linkLabel={project.linkLabel}
             extraLink={

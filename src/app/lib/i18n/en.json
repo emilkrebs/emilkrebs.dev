@@ -111,7 +111,6 @@
             "id": "this-site",
             "name": "This site",
             "description": "emilkrebs.dev is a statically exported site with no server or database. The city on its pages is Kiel, where I live, cut from my own photographs and folded in CSS.",
-            "image": "/pictures/this-site.webp",
             "linkLabel": "Source on GitHub"
         }
     ],
