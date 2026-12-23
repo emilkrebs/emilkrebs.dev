@@ -163,7 +163,7 @@ const JOBS = [
 
 const only = process.argv.slice(2);
 const unknown = only.filter((name) => !JOBS.some(([job]) => job === name));
-if (unknown.length) throw new Error(`No photograph called ${unknown.join(", ")}: see JOBS`);
+if (unknown.length) throw new Error(`No photograph called ${unknown.join(", ")}. There are: ${[...new Set(JOBS.map(([name]) => name))].join(", ")}`);
 await Promise.all(JOBS.filter(([name]) => !only.length || only.includes(name)).map(async ([name, out, make]) => {
     const { width, height } = await make(name, out);
     console.log(`${out} ${width}x${height} ${Math.round((await stat(out)).size / 1024)} KB`);
