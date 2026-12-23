@@ -1,9 +1,8 @@
-import '@fontsource/schibsted-grotesk/400.css';
-import '@fontsource/schibsted-grotesk/500.css';
-import '@fontsource/schibsted-grotesk/700.css';
+import '@fontsource/averia-serif-libre/400.css';
+import '@fontsource/averia-serif-libre/700.css';
+import '@fontsource-variable/handjet/elgr.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource/instrument-serif/400-italic.css';
 import './style.css';
 
 import * as monaco from 'monaco-editor';
@@ -27,43 +26,79 @@ self.MonacoEnvironment = {
 const LANGUAGE_ID = 'biohacking';
 const EDITOR_URI = monaco.Uri.parse('file:///protocol.bio');
 
-monaco.editor.defineTheme('specsheet', {
-  base: 'vs',
-  inherit: false,
-  rules: [
-    { token: '', foreground: '141310', background: 'F7F5F0' },
-    { token: 'comment', foreground: '5F5B55', fontStyle: 'italic' },
-    { token: 'keyword', foreground: 'E8450C' },
-    { token: 'constant', foreground: 'E8450C' },
-    { token: 'number', foreground: '141310' },
-    { token: 'unit', foreground: '141310', fontStyle: 'bold' },
-    { token: 'string', foreground: '55524C' },
-    { token: 'type', foreground: '141310', fontStyle: 'bold' },
-    { token: 'property', foreground: '141310' },
-    { token: 'delimiter', foreground: '55524C' },
-  ],
-  colors: {
-    'editor.background': '#F7F5F0',
-    'editor.foreground': '#141310',
-    'editorLineNumber.foreground': '#5F5B55',
-    'editorLineNumber.activeForeground': '#141310',
-    'editorCursor.foreground': '#E8450C',
-    'editor.selectionBackground': '#E4DED2',
-    'editor.lineHighlightBackground': '#F2EFE7',
-    'editorGutter.background': '#F7F5F0',
-    'editorIndentGuide.background1': '#E4E0D6',
-    'editorIndentGuide.activeBackground1': '#C9C4B8',
-    'editorWidget.background': '#F7F5F0',
-    'editorWidget.border': '#B5B0A7',
-    'editorSuggestWidget.background': '#F7F5F0',
-    'editorSuggestWidget.selectedBackground': '#ECE8DF',
-    'editorHoverWidget.background': '#F7F5F0',
-    'editorHoverWidget.border': '#B5B0A7',
-    'editorError.foreground': '#E8450C',
-    'editorWarning.foreground': '#5F5B55',
-    'editorInfo.foreground': '#5F5B55',
+interface EditorPalette {
+  ground: string;
+  ink: string;
+  soft: string;
+  keyword: string;
+  value: string;
+  text: string;
+  line: string;
+  selection: string;
+  guide: string;
+  error: string;
+}
+
+/** The site's two schemes (src/app/globals.css), spelled out for Monaco. */
+const EDITOR_PALETTES: Record<'day' | 'night', EditorPalette> = {
+  day: {
+    ground: '#DFEAE4', ink: '#0B2B32', soft: '#36575A', keyword: '#0A5C61', value: '#B3241D',
+    text: '#5E4A1E', line: '#D5E3DC', selection: '#B4CBC1', guide: '#B9CDC4', error: '#B3241D',
   },
-});
+  night: {
+    ground: '#08252C', ink: '#DCEBE2', soft: '#93B4B0', keyword: '#6FF0E0', value: '#F2BB8C',
+    text: '#A9CFA2', line: '#0D2F37', selection: '#17646A', guide: '#17424A', error: '#FF6B5E',
+  },
+};
+
+for (const [name, c] of Object.entries(EDITOR_PALETTES)) {
+  const bare = (hex: string) => hex.slice(1);
+  monaco.editor.defineTheme(`fjord-${name}`, {
+    base: name === 'night' ? 'vs-dark' : 'vs',
+    inherit: false,
+    rules: [
+      { token: '', foreground: bare(c.ink), background: bare(c.ground) },
+      { token: 'comment', foreground: bare(c.soft), fontStyle: 'italic' },
+      { token: 'keyword', foreground: bare(c.keyword) },
+      { token: 'constant', foreground: bare(c.value) },
+      { token: 'number', foreground: bare(c.value) },
+      { token: 'unit', foreground: bare(c.ink), fontStyle: 'bold' },
+      { token: 'string', foreground: bare(c.text) },
+      { token: 'type', foreground: bare(c.ink), fontStyle: 'bold' },
+      { token: 'property', foreground: bare(c.ink) },
+      { token: 'delimiter', foreground: bare(c.soft) },
+    ],
+    colors: {
+      'editor.background': c.ground,
+      'editor.foreground': c.ink,
+      'editorLineNumber.foreground': c.soft,
+      'editorLineNumber.activeForeground': c.ink,
+      'editorCursor.foreground': c.keyword,
+      'editor.selectionBackground': c.selection,
+      'editor.lineHighlightBackground': c.line,
+      'editorGutter.background': c.ground,
+      'editorIndentGuide.background1': c.guide,
+      'editorIndentGuide.activeBackground1': c.soft,
+      'editorWidget.background': c.ground,
+      'editorWidget.border': c.soft,
+      'editorSuggestWidget.background': c.ground,
+      'editorSuggestWidget.foreground': c.ink,
+      'editorSuggestWidget.selectedBackground': c.selection,
+      'editorSuggestWidget.selectedForeground': c.ink,
+      'editorSuggestWidget.highlightForeground': c.keyword,
+      'editorHoverWidget.background': c.ground,
+      'editorHoverWidget.foreground': c.ink,
+      'editorHoverWidget.border': c.soft,
+      'editorError.foreground': c.error,
+      'editorWarning.foreground': c.value,
+      'editorInfo.foreground': c.soft,
+    },
+  });
+}
+
+const nightQuery = window.matchMedia('(prefers-color-scheme: dark)');
+const editorTheme = () => (nightQuery.matches ? 'fjord-night' : 'fjord-day');
+nightQuery.addEventListener('change', () => monaco.editor.setTheme(editorTheme()));
 
 function el(html: string): HTMLElement {
   const t = document.createElement('template');
@@ -90,12 +125,12 @@ function buildShell(activeIndex: number, fileName: string): void {
     document.body.classList.add('embed');
   }
   app.innerHTML = `
-    <div class="topbar mono">
-      <a href="/">Emil Krebs · home</a>
-      <span>Healthstack · .bio protocol language</span>
+    <div class="topbar">
+      <a href="/">Back to home</a>
+      <span>Healthstack, the .bio protocol language</span>
     </div>
     <header class="masthead">
-      <h1>The .bio language, <span class="accent">live</span>.</h1>
+      <h1>The .bio language, live</h1>
       <p>
         This page runs the real Healthstack language server in your browser.
         Parsing, validation, completions and hover documentation all execute
@@ -104,34 +139,34 @@ function buildShell(activeIndex: number, fileName: string): void {
         <a href="/healthstack/">What is Healthstack?</a>
       </p>
     </header>
-    <div id="switch-confirm" class="confirm-bar mono" hidden>
+    <div id="switch-confirm" class="confirm-bar" hidden>
       <span class="token"></span><span class="confirm-msg"></span>
       <button type="button" id="confirm-keep">Keep editing</button>
       <button type="button" id="confirm-discard">Discard and switch</button>
     </div>
-    <nav class="samples mono" aria-label="Sample protocols">
+    <nav class="samples" aria-label="Sample protocols">
       ${SAMPLES.map(
         (s, i) => `<button type="button" data-sample="${i}" class="${i === activeIndex ? 'active' : ''}" aria-pressed="${i === activeIndex}">${s.label}</button>`,
       ).join('')}
     </nav>
     <section class="plate">
-      <div class="caption mono">
-        <span><span class="token"></span><span id="editor-caption">Editor · ${fileName}</span></span>
+      <div class="caption">
+        <span><span class="token"></span><span id="editor-caption">Editor: ${fileName}</span></span>
       </div>
       <div id="editor-host"></div>
     </section>
     <section class="plate">
-      <div class="caption mono">
-        <span><span class="token"></span>Diagnostics · validator output</span>
+      <div class="caption">
+        <span><span class="token"></span>Diagnostics</span>
         <span id="diag-counts" aria-live="polite"></span>
       </div>
       <div id="diag-list"></div>
     </section>
-    <p class="statusline mono" aria-live="polite">
+    <p class="statusline" aria-live="polite">
       <span class="dot"></span><span id="status">Language server starting…</span>
     </p>
     <section class="plate reference">
-      <div class="caption mono">
+      <div class="caption">
         <span><span class="token"></span>Syntax at a glance</span>
       </div>
       <div class="ref-row">
@@ -155,7 +190,7 @@ function buildShell(activeIndex: number, fileName: string): void {
         <span class="gloss">Import the curated library; the checker flags conflicts</span>
       </div>
     </section>
-    <footer class="mono">Emil Krebs · 2026 · protocols as code, biology as data</footer>
+    <footer>Protocols as code, biology as data</footer>
   `;
 }
 
@@ -172,7 +207,7 @@ function renderDiagnostics(diags: Diagnostic[], missingImports: string[]): void 
   const errors = diags.filter((d) => d.severity === 1).length;
   const warnings = diags.filter((d) => d.severity === 2).length;
   const rest = diags.length - errors - warnings;
-  const countsText = `${errors} errors · ${warnings} warnings · ${rest} notes`;
+  const countsText = `${errors} errors, ${warnings} warnings, ${rest} notes`;
   if (counts.textContent !== countsText) counts.textContent = countsText;
 
   const rows: string[] = [];
@@ -192,12 +227,12 @@ function renderDiagnostics(diags: Diagnostic[], missingImports: string[]): void 
       <div class="diag-row">
         <span class="sev warning"><span class="sr-only">Warning.</span></span>
         <span class="where mono">import</span>
-        <span class="msg">Unresolved import · ${escapeHtml(imp)} (relative imports resolve against the browser bundle; use @std/…)</span>
+        <span class="msg">Unresolved import: ${escapeHtml(imp)} (relative imports resolve against the browser bundle; use @std/…)</span>
       </div>
     `);
   }
   if (rows.length === 0) {
-    list.innerHTML = `<div class="empty mono">No diagnostics · all checks passed</div>`;
+    list.innerHTML = `<div class="empty">No diagnostics. All checks passed.</div>`;
   } else {
     list.innerHTML = rows.join('');
   }
@@ -209,7 +244,7 @@ function renderCrash(message: string): void {
     <div class="diag-row">
       <span class="sev error"><span class="sr-only">Error.</span></span>
       <span class="where mono">server</span>
-      <span class="msg">Analysis failed · ${escapeHtml(message)}</span>
+      <span class="msg">Analysis failed: ${escapeHtml(message)}</span>
     </div>`;
 }
 
@@ -254,16 +289,16 @@ async function main(): Promise<void> {
     console.error('tokenizer failed:', err);
     const msg = err instanceof Error ? err.message : 'unknown error';
     document.getElementById('status')!.textContent = 'Language engine failed to load';
-    renderCrash(`could not start the language engine · ${msg}`);
+    renderCrash(`could not start the language engine: ${msg}`);
     const host = document.getElementById('editor-host')!;
-    host.innerHTML = `<div class="empty mono">Editor unavailable · reload the page to retry</div>`;
+    host.innerHTML = `<div class="empty">Editor unavailable. Reload the page to retry.</div>`;
     return;
   }
 
   const model = monaco.editor.createModel(initial.sample.content, LANGUAGE_ID, EDITOR_URI);
   const editor = monaco.editor.create(document.getElementById('editor-host')!, {
     model,
-    theme: 'specsheet',
+    theme: editorTheme(),
     fontFamily: "'IBM Plex Mono', monospace",
     fontSize: 13,
     lineHeight: 20,
@@ -305,8 +340,8 @@ async function main(): Promise<void> {
       );
       renderDiagnostics(diags, result.missingImports);
       status.textContent = result.missingImports.length > 0
-        ? `Analyzed · ${result.missingImports.length} unresolved import${result.missingImports.length === 1 ? '' : 's'}`
-        : 'Language server live · everything runs in this tab';
+        ? `Analyzed, ${result.missingImports.length} unresolved import${result.missingImports.length === 1 ? '' : 's'}`
+        : 'Language server live, everything runs in this tab';
     } catch (err) {
       if (mySeq !== seq) return;
       console.error('analyze failed:', err);
@@ -444,7 +479,7 @@ async function main(): Promise<void> {
   function syncSampleState(idx: number): void {
     activeSample = idx;
     pristine = SAMPLES[idx].content;
-    document.getElementById('editor-caption')!.textContent = `Editor · ${SAMPLES[idx].file}`;
+    document.getElementById('editor-caption')!.textContent = `Editor: ${SAMPLES[idx].file}`;
     sampleButtons.forEach((b, i) => {
       const on = i === idx;
       b.classList.toggle('active', on);
@@ -460,7 +495,7 @@ async function main(): Promise<void> {
 
   function showConfirm(idx: number): void {
     pendingIdx = idx;
-    confirmMsg.textContent = `Unsaved edits · switching to ${SAMPLES[idx].label} discards them`;
+    confirmMsg.textContent = `Unsaved edits: switching to ${SAMPLES[idx].label} discards them`;
     confirmBar.hidden = false;
   }
 

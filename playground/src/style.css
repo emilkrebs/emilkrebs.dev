@@ -1,11 +1,25 @@
+/* The site's palette and type (src/app/globals.css), for the app that ships beside it. */
 :root {
-  --paper: #f7f5f0;
-  --paper-deep: #ece8df;
-  --ink: #141310;
-  --ink-soft: #5f5b55;
-  --ink-faint: #5f5b55;
-  --hairline: rgba(20, 19, 16, 0.14);
-  --signal: #e8450c;
+  color-scheme: light dark;
+  --water: #cfdfd7;
+  --shoal: #dfeae4;
+  --ink: #0b2b32;
+  --ink-soft: #36575a;
+  --hairline: rgba(11, 43, 50, 0.2);
+  --glow: #0a5c61;
+  --crab: #b3241d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --water: #08252c;
+    --shoal: #10363e;
+    --ink: #dcebe2;
+    --ink-soft: #93b4b0;
+    --hairline: rgba(220, 235, 226, 0.18);
+    --glow: #6ff0e0;
+    --crab: #ff6b5e;
+  }
 }
 
 * {
@@ -16,9 +30,9 @@
 
 html,
 body {
-  background: var(--paper);
+  background: var(--water);
   color: var(--ink);
-  font-family: 'Schibsted Grotesk', system-ui, sans-serif;
+  font-family: 'Averia Serif Libre', Georgia, serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -28,9 +42,7 @@ a {
 
 .mono {
   font-family: 'IBM Plex Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 
 .topbar {
@@ -50,7 +62,7 @@ a {
 }
 
 .topbar a:hover {
-  color: var(--signal);
+  color: var(--glow);
 }
 
 .masthead {
@@ -60,16 +72,12 @@ a {
 }
 
 .masthead h1 {
-  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-family: 'Handjet Variable', monospace;
+  font-variation-settings: 'ELGR' 2;
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.95;
   max-width: 22ch;
-}
-
-.masthead h1 .accent {
-  font-family: 'Instrument Serif', serif;
-  font-style: italic;
-  font-weight: 400;
 }
 
 .masthead p {
@@ -89,30 +97,27 @@ a {
 }
 
 .samples button {
-  font-family: 'IBM Plex Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.7rem;
+  font: inherit;
   padding: 0.5rem 0.85rem;
   background: transparent;
   color: var(--ink);
-  border: 1px solid var(--hairline);
+  border: 2px solid var(--hairline);
   cursor: pointer;
 }
 
 .samples button:hover {
-  background: var(--paper-deep);
+  background: var(--shoal);
 }
 
 .samples button.active {
   background: var(--ink);
-  color: var(--paper);
+  color: var(--water);
   border-color: var(--ink);
 }
 
 button:focus-visible,
 a:focus-visible {
-  outline: 1px solid var(--signal);
+  outline: 2px solid var(--glow);
   outline-offset: 2px;
 }
 
@@ -120,7 +125,7 @@ a:focus-visible {
   max-width: 980px;
   margin: 0 auto 1.25rem;
   border: 1px solid var(--hairline);
-  background: var(--paper-deep);
+  background: var(--shoal);
   padding: 0.6rem;
 }
 
@@ -142,7 +147,7 @@ a:focus-visible {
   display: inline-block;
   width: 6px;
   height: 6px;
-  background: var(--signal);
+  background: var(--glow);
   flex-shrink: 0;
 }
 
@@ -152,30 +157,27 @@ a:focus-visible {
 }
 
 .confirm-bar button {
-  font-family: 'IBM Plex Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.7rem;
+  font: inherit;
   padding: 0.5rem 0.85rem;
   background: transparent;
   color: var(--ink);
-  border: 1px solid var(--hairline);
+  border: 2px solid var(--hairline);
   cursor: pointer;
 }
 
 .confirm-bar button:hover {
-  background: var(--paper-deep);
+  background: var(--shoal);
 }
 
 .confirm-bar #confirm-discard {
   background: var(--ink);
-  color: var(--paper);
+  color: var(--water);
   border-color: var(--ink);
 }
 
 .confirm-bar #confirm-discard:hover {
-  background: var(--signal);
-  border-color: var(--signal);
+  background: var(--glow);
+  border-color: var(--glow);
 }
 
 .sr-only {
@@ -203,7 +205,7 @@ a:focus-visible {
   display: inline-block;
   width: 6px;
   height: 6px;
-  background: var(--signal);
+  background: var(--glow);
   margin-right: 0.45rem;
   vertical-align: middle;
 }
@@ -211,7 +213,7 @@ a:focus-visible {
 #editor-host {
   height: 520px;
   border: 1px solid var(--hairline);
-  background: var(--paper);
+  background: var(--water);
 }
 
 @media (max-width: 640px) {
@@ -227,7 +229,7 @@ a:focus-visible {
   align-items: baseline;
   padding: 0.55rem 0.6rem;
   border-top: 1px solid var(--hairline);
-  background: var(--paper);
+  background: var(--water);
 }
 
 .ref-row code {
@@ -298,7 +300,7 @@ body.embed .statusline {
   align-items: baseline;
   padding: 0.5rem 0.6rem;
   border-bottom: 1px solid var(--hairline);
-  background: var(--paper);
+  background: var(--water);
 }
 
 .diag-row:last-child {
@@ -313,7 +315,7 @@ body.embed .statusline {
 }
 
 .diag-row .sev.error {
-  background: var(--signal);
+  background: var(--crab);
 }
 
 .diag-row .sev.warning {
@@ -335,7 +337,7 @@ body.embed .statusline {
 
 .empty {
   padding: 1.25rem 0.6rem;
-  background: var(--paper);
+  background: var(--water);
   color: var(--ink-soft);
 }
 
@@ -349,7 +351,7 @@ body.embed .statusline {
   display: inline-block;
   width: 6px;
   height: 6px;
-  background: var(--signal);
+  background: var(--glow);
   margin-right: 0.45rem;
   vertical-align: middle;
 }
