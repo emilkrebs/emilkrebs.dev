@@ -65,8 +65,15 @@ export function createLanguageServer(): LanguageServer {
 
   const documents = new Map<string, LangiumDocument>();
 
-  const read = (text: string, validation: boolean): Promise<BioImportParseResult> =>
-    parseBioWithImports(biohacking, text, URI.parse(ENTRY_URI), readSampleFile, { validation });
+  // One build at a time: Langium keeps the build options per URI, so a completion
+  // overlapping a parse would switch off its validation.
+  let queue: Promise<unknown> = Promise.resolve();
+  function read(text: string, validation: boolean): Promise<BioImportParseResult> {
+    const result = queue.then(() =>
+      parseBioWithImports(biohacking, text, URI.parse(ENTRY_URI), readSampleFile, { validation }));
+    queue = result.catch(() => undefined);
+    return result;
+  }
 
   return {
     async parse(text: string): Promise<BioImportParseResult> {
