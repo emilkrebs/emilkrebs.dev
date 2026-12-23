@@ -205,30 +205,30 @@
 }
 
 /* ---------- How each city's pictures lie in What I do and Work: the rules below only read this ----------
-   Work is a grid. --words is its first row, down to where the tall tower begins, and --rise the height by
+   Work is a grid. --work-words is its first row, down to where the tall tower begins, and --work-rise the height by
    which that tower overtops the rest. */
 
 [data-city="kiel"] {
-    --words: calc(4rem + 8.6vw); /* the tower climbs in steps, so its roof may begin beside the heading */
-    --rise: calc(20vw - 1.5rem);
+    --work-words: calc(4rem + 8.6vw); /* the tower climbs in steps, so its roof may begin beside the heading */
+    --work-rise: calc(20vw - 1.5rem);
 }
 
 [data-city="qingdao"] {
-    --words: 8rem;
-    --rise: calc(22.5vw - 1.5rem);
+    --work-words: 8rem;
+    --work-rise: calc(22.5vw - 1.5rem);
 }
 
 /* From here on the heading would reach Qingdao's tower, so the tower starts below it. */
 @media (width >= 115rem) {
     [data-city="qingdao"] {
-        --words: 17.5rem;
+        --work-words: 17.5rem;
     }
 }
 
 /* Here the words begin in the middle of the page: Kiel's tower moves out of their way. */
 @media (48rem <= width < 64rem) {
     [data-city="kiel"] {
-        --rise: calc(24vw - 1.5rem);
+        --work-rise: calc(24vw - 1.5rem);
         --town-width: 120vw;
         --town-left: -20vw;
     }
@@ -293,7 +293,7 @@
 @media (width >= 48rem) {
     .work {
         display: grid;
-        grid-template-rows: minmax(var(--words), auto) var(--rise) auto;
+        grid-template-rows: minmax(var(--work-words), auto) var(--work-rise) auto;
     }
 
     .work-words {
@@ -312,16 +312,18 @@
     }
 }
 
+/* On phones and upright tablets the buildings at the right are off the page, so they are not fetched either. */
+@media (width < 48rem), (width < 64rem) and (orientation: portrait) {
+    .city-towers {
+        display: none;
+    }
+}
+
 @media (width < 64rem) and (orientation: portrait) {
     .cutup-city {
         --city: 200vw;
 
         left: -22vw;
-    }
-
-    /* Off the page here, so it is not fetched either. */
-    .city-towers {
-        display: none;
     }
 
     .cutup-name {
@@ -350,10 +352,6 @@
         --city: 285vw;
 
         left: -38vw;
-    }
-
-    .city-towers {
-        display: none;
     }
 
     .cutup-name {
