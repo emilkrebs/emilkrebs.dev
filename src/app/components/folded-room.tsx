@@ -30,11 +30,30 @@ export function FoldedRoom({ id, children }: FoldedRoomProps) {
             near.disconnect();
         }, { rootMargin: "100% 0px" });
         near.observe(stage);
+        return () => near.disconnect();
+    }, []);
 
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            return () => near.disconnect();
-        }
+    useEffect(() => {
+        const stage = stageRef.current;
+        if (!stage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // Flat while its top edge is at the bottom of the window, a room once most of it is in view.
+        const fold = () => {
+            const { top } = stage.getBoundingClientRect();
+            const seen = Math.min(1, Math.max(0, (1 - top / window.innerHeight - 0.15) / 0.65));
+            stage.style.setProperty("--fold", (seen * seen * (3 - 2 * seen)).toFixed(4));
+        };
+        fold();
+        window.addEventListener("scroll", fold, { passive: true });
+        window.addEventListener("resize", fold);
+        return () => {
+            window.removeEventListener("scroll", fold);
+            window.removeEventListener("resize", fold);
+        };
+    }, []);
 
+    useEffect(() => {
+        const stage = stageRef.current;
+        if (!stage || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
         const target = { x: 0, y: 0 };
         const current = { x: 0, y: 0 };
         let frame = 0;
@@ -47,27 +66,14 @@ export function FoldedRoom({ id, children }: FoldedRoomProps) {
             frame = moving ? requestAnimationFrame(turn) : 0;
         };
         const onPointer = (event: PointerEvent) => {
-            if (event.pointerType === "touch") return;
             target.x = (event.clientY / window.innerHeight - 0.5) * TURN.x;
             target.y = (event.clientX / window.innerWidth - 0.5) * TURN.y;
             frame ||= requestAnimationFrame(turn);
         };
-        // Flat while its top edge is at the bottom of the window, a room once most of it is in view.
-        const onScroll = () => {
-            const { top } = stage.getBoundingClientRect();
-            const seen = Math.min(1, Math.max(0, (1 - top / window.innerHeight - 0.15) / 0.65));
-            stage.style.setProperty("--fold", (seen * seen * (3 - 2 * seen)).toFixed(4));
-        };
-        onScroll();
-        window.addEventListener("pointermove", onPointer, { passive: true });
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll);
+        stage.addEventListener("pointermove", onPointer, { passive: true });
         return () => {
-            near.disconnect();
             cancelAnimationFrame(frame);
-            window.removeEventListener("pointermove", onPointer);
-            window.removeEventListener("scroll", onScroll);
-            window.removeEventListener("resize", onScroll);
+            stage.removeEventListener("pointermove", onPointer);
         };
     }, []);
 

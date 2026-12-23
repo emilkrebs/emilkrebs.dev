@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CrabSprite } from "./crab-sprite";
+import { SmartLink } from "./smart-link";
 import { WeChatLink } from "./wechat-link";
 import { EMAIL_ADDRESS, GITHUB_URL, LINKEDIN_URL, PHOTO_CREDITS_ANCHOR, RESUME_PATH } from "../lib/constants";
 import { copy, footerCopy, type Locale } from "../lib/i18n";
@@ -29,17 +30,17 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
                     </div>
                     <ul className="flex flex-wrap items-baseline gap-x-6 gap-y-3 md:max-w-[36rem] md:justify-end">
                         <li>
-                            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="link">GitHub</a>
+                            <SmartLink href={GITHUB_URL} className="link">GitHub</SmartLink>
                         </li>
                         <li>
-                            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link">LinkedIn</a>
+                            <SmartLink href={LINKEDIN_URL} className="link">LinkedIn</SmartLink>
                         </li>
                         <li>
                             <a href={`mailto:${EMAIL_ADDRESS}`} className="link">Email</a>
                         </li>
                         {wechat && (
                             <li>
-                                <WeChatLink copy={wechat} className="link cursor-pointer" />
+                                <WeChatLink copy={wechat} className="link" />
                             </li>
                         )}
                         <li>

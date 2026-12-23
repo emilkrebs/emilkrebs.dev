@@ -1,48 +1,14 @@
-/* The collage: pieces of photographs, cut and laid (components/cut-up.tsx,
-   skyline.tsx). Everything lies flat. The only depth is which sheet is on top
-   and how large it is: no shadows. DESIGN.md > The cut-up. */
+/* The landing page (components/landing.tsx): the first screen, the pier under
+   "What I do" and the skyline under Work. The closing room is in room.css. */
 
 :root {
     --city-print: url("./city.avif");
-    --towers: url("./towers.avif");
-    --walkway: url("./walkway.avif");
-    --shore: url("./shore.avif");
-    --pier: url("./pier.webp");
-    --skyline: url("./skyline.avif");
-    --clock-tower: url("./clock-tower.avif");
-    --ceiling: url("./ceiling.avif");
-    /* The one margin of every page. On wide windows it grows, so the content never gets wider than 100rem. */
-    --gutter: max(clamp(1.5rem, 7vw, 7rem), (100vw - 100rem) / 2);
 }
 
 @media (width < 48rem) {
     :root {
         --city-print: url("./city-small.avif");
-        --shore: url("./shore-small.avif");
     }
-}
-
-/* A piece is a white sheet with a print on it. Pieces of one picture share a
-   box, so the photograph and the scissor line scale together. */
-.paper-box {
-    container-type: inline-size;
-}
-
-.paper {
-    position: absolute;
-    inset: 0;
-    background: var(--color-paper);
-    clip-path: polygon(var(--sheet-cut));
-    transform: var(--at, none);
-    translate: calc(var(--px, 0) * var(--shift, 0) * 1px) calc(var(--py, 0) * var(--shift, 0) * 1px);
-}
-
-.paper::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--color-ground) var(--print) var(--print-at) / var(--print-size) no-repeat;
-    clip-path: polygon(var(--print-cut));
 }
 
 /* ---------- The first screen ---------- */
@@ -57,7 +23,7 @@
     display: flex;
     flex-direction: column;
     min-height: max(100svh, 37.5rem);
-    margin-top: -4rem; /* the nav lies on the photograph's black sky */
+    margin-top: calc(var(--nav) * -1); /* the nav lies on the photograph's black sky */
     overflow: clip;
 }
 
@@ -77,7 +43,7 @@
     top: max(-10.2vw, calc(100% - var(--city) * 0.5 + 8px));
     left: -2vw;
     width: var(--city);
-    aspect-ratio: 1440 / 720;
+    aspect-ratio: var(--box-city);
 }
 
 .city-road {
@@ -117,51 +83,6 @@
     left: var(--tv-left);
     width: var(--tv);
     margin-bottom: calc(var(--tv) * -0.0184);
-}
-
-/* ---------- The television (components/television.tsx) ---------- */
-
-.television {
-    position: relative;
-    aspect-ratio: 1260 / 892;
-}
-
-.television-set {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-}
-
-.television-screen,
-.television-over {
-    position: absolute;
-    top: 13.3%;
-    left: 9.8%;
-    width: 60.4%;
-    height: 66.8%;
-}
-
-.television-screen {
-    overflow: hidden;
-    background: #101010;
-}
-
-.television-screen img {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: auto;
-    max-width: none;
-    height: 100%;
-    translate: -50% 0;
-}
-
-.television-dial {
-    position: absolute;
-    inset: 3% 2%;
-    cursor: pointer;
 }
 
 /* The portrait's chip and reticle are identity: DESIGN.md > Portrait. The
@@ -295,25 +216,25 @@
 
 /* ---------- What I do: one photograph cut into four, each piece standing on its words ---------- */
 
-.bay {
+.pier {
     position: relative;
     margin-top: clamp(3rem, 6.4vw, 7.6rem); /* clear of the heading */
-    aspect-ratio: 1400 / 440;
+    aspect-ratio: var(--box-pier);
 }
 
-.bay-2 {
+.pier-2 {
     --at: translateY(-1.2%) rotate(-0.7deg);
 }
 
-.bay-3 {
+.pier-3 {
     --at: translateY(0.4%) rotate(0.5deg);
 }
 
-.bay-4 {
+.pier-4 {
     --at: translateY(-0.8%) rotate(-0.4deg);
 }
 
-.bay-words {
+.pier-words {
     display: grid;
     grid-template-columns: 23% 27% 24.6% 1fr;
 }
@@ -322,7 +243,7 @@
 
 .work-city {
     position: relative;
-    aspect-ratio: 1920 / 966;
+    aspect-ratio: var(--box-town);
     mix-blend-mode: multiply;
 }
 
@@ -330,7 +251,7 @@
    the height by which it overtops them, and both the words and the city lie in it. */
 @media (width >= 48rem) {
     .work {
-        --words: 8rem; /* the space above the heading */
+        --words: 8rem; /* the first row: down to where the tower begins */
 
         display: grid;
         grid-template-rows: minmax(var(--words), auto) calc(22.5vw - 1.5rem) auto;
@@ -354,7 +275,7 @@
 
 /* Below this the narrowest piece is no longer wide enough to read under. */
 @media (width < 84rem) {
-    .bay-words {
+    .pier-words {
         grid-template-columns: 1fr 1fr;
     }
 }
@@ -443,28 +364,25 @@
         margin-left: -57vw;
     }
 
-    .bay {
+    .pier {
         width: 195vw;
         margin-top: 0;
         margin-left: calc(-95vw - var(--gutter) - 0.4rem); /* the pavilion at the end of the pier */
     }
 
-    .bay-words {
+    .pier-words {
         grid-template-columns: 1fr;
     }
 }
 
 /* ---------- The move: a collage being made ----------
-   Every piece is put down, nudged, nudged again and left alone, in held
-   frames. Without animation all of it is simply already there. */
+   Without animation all of it is simply already there. */
 
 @media (prefers-reduced-motion: no-preference) {
     .cutup .paper,
     .cutup .television,
-    .cutup .portrait,
     .cutup .reticle,
-    .cutup .reticle-chip,
-    .bay-laid .paper {
+    .pier-laid .paper {
         animation: lay 0.36s steps(1, end) var(--wait, 0s) both;
     }
 
@@ -499,13 +417,13 @@
     }
 
     /* The set switches on once the hand has found the dial. */
+    .cutup .portrait,
+    .cutup .reticle-chip {
+        animation: appear 0.01s var(--wait) both;
+    }
+
     .cutup .portrait {
         --wait: 1.62s;
-        --from-x: 0px;
-        --from-y: 0px;
-        --from-turn: 0deg;
-
-        animation-duration: 0.01s;
     }
 
     .cutup .reticle {
@@ -517,64 +435,37 @@
 
     .cutup .reticle-chip {
         --wait: 1.98s;
-        --from-x: 0px;
-        --from-y: 0px;
-
-        animation-duration: 0.01s;
     }
 
-    .bay-waiting .paper {
+    .pier-waiting .paper {
         transform: translateY(-300vh);
     }
 
-    .bay-1 {
+    .pier-1 {
         --from-x: -40px;
         --from-y: -20px;
         --from-turn: -3deg;
     }
 
-    .bay-2 {
+    .pier-2 {
         --wait: 0.18s;
         --from-x: 10px;
         --from-y: -44px;
         --from-turn: 4deg;
     }
 
-    .bay-3 {
+    .pier-3 {
         --wait: 0.36s;
         --from-x: 26px;
         --from-y: -26px;
         --from-turn: -3deg;
     }
 
-    .bay-4 {
+    .pier-4 {
         --wait: 0.54s;
         --from-x: 48px;
         --from-y: -36px;
         --from-turn: 4deg;
-    }
-}
-
-@keyframes lay {
-    0% {
-        transform: translateY(-300vh);
-    }
-
-    1% {
-        transform: translate(var(--from-x, 0), var(--from-y, 0)) rotate(var(--from-turn, 0deg));
-    }
-
-    34% {
-        transform: translate(calc(var(--from-x, 0px) * 0.35), calc(var(--from-y, 0px) * 0.35)) rotate(calc(var(--from-turn, 0deg) * -0.4));
-    }
-
-    67% {
-        transform: translate(calc(var(--from-x, 0px) * -0.1), calc(var(--from-y, 0px) * -0.12)) rotate(calc(var(--from-turn, 0deg) * 0.2));
-    }
-
-    98%,
-    100% {
-        transform: var(--at, none);
     }
 }
 

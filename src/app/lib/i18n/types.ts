@@ -11,7 +11,6 @@ export interface PreviewConsentCopy {
 }
 
 export interface ExternalNoticeCopy {
-    open: string;
     closeNoticeAria: string;
     heading: string;
     close: string;
@@ -32,10 +31,9 @@ export interface WeChatCopy {
 }
 
 export interface TelevisionCopy {
-    /** The dial's accessible name; `{channel}` is what is on. */
-    dial: string;
-    /** The portrait, the bay, VailNote: the order components/cut-up.tsx shows them in. */
-    channels: string[];
+    /** The dial's accessible name, before and after what is on. */
+    dial: string[];
+    channels: { portrait: string; dusk: string; vailnote: string };
 }
 
 export interface FooterCopy {
@@ -50,6 +48,8 @@ export interface BackHeaderCopy {
 }
 
 export interface StoryCopy {
+    title: string;
+    description: string;
     contents: string;
     confidentialNotice: string;
     events: string;
@@ -57,12 +57,12 @@ export interface StoryCopy {
 }
 
 export interface ProjectPageCopy {
-    /** The head's install block-link: jumps to the README's install section. */
+    /** The head's install button: jumps to the README's install section. */
     installGuide: string;
     /** Accessible name of the head's contents jump row. */
     contentsAria: string;
     demoAlt: string;
-    /** One line under the demo plate: what the ten seconds show. */
+    /** One line above the demo plate: what the ten seconds show. */
     demoNote: string;
     skillsHeading: string;
     skillsLead: string;
@@ -86,12 +86,9 @@ export interface ProjectCopy {
     status?: string;
     /** Names the link's destination; falls back to the generic "Open". */
     linkLabel?: string;
-    /** Overrides the href; used for special routing cases. */
-    linkOverride?: string;
     /** A second link on the card, e.g. Healthstack's live playground. */
     extraLinkLabel?: string;
 }
-
 
 export interface LandingCopy {
     navAria: string;
@@ -106,7 +103,7 @@ export interface LandingCopy {
     thinking: string;
     television: TelevisionCopy;
     /** Describes the photograph the strengths stand under. */
-    skylineAlt: string;
+    pierAlt: string;
     strengthsHeading: string;
     strengths: { title: string; proof: string }[];
     workHeading: string;

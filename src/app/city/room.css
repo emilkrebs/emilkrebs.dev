@@ -4,13 +4,14 @@
    is in DESIGN.md > The room. */
 
 .room-stage {
-    --sheet: none;
+    --metro: url("./metro.avif");
+    --photo: none; /* --metro, once it is fetched */
     /* The back wall is the only free size. Everything else is folded from it. */
-    --w: min(62vw, 90svh);
-    --h: calc(var(--w) * 0.615);
-    --p: var(--w); /* the eye's distance: nearer squeezes the city more */
+    --wall: min(62vw, 90svh);
+    --h: calc(var(--wall) * 0.615);
+    --p: var(--wall); /* the eye's distance: nearer squeezes the city more */
     --d: calc(var(--p) * 0.6); /* depth of the four flaps */
-    --sw: calc(var(--w) + 2 * var(--d));
+    --sw: calc(var(--wall) + 2 * var(--d));
     --sh: calc(var(--h) + 2 * var(--d));
     /* The photograph lies centred on the sheet: lamps on the ceiling, steel on the walls, stairs on the floor. */
     --iw: var(--sw);
@@ -22,8 +23,8 @@
 
     position: relative;
     overflow: hidden;
-    /* With the nav above it and the footer below, the whole room fits the last screen. */
-    height: calc(100svh - 13.2rem);
+    /* With the nav above it and the footer below (9.2rem where it has one row), the whole room fits the last screen. */
+    height: calc(100svh - var(--nav) - 9.2rem);
     min-height: 36rem;
     perspective: var(--p);
     perspective-origin: 50% 50%;
@@ -31,12 +32,12 @@
 
 /* The photograph is fetched when the room is about to come into view. */
 .room-near {
-    --sheet: url("./metro.avif");
+    --photo: var(--metro);
 }
 
 @media (scripting: none) {
     .room-stage {
-        --sheet: url("./metro.avif");
+        --photo: var(--metro);
     }
 }
 
@@ -44,18 +45,18 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: var(--w);
+    width: var(--wall);
     height: var(--h);
     margin-top: calc(var(--h) / -2);
-    margin-left: calc(var(--w) / -2);
+    margin-left: calc(var(--wall) / -2);
     transform-style: preserve-3d;
     transform: rotateX(var(--rx)) rotateY(var(--ry));
 }
 
-/* Four flaps of one sheet: each shows its own part of the same photograph, so streets run on across the folds. */
+/* Four flaps of one sheet: each shows its own part of the same photograph, so the steps and lamps run on across the folds. */
 .flap {
     position: absolute;
-    background: var(--color-ground) var(--sheet) no-repeat;
+    background: var(--color-ground) var(--photo) no-repeat;
     background-origin: border-box;
     background-size: var(--iw) auto;
     background-position: calc(var(--ix) - var(--x)) calc(var(--iy) - var(--y));
@@ -107,7 +108,7 @@
 }
 
 .flap-right {
-    --x: calc(var(--d) + var(--w));
+    --x: calc(var(--d) + var(--wall));
 
     left: 100%;
     transform-origin: 0 50%;
@@ -122,35 +123,46 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: calc(var(--w) * 0.06);
+    padding: calc(var(--wall) * 0.06);
     background: var(--color-ground);
 }
 
+.room-heading {
+    font-size: calc(var(--wall) * 0.15);
+    line-height: 0.8;
+}
+
+.room-lead {
+    margin-top: calc(var(--wall) * 0.05);
+}
+
+.room-mail {
+    font-size: calc(var(--wall) * 0.071);
+    line-height: 1.2;
+}
+
 /* Upright tablets, then short desktop windows. */
-@media (width >= 44rem) and (aspect-ratio <= 1) {
+@media (width >= 48rem) and (aspect-ratio <= 1) {
     .room-stage {
-        --w: 80vw;
-        --h: calc(var(--w) * 0.68);
+        --wall: 80vw;
+        --h: calc(var(--wall) * 0.68);
     }
 }
 
-@media (width >= 44rem) and (height <= 47.5rem) {
+@media (width >= 48rem) and (height <= 47.5rem) {
     .room-stage {
-        --h: calc(var(--w) * 0.655);
+        --h: calc(var(--wall) * 0.655);
     }
 }
 
-@media (width < 44rem) {
+@media (width < 48rem) {
     .room-stage {
-        --w: 86vw;
+        --metro: url("./metro-small.avif");
+        --wall: 86vw;
         --h: 27rem;
-        --p: calc(var(--w) * 1.7);
+        --p: calc(var(--wall) * 1.7);
 
         height: 46rem;
-    }
-
-    .room-near {
-        --sheet: url("./metro-small.avif");
     }
 
     .room-wall {

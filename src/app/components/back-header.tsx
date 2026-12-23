@@ -14,7 +14,7 @@ export default function BackHeader({ route, locale = "en" }: BackHeaderProps) {
     const t = backHeaderCopy[locale];
     return (
         <nav aria-label={t.label} className="sticky top-0 z-50 w-full bg-ground">
-            <div className="flex h-16 items-center justify-between px-(--gutter)">
+            <div className="flex h-(--nav) items-center justify-between px-(--gutter)">
                 <Link href={routePath("home", locale)} className="link py-2">
                     {t.label}
                 </Link>

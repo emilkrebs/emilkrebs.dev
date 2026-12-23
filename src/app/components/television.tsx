@@ -9,13 +9,12 @@ interface TelevisionProps {
     /** The set's rendered width, for srcset selection. */
     sizes: string;
     preload?: boolean;
-    className?: string;
 }
 
 /** The scissored television. Its screen is a hole in the paper, so what is on lies behind the print. */
-export function Television({ children, over, sizes, preload, className = "" }: TelevisionProps) {
+export function Television({ children, over, sizes, preload }: TelevisionProps) {
     return (
-        <div className={`television ${className}`}>
+        <div className="television">
             <div className="television-screen">{children}</div>
             <Image
                 src="/pictures/collage/television.webp"

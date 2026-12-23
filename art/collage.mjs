@@ -9,6 +9,7 @@
  */
 import { stat } from "node:fs/promises";
 import sharp from "sharp";
+import { CROPS } from "./photographs.mjs";
 
 const SOURCE = "art/source";
 const PAPER = "#f1f1ee";
@@ -19,10 +20,10 @@ const PAPER = "#f1f1ee";
  * photograph printed as a negative turns into a night: the sky goes black,
  * trees and streets light up.
  */
-async function photocopy(file, { negative = false, width, crop, lo, hi, clahe = 6, grain = 10 }) {
+async function photocopy(file, { negative = false, width, area, lo, hi, clahe = 6, grain = 10 }) {
     let image = sharp(file).autoOrient(); // phone photographs lie on their side
     const { hasAlpha } = await image.metadata();
-    if (crop) image = image.extract(crop);
+    if (area) image = image.extract(area);
     image = image.resize({ width });
     const alpha = hasAlpha ? await image.clone().extractChannel(3).raw().toBuffer() : null;
     if (hasAlpha) image = image.flatten({ background: "#777" });
@@ -141,37 +142,40 @@ const cut = (options) => async (name, out) =>
     (await scissor(`${SOURCE}/${name}.png`, options)).webp({ quality: 76, alphaQuality: 90 }).toFile(out);
 
 /** A photograph that keeps its colours. sharp drops the camera's data, so no place or phone is published. */
-const photo = (crop, width) => async (name, out) =>
-    sharp(`${SOURCE}/${name}.jpg`).autoOrient().extract(crop).resize({ width }).linear(1.2).webp({ quality: 76 }).toFile(out);
+const photo = (area, width) => async (name, out) =>
+    sharp(`${SOURCE}/${name}.jpg`).autoOrient().extract(area).resize({ width }).linear(1.2).webp({ quality: 76 }).toFile(out);
 
-/** left, top, right and bottom in the photograph's own pixels. */
-const area = (left, top, right, bottom) => ({ left, top, width: right - left, height: bottom - top });
+// The metro stairs, cropped so that the lines meet in the middle, and the dusk on the television: neither is cut by art/cuts.mjs.
+const STAIRS = { left: 604, top: 534, width: 1950, height: 2462 };
+const DUSK = { left: 690, top: 1500, width: 1170, height: 915 };
 
-// A bright day prints as it is: white buildings, black shade. art/cuts.mjs knows where each crop begins.
-const CITY = { lo: 0.42, hi: 0.85, clahe: 4, grain: 6, crop: area(1080, 1600, 3060, 3120) };
-const SHORE = { lo: 0.3, hi: 0.8, grain: 6, crop: area(0, 780, 2840, 3000) };
-const METRO = { lo: 0.2, hi: 0.75, clahe: 5, grain: 6, crop: area(604, 534, 2554, 2996) }; // the lines meet in its middle
+// A bright day prints as it is: white buildings, black shade.
+const CITY = { ...CROPS.city, lo: 0.42, hi: 0.85, clahe: 4, grain: 6 };
+const SHORE = { lo: 0.3, hi: 0.8, grain: 6 };
+const METRO = { lo: 0.2, hi: 0.75, clahe: 5, grain: 6 };
 const SKYLINE = { lo: 0.25, hi: 0.72, clahe: 5, grain: 4 };
 const JOBS = [
     ["city", "src/app/city/city.avif", plate({ ...CITY, width: 1700 })],
     ["city", "src/app/city/city-small.avif", plate({ ...CITY, width: 1100 })],
-    ["towers", "src/app/city/towers.avif", plate({ lo: 0.3, hi: 0.52, clahe: 4, grain: 4, width: 975, crop: area(765, 1545, 1740, 2370) })],
-    ["shore", "src/app/city/walkway.avif", plate({ ...SHORE, width: 1100, crop: area(260, 1200, 2460, 2500) })],
-    ["shore", "src/app/city/shore.avif", plate({ ...SHORE, width: 2000 })],
-    ["shore", "src/app/city/shore-small.avif", plate({ ...SHORE, width: 1100, crop: area(0, 780, 2000, 3000) })],
-    ["skyline", "src/app/city/skyline.avif", plate({ ...SKYLINE, width: 2000, crop: area(0, 128, 8160, 4123) })],
-    ["skyline", "src/app/city/clock-tower.avif", plate({ ...SKYLINE, width: 1500, crop: area(4378, 1870, 6843, 3528) })],
-    ["metro", "src/app/city/metro.avif", plate({ ...METRO, width: 1800 })],
-    ["metro", "src/app/city/metro-small.avif", plate({ ...METRO, width: 1000 })],
-    ["metro", "src/app/city/ceiling.avif", plate({ ...METRO, width: 1200, crop: area(0, 0, 2554, 1720) })],
-    ["pier", "src/app/city/pier.webp", photo(area(1696, 680, 3936, 1432), 1600)],
-    ["towers", "public/pictures/collage/qingdao-dusk.webp", photo(area(690, 1500, 1860, 2415), 1170)],
+    ["towers", "src/app/city/towers.avif", plate({ ...CROPS.towers, lo: 0.3, hi: 0.52, clahe: 4, grain: 4, width: 975 })],
+    ["shore", "src/app/city/walkway.avif", plate({ ...SHORE, ...CROPS.walkway, width: 1100 })],
+    ["shore", "src/app/city/shore.avif", plate({ ...SHORE, ...CROPS.shore, width: 2000 })],
+    ["shore", "src/app/city/shore-small.avif", plate({ ...SHORE, ...CROPS.shoreSmall, width: 1100 })],
+    ["skyline", "src/app/city/skyline.avif", plate({ ...SKYLINE, ...CROPS.skyline, width: 2000 })],
+    ["skyline", "src/app/city/clock-tower.avif", plate({ ...SKYLINE, ...CROPS.clockTower, width: 1500 })],
+    ["metro", "src/app/city/metro.avif", plate({ ...METRO, area: STAIRS, width: 1800 })],
+    ["metro", "src/app/city/metro-small.avif", plate({ ...METRO, area: STAIRS, width: 1000 })],
+    ["metro", "src/app/city/ceiling.avif", plate({ ...METRO, ...CROPS.ceiling, width: 1200 })],
+    ["pier", "src/app/city/pier.webp", photo(CROPS.pier.area, 1600)],
+    ["towers", "public/pictures/collage/qingdao-dusk.webp", photo(DUSK, 1170)],
     ["portrait", "public/pictures/portrait.webp", cut({ print: original, width: 1000, edge: 13, tolerance: 4 })],
     ["hand", "public/pictures/collage/hand.webp", cut({ width: 1300, lo: 0.2, hi: 0.78, clahe: 4, grain: 30 })],
     ["tv", "public/pictures/collage/television.webp", cut({ width: 1200, tolerance: 4, lo: 0.1, hi: 0.8, clahe: 4, grain: 26, hole: screen })],
 ];
 
 const only = process.argv.slice(2);
+const unknown = only.filter((name) => !JOBS.some(([job]) => job === name));
+if (unknown.length) throw new Error(`No photograph called ${unknown.join(", ")}: see JOBS`);
 await Promise.all(JOBS.filter(([name]) => !only.length || only.includes(name)).map(async ([name, out, make]) => {
     const { width, height } = await make(name, out);
     console.log(`${out} ${width}x${height} ${Math.round((await stat(out)).size / 1024)} KB`);

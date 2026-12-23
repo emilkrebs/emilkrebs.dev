@@ -5,11 +5,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Television } from "./television";
 import type { TelevisionCopy } from "../lib/i18n";
 
+type Channel = keyof TelevisionCopy["channels"];
+
 /** What the dial turns through after the portrait. */
-const CHANNELS = [
-    { src: "/pictures/collage/qingdao-dusk.webp", width: 1170, height: 915 },
-    { src: "/pictures/vailnote.webp", width: 1600, height: 1000 },
+const PICTURES: { id: Channel; src: string; width: number; height: number }[] = [
+    { id: "dusk", src: "/pictures/collage/qingdao-dusk.webp", width: 1170, height: 915 },
+    { id: "vailnote", src: "/pictures/vailnote.webp", width: 1600, height: 1000 },
 ];
+const CHANNELS: Channel[] = ["portrait", ...PICTURES.map(({ id }) => id)];
 
 /** How far the sheets may shift against each other, in pixels from edge to edge. */
 const REACH = { x: 22, y: 14 };
@@ -28,13 +31,13 @@ interface CutUpProps {
 /**
  * The first screen, DESIGN.md > The cut-up: the city in three sheets, the
  * television standing on the name, and a hand on its dial. The laying-down is
- * CSS (city/cutup.css) and the markup is the finished picture without this
+ * CSS (city/landing.css) and the markup is the finished picture without this
  * script, which only turns the dial and shifts the sheets to the pointer.
  */
 export function CutUp({ name, portraitAlt, thinking, television, children }: CutUpProps) {
     const rootRef = useRef<HTMLElement>(null);
     const handRef = useRef<HTMLImageElement>(null);
-    const [channel, setChannel] = useState(0);
+    const [channel, setChannel] = useState<Channel>("portrait");
     // The other channels are fetched once a visitor goes near the dial.
     const [warm, setWarm] = useState(false);
 
@@ -74,7 +77,7 @@ export function CutUp({ name, portraitAlt, thinking, television, children }: Cut
 
     const turnDial = () => {
         setWarm(true);
-        setChannel((current) => (current + 1) % (CHANNELS.length + 1));
+        setChannel(CHANNELS[(CHANNELS.indexOf(channel) + 1) % CHANNELS.length]);
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         handRef.current?.animate(
             ["-3deg", "2.5deg", "1deg", "0deg"].map((rotate) => ({ rotate, easing: "step-end" })),
@@ -88,7 +91,7 @@ export function CutUp({ name, portraitAlt, thinking, television, children }: Cut
         height: 1366,
         sizes: "(min-width: 64rem) 22vw, (min-width: 48rem) 34vw, 52vw",
         preload: true,
-        className: `portrait ${channel === 0 ? "" : "invisible"}`,
+        className: `portrait ${channel === "portrait" ? "" : "invisible"}`,
     };
 
     return (
@@ -111,7 +114,7 @@ export function CutUp({ name, portraitAlt, thinking, television, children }: Cut
                             <div className="television-over">
                                 <Image {...portrait} alt="" />
                             </div>
-                            {channel === 0 && (
+                            {channel === "portrait" && (
                                 <div className="television-over">
                                     <div className="reticle">
                                         <p className="reticle-chip">{thinking}</p>
@@ -121,7 +124,7 @@ export function CutUp({ name, portraitAlt, thinking, television, children }: Cut
                             <button
                                 type="button"
                                 className="television-dial"
-                                aria-label={television.dial.replace("{channel}", television.channels[channel])}
+                                aria-label={`${television.dial[0]}${television.channels[channel]}${television.dial[1]}`}
                                 onClick={turnDial}
                                 onPointerEnter={() => setWarm(true)}
                                 onFocus={() => setWarm(true)}
@@ -130,14 +133,14 @@ export function CutUp({ name, portraitAlt, thinking, television, children }: Cut
                     }
                 >
                     <Image {...portrait} alt={portraitAlt} />
-                    {warm && CHANNELS.map((image, index) => (
+                    {warm && PICTURES.map(({ id, ...image }) => (
                         <Image
-                            key={image.src}
+                            key={id}
                             {...image}
                             alt=""
                             sizes="(min-width: 48rem) 40vw, 90vw"
                             loading="eager"
-                            className={channel === index + 1 ? "" : "invisible"}
+                            className={channel === id ? "" : "invisible"}
                         />
                     ))}
                 </Television>

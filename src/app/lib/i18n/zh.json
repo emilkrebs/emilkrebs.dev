@@ -37,8 +37,11 @@
     },
     "portraitAlt": "Emil Krebs，软件工程师",
     "thinking": "思考中...",
-    "television": { "dial": "电视机，正在播放：{channel}。转动旋钮换台。", "channels": ["Emil Krebs", "黄昏的青岛", "VailNote"] },
-    "skylineAlt": "青岛栈桥夜景，一张照片剪成四块",
+    "television": {
+        "dial": ["电视机，正在播放：", "。转动旋钮换台。"],
+        "channels": { "portrait": "Emil Krebs", "dusk": "黄昏的青岛", "vailnote": "VailNote" }
+    },
+    "pierAlt": "青岛栈桥夜景，一张照片剪成四块",
     "strengthsHeading": "我的专长",
     "strengths": [
         {
@@ -126,7 +129,6 @@
         "load": "加载预览"
     },
     "externalNotice": {
-        "open": "打开",
         "closeNoticeAria": "关闭提示",
         "heading": "测试提示",
         "close": "关闭",
@@ -159,6 +161,8 @@
         "label": "返回首页"
     },
     "story": {
+        "title": "我的故事",
+        "description": "Emil Krebs 的个人经历、成长背景与软件工程理念。",
         "contents": "目录",
         "confidentialNotice": "受现行保密协议约束，详情不予公开。",
         "events": "活动",

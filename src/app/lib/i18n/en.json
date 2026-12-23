@@ -27,8 +27,11 @@
     "ctas": { "github": "GitHub", "linkedin": "LinkedIn", "email": "Email" },
     "portraitAlt": "Emil Krebs, Software engineer",
     "thinking": "Thinking...",
-    "television": { "dial": "Television, showing {channel}. Turn the dial.", "channels": ["Emil Krebs", "Qingdao at dusk", "VailNote"] },
-    "skylineAlt": "Zhanqiao pier in Qingdao at night, one photograph cut into four",
+    "television": {
+        "dial": ["Television, showing ", ". Turn the dial."],
+        "channels": { "portrait": "Emil Krebs", "dusk": "Qingdao at dusk", "vailnote": "VailNote" }
+    },
+    "pierAlt": "Zhanqiao pier in Qingdao at night, one photograph cut into four",
     "strengthsHeading": "What I do",
     "strengths": [
         {
@@ -116,7 +119,6 @@
         "load": "Load preview"
     },
     "externalNotice": {
-        "open": "Open",
         "closeNoticeAria": "Close notice",
         "heading": "Testing notice",
         "close": "Close",
@@ -149,6 +151,8 @@
         "label": "Back to home"
     },
     "story": {
+        "title": "My Story",
+        "description": "The personal journey, background, and software engineering philosophy of Emil Krebs.",
         "contents": "Contents",
         "confidentialNotice": "Details hidden due to active NDA restrictions.",
         "events": "Events",

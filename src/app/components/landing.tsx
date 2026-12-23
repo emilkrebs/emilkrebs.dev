@@ -4,15 +4,14 @@ import { Analytics } from "./analytics";
 import { CutUp } from "./cut-up";
 import { FoldedRoom } from "./folded-room";
 import { JsonLd } from "./json-ld";
+import { Pier } from "./pier";
 import { ProjectCard } from "./project-card";
 import { RouteLocaleSwitcher } from "./route-locale-switcher";
-import { Skyline } from "./skyline";
 import { SmartLink } from "./smart-link";
 import { TagLine } from "./tag";
 import { WeChatLink } from "./wechat-link";
 import { EMAIL_ADDRESS, GITHUB_URL, LINKEDIN_URL, PLAYGROUND_PATH } from "../lib/constants";
 import { copy, type LandingCopy, type Locale, type ProjectCopy } from "../lib/i18n";
-import { FLAGSHIP_SIZES, PROJECT_SIZES, PROJECT_WIDE_SIZES } from "../lib/image-sizes";
 import { routePath, type RouteKey } from "../lib/routes";
 import { profilePageSchema } from "../lib/structured-data";
 
@@ -101,15 +100,13 @@ function mergeProjects(base: ProjectBase[], copies: ProjectCopy[]): Project[] {
     });
 }
 
-/** The one margin of every page, set in city/cutup.css. */
-const EDGE = "px-(--gutter)";
 const H2 = "display text-[15vw] leading-[0.8] md:text-[clamp(3.5rem,7.4vw,9rem)]";
 
 function Nav({ t, locale }: { t: LandingCopy; locale: Locale }) {
     const linkClass = "py-2 hover:underline hover:decoration-orange hover:decoration-2 hover:underline-offset-[0.3em]";
     return (
         <nav aria-label={t.navAria} className="nav-sky sticky top-0 z-50">
-            <div className={`flex h-16 items-center gap-3 max-md:justify-between md:gap-11 ${EDGE}`}>
+            <div className="flex h-(--nav) items-center gap-3 px-(--gutter) max-md:justify-between md:gap-11">
                 <a href="#top" className="py-2 font-bold" lang="en">
                     emil.krebs
                 </a>
@@ -139,13 +136,13 @@ function Hero({ t }: { t: LandingCopy }) {
         <CutUp name="Emil Krebs" portraitAlt={t.portraitAlt} thinking={t.thinking} television={t.television}>
             <p className="cutup-claim">{t.heroTagline}</p>
             <div className="cutup-links">
-                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="link">
+                <SmartLink href={GITHUB_URL} className="link">
                     {t.ctas.github}
-                </a>
-                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link">
+                </SmartLink>
+                <SmartLink href={LINKEDIN_URL} className="link">
                     {t.ctas.linkedin}
-                </a>
-                {t.wechat && <WeChatLink copy={t.wechat} className="link cursor-pointer" />}
+                </SmartLink>
+                {t.wechat && <WeChatLink copy={t.wechat} className="link" />}
                 <a href={`mailto:${EMAIL_ADDRESS}`} className="button">
                     {t.ctas.email}
                 </a>
@@ -173,10 +170,10 @@ function Proof({ text }: { text: string }) {
 
 function WhatIDo({ t }: { t: LandingCopy }) {
     return (
-        <section className={`relative overflow-clip pt-28 pb-24 md:pt-36 md:pb-36 ${EDGE}`}>
+        <section className="relative overflow-clip pt-28 pb-24 md:pt-36 md:pb-36 px-(--gutter)">
             <h2 className={`${H2} max-md:mb-8 md:absolute md:z-1`}>{t.strengthsHeading}</h2>
-            <Skyline label={t.skylineAlt} />
-            <ul className="bay-words mt-7 gap-y-9 md:mt-5">
+            <Pier label={t.pierAlt} />
+            <ul className="pier-words mt-7 gap-y-9 md:mt-5">
                 {t.strengths.map((strength) => (
                     <li key={strength.title} className="md:pr-5">
                         <h3 className="text-2xl leading-tight font-bold lg:text-[clamp(1.2rem,1.66vw,1.75rem)]">{strength.title}</h3>
@@ -196,7 +193,7 @@ const WORK_TAGS = ["TypeScript", "LSP", "React", "Next.js", "Langium", "Theia", 
 function Work({ t }: { t: LandingCopy }) {
     return (
         <section id="work" className="work on-paper relative overflow-clip">
-            <div className={`work-words relative z-1 grid content-start gap-x-6 gap-y-10 pt-24 md:grid-cols-12 md:pt-32 ${EDGE}`}>
+            <div className="work-words relative z-1 grid content-start gap-x-6 gap-y-10 pt-24 md:grid-cols-12 md:pt-32 px-(--gutter)">
                 <h2 className={`${H2} md:col-span-6`}>{t.workHeading}</h2>
                 <div className="md:col-span-6 lg:col-span-5 lg:col-start-8 xl:pl-6">
                     <h3>
@@ -241,7 +238,6 @@ function ProjectEntry({ project, locale, sizes, flagship, mirrored }: ProjectEnt
             image={project.image}
             preview={project.preview}
             linkLabel={project.linkLabel}
-            linkOverride={project.linkOverride}
             extraLink={
                 project.extraHref && project.extraLinkLabel
                     ? { href: project.extraHref, label: project.extraLinkLabel }
@@ -255,16 +251,19 @@ function ProjectEntry({ project, locale, sizes, flagship, mirrored }: ProjectEnt
     );
 }
 
+/** A flagship's plate takes eight of twelve columns. With a bare `NNvw` next/image drops every width below 640 × NN%. */
+const FLAGSHIP_SIZES = "(min-width: 768px) 60vw, 100vw";
+
 /** The smaller projects run in pairs, the wider plate changing sides. */
-const WIDE = { column: "md:col-span-7", sizes: PROJECT_WIDE_SIZES };
-const NARROW = { column: "md:col-span-5", sizes: PROJECT_SIZES };
+const WIDE = { column: "md:col-span-7", sizes: "(min-width: 768px) 53vw, 100vw" };
+const NARROW = { column: "md:col-span-5", sizes: "(min-width: 768px) 38vw, 100vw" };
 const PAIRS = [WIDE, NARROW, NARROW, WIDE];
 
 function Projects({ t, locale }: { t: LandingCopy; locale: Locale }) {
     const flagships = mergeProjects(FLAGSHIP_BASE, t.flagships);
     const projects = mergeProjects(PROJECT_BASE, t.projects);
     return (
-        <section id="projects" className={`pt-24 pb-28 md:pt-36 md:pb-40 ${EDGE}`}>
+        <section id="projects" className="pt-24 pb-28 md:pt-36 md:pb-40 px-(--gutter)">
             <h2 className={H2}>{t.projectsHeading}</h2>
 
             <div className="mt-12 grid gap-y-20 md:mt-20 md:gap-y-28">
@@ -305,12 +304,12 @@ function Contact({ t }: { t: LandingCopy }) {
     return (
         <FoldedRoom id="contact">
             <div>
-                <h2 className="display text-[length:calc(var(--w)*0.15)] leading-[0.8]">{t.contact.heading}</h2>
-                <p className="mt-[calc(var(--w)*0.05)] max-w-[34ch] text-lg leading-snug md:text-2xl md:leading-snug">{t.contact.lead}</p>
+                <h2 className="display room-heading">{t.contact.heading}</h2>
+                <p className="room-lead max-w-[34ch] text-lg leading-snug md:text-2xl md:leading-snug">{t.contact.lead}</p>
             </div>
             <a
                 href={`mailto:${EMAIL_ADDRESS}`}
-                className="link link-lg display w-fit text-[length:calc(var(--w)*0.071)] leading-[1.2]"
+                className="link link-lg display room-mail w-fit"
                 lang="en"
             >
                 {EMAIL_ADDRESS}
