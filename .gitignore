@@ -51,3 +51,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# photographs the collage is made from: large, and listed with their sources in art/README.md
+/art/source

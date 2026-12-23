@@ -1,0 +1,151 @@
+#!/usr/bin/env node
+/**
+ * The photocopier. Turns the photographs in art/source into the site's
+ * collage: the city plates (src/app/city, CSS backgrounds) and the scissored
+ * cut-outs (public/pictures/collage). Where every photograph comes from, and
+ * under which licence, is in art/README.md.
+ *
+ * Run it from the repository root: node art/collage.mjs [name...]
+ */
+import { stat } from "node:fs/promises";
+import sharp from "sharp";
+
+const SOURCE = "art/source";
+const PAPER = "#f1f1ee";
+
+/**
+ * Toner on paper: greyscale, optionally as a negative, local contrast pulled
+ * up, then a hard curve between `lo` and `hi` and a little grain. A daylight
+ * photograph printed as a negative turns into a night: the sky goes black,
+ * trees and streets light up.
+ */
+async function photocopy(file, { negative = false, width, crop, lo, hi, clahe = 6, grain = 10 }) {
+    let image = sharp(file);
+    const { hasAlpha } = await image.metadata();
+    if (crop) image = image.extract(crop);
+    image = image.resize({ width });
+    const alpha = hasAlpha ? await image.clone().extractChannel(3).raw().toBuffer() : null;
+    if (hasAlpha) image = image.flatten({ background: "#777" });
+    image = image.greyscale();
+    if (negative) image = image.negate();
+    const flat = await image.toBuffer({ resolveWithObject: true });
+    const { width: w, height: h } = flat.info;
+    const data = await sharp(flat.data)
+        .clahe({ width: w >> 3, height: h >> 3, maxSlope: clahe })
+        .sharpen({ sigma: 1.2 })
+        .greyscale()
+        .raw()
+        .toBuffer();
+    // A fixed seed: the same photograph always prints the same sheet.
+    let seed = 9301;
+    const random = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+    for (let i = 0; i < data.length; i++) {
+        const v = Math.min(1, Math.max(0, (data[i] / 255 - lo) / (hi - lo)));
+        const ink = v * v * (3 - 2 * v) * 255 + (random() + random() - 1) * grain;
+        data[i] = Math.min(255, Math.max(0, ink));
+    }
+    return { data, alpha, w, h };
+}
+
+/** The outline of a mask, clockwise, pixel by pixel. */
+function outline(mask, w, h) {
+    const steps = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+    const inside = (x, y) => x >= 0 && y >= 0 && x < w && y < h && mask[y * w + x];
+    const start = mask.indexOf(1);
+    let x = start % w;
+    let y = Math.floor(start / w);
+    const [startX, startY] = [x, y];
+    let heading = 0;
+    const points = [];
+    do {
+        points.push([x, y]);
+        const turn = steps.findIndex((_, k) => {
+            const [dx, dy] = steps[(heading + 6 + k) % 8];
+            return inside(x + dx, y + dy);
+        });
+        if (turn < 0) break;
+        heading = (heading + 6 + turn) % 8;
+        x += steps[heading][0];
+        y += steps[heading][1];
+    } while ((x !== startX || y !== startY) && points.length < w * h);
+    return points;
+}
+
+/** Douglas-Peucker: an outline reduced to the straight cuts scissors make. */
+function facets(points, tolerance) {
+    if (points.length < 3) return points;
+    const [ax, ay] = points[0];
+    const [bx, by] = points.at(-1);
+    const length = Math.hypot(bx - ax, by - ay) || 1;
+    let far = 0;
+    let index = 0;
+    for (let i = 1; i < points.length - 1; i++) {
+        const [px, py] = points[i];
+        const distance = Math.abs((by - ay) * px - (bx - ax) * py + bx * ay - by * ax) / length;
+        if (distance > far) [far, index] = [distance, i];
+    }
+    if (far <= tolerance) return [points[0], points.at(-1)];
+    return [...facets(points.slice(0, index + 1), tolerance).slice(0, -1), ...facets(points.slice(index), tolerance)];
+}
+
+/** A subject lifted off its background (art/cutout.swift), photocopied, then cut out of white paper. */
+async function scissor(file, { edge = 10, tolerance = 5, hole, ...toner }) {
+    const pad = edge * 3;
+    const copy = await photocopy(file, toner);
+    const w = copy.w + pad * 2;
+    const h = copy.h + pad * 2;
+    const grown = await sharp(copy.alpha, { raw: { width: copy.w, height: copy.h, channels: 1 } })
+        .extend({ top: pad, bottom: pad, left: pad, right: pad, background: "#000" })
+        .blur(edge)
+        .greyscale()
+        .raw()
+        .toBuffer();
+    const points = outline(Uint8Array.from(grown, (value) => (value > 22 ? 1 : 0)), w, h);
+    const half = points.length >> 1;
+    const cuts = [...facets(points.slice(0, half), tolerance), ...facets(points.slice(half), tolerance)];
+    const svg = (body) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${body}</svg>`);
+    const print = Buffer.alloc(copy.w * copy.h * 4);
+    for (let i = 0; i < copy.data.length; i++) {
+        print.fill(copy.data[i], i * 4, i * 4 + 3);
+        print[i * 4 + 3] = copy.alpha[i];
+    }
+    const layers = [{ input: print, raw: { width: copy.w, height: copy.h, channels: 4 }, left: pad, top: pad }];
+    if (hole) layers.push({ input: svg(`<path d="${hole(copy.w, copy.h, pad)}"/>`), blend: "dest-out" });
+    return sharp(await sharp(svg(`<polygon points="${cuts.join(" ")}" fill="${PAPER}"/>`)).composite(layers).png().toBuffer());
+}
+
+/** The television's screen, cut away so the page can show something in it. */
+function screen(w, h, pad) {
+    const [x, y, sw, sh, r] = [pad + w * 0.085, pad + h * 0.115, w * 0.62, h * 0.7, w * 0.045];
+    const [right, bottom] = [x + sw, y + sh];
+    return `M${x + r} ${y}Q${x + sw / 2} ${y - 8} ${right - r} ${y}Q${right} ${y} ${right} ${y + r}`
+        + `Q${right + 8} ${y + sh / 2} ${right} ${bottom - r}Q${right} ${bottom} ${right - r} ${bottom}`
+        + `Q${x + sw / 2} ${bottom + 8} ${x + r} ${bottom}Q${x} ${bottom} ${x} ${bottom - r}`
+        + `Q${x - 8} ${y + sh / 2} ${x} ${y + r}Q${x} ${y} ${x + r} ${y}Z`;
+}
+
+/** AVIF: half the weight of WebP on this much hard detail. */
+const plate = (options, quality = 40) => async (name, out) => {
+    const { data, w, h } = await photocopy(`${SOURCE}/${name}.jpg`, options);
+    return sharp(data, { raw: { width: w, height: h, channels: 1 } }).avif({ quality, effort: 6, chromaSubsampling: "4:2:0" }).toFile(out);
+};
+const cut = (options) => async (name, out) =>
+    (await scissor(`${SOURCE}/${name}.png`, options)).webp({ quality: 76, alphaQuality: 90 }).toFile(out);
+
+const VIADUCT = { negative: true, lo: 0.3, hi: 0.85 };
+const JOBS = [
+    ["viaduct", "src/app/city/viaduct.avif", plate({ ...VIADUCT, width: 2200, grain: 6 })],
+    ["viaduct", "src/app/city/viaduct-small.avif", plate({ ...VIADUCT, width: 1400, grain: 6 })],
+    ["depot", "src/app/city/depot.avif", plate({ negative: true, width: 980, lo: 0.3, hi: 0.85, crop: { left: 600, top: 280, width: 980, height: 806 } })],
+    ["oldtown", "src/app/city/oldtown.avif", plate({ negative: true, width: 1920, lo: 0.3, hi: 0.85 })],
+    ["neon", "src/app/city/neon.webp", (name, out) => sharp(`${SOURCE}/${name}.jpg`).webp({ quality: 74 }).toFile(out)],
+    ["neon", "public/pictures/collage/fushan-bay.webp", (name, out) => sharp(`${SOURCE}/${name}.jpg`).resize({ width: 1280 }).webp({ quality: 74 }).toFile(out)],
+    ["hand", "public/pictures/collage/hand.webp", cut({ width: 1300, lo: 0.2, hi: 0.78, clahe: 4, grain: 30 })],
+    ["tv", "public/pictures/collage/television.webp", cut({ width: 1200, tolerance: 4, lo: 0.1, hi: 0.8, clahe: 4, grain: 26, hole: screen })],
+];
+
+const only = process.argv.slice(2);
+await Promise.all(JOBS.filter(([name]) => !only.length || only.includes(name)).map(async ([name, out, make]) => {
+    const { width, height } = await make(name, out);
+    console.log(`${out} ${width}x${height} ${Math.round((await stat(out)).size / 1024)} KB`);
+}));
