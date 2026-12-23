@@ -38,7 +38,7 @@ The two halves of that request are two kinds of thing on the page, and neither a
 - **Exact:** black ground, one very wide typeface, one straight grid, no decoration. This is the professional half.
 - **By hand:** cuts that are never quite straight, sheets that lie a little crooked, a print with grain. This is the human half. It only ever happens to pictures, never to type, layout or controls.
 
-**The rule of colour.** The world is black toner on white paper. Only what runs is in colour: the portrait on the television once a visitor points at it, the lights on the waterfront, and the products. This is why a screenshot is never tinted and a building in the collage never has a colour.
+**The rule of colour.** The world is black toner on white paper. Only what runs is in colour: the portrait on the television once a visitor points at it (or, on a touch screen, starts to scroll), the lights on the waterfront, and the products. This is why a screenshot is never tinted and a building in the collage never has a colour.
 
 **References, not material.** The covers are a reference for the language (a night city in hard black and white, a photograph used as the walls of a room, scissored photocopies, one shot of colour). Nothing from them is used or redrawn.
 
@@ -87,7 +87,7 @@ Rules: sentence case everywhere, no letterspaced capitals, no small label above 
 
 The real, unretouched photo of Emil, cut out with scissors and leaning out of the television: his head is in front of the set, the rest of him behind its glass, his folded arm on its lower edge like on a windowsill. It keeps the green face-reticle and the "Thinking..." chip: owner decision, 2026-10-19, they say that there is a human behind the page. Do not propose removing or reshooting them. The reticle is decorative, static, and used nowhere else.
 
-He is cut out like the hand, with an uneven white paper edge, and printed in black and white like it. Under the pointer, or with the dial in keyboard focus, he turns to colour in three held frames; on a touch screen, which cannot point, he is in colour from the start. The file itself is in colour, the print is a CSS filter (owner requests, 2026-12-23; it is the same photo as before, but the blurred park behind him did not fit the collage). `art/collage.mjs` only scales and cuts, it never retouches. He stays in the television: never put him into the city. When the dial turns, he is gone from the set completely. He lives in Kiel; Qingdao is the picture of the Chinese pages, and no copy may suggest otherwise.
+He is cut out like the hand, with an uneven white paper edge, and printed in black and white like it. Under the pointer, or with the dial in keyboard focus, he turns to colour in three held frames; on a touch screen, which cannot point, the first 6rem of scrolling turn him in the same three frames, and scrolling back up turns him back. A browser without scroll-driven animation shows him in colour from the start. The file itself is in colour, the print is a CSS filter (owner requests, 2026-12-23; it is the same photo as before, but the blurred park behind him did not fit the collage). `art/collage.mjs` only scales and cuts, it never retouches. He stays in the television: never put him into the city. When the dial turns, he is gone from the set completely. He lives in Kiel; Qingdao is the picture of the Chinese pages, and no copy may suggest otherwise.
 
 ## Layout
 

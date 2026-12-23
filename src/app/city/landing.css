@@ -94,7 +94,7 @@
 }
 
 /* Printed like the city, and in colour under the pointer or with the dial in
-   focus. Without a pointer to ask with, he is in colour from the start. */
+   focus. Without a pointer to ask with, the scroll turns him: see "The move". */
 @media (hover: hover) {
     .television .portrait {
         filter: grayscale(1) brightness(1.05) contrast(1.45);
@@ -501,6 +501,26 @@
         --from-x: 48px;
         --from-y: -36px;
         --from-turn: 4deg;
+    }
+}
+
+/* A touch screen cannot point, so there the first bit of scrolling turns him to
+   colour, in the same three held frames. It has to name the root: his nearest
+   scroller is the screen's clipping box. A browser without scroll timelines
+   shows him in colour from the start. */
+@supports (animation-timeline: scroll()) {
+    @media (hover: none) {
+        .cutup .portrait {
+            animation: appear 0.01s var(--wait, 0s) both, colour steps(3, end) both;
+            animation-timeline: auto, scroll(root);
+            animation-range: normal, 0 6rem;
+        }
+    }
+}
+
+@keyframes colour {
+    from {
+        filter: grayscale(1) brightness(1.05) contrast(1.45);
     }
 }
 
