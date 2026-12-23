@@ -24,8 +24,8 @@ export function FoldedRoom({ id, children }: FoldedRoomProps) {
         const stage = stageRef.current;
         if (!stage) return;
 
-        const near = new IntersectionObserver(([entry]) => {
-            if (!entry.isIntersecting) return;
+        const near = new IntersectionObserver((entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
             stage.classList.add("room-near");
             near.disconnect();
         }, { rootMargin: "100% 0px" });

@@ -10,8 +10,8 @@ export function Skyline({ label }: { label: string }) {
         const bay = bayRef.current;
         if (!bay || bay.getBoundingClientRect().top < window.innerHeight * 0.8) return;
         bay.classList.add("bay-waiting");
-        const seen = new IntersectionObserver(([entry]) => {
-            if (!entry.isIntersecting) return;
+        const seen = new IntersectionObserver((entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
             bay.classList.replace("bay-waiting", "bay-laid");
             seen.disconnect();
         }, { rootMargin: "0px 0px -18% 0px" });
