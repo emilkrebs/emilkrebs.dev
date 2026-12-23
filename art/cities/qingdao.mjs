@@ -32,6 +32,8 @@ export const CHANNEL = { photo: "towers", ...crop(1, 690, 1500, 1860, 2415), wid
 /** The print the closing room is folded from: lamps on the ceiling, steel on the walls, steps on the floor. */
 export const ROOM = { print: "metro.avif", small: "metro-small.avif" };
 
+// Two of them have cuts the page's own layout counts on. story-road leaves its box at the foot, 18% in, where the
+// strip takes over (story.css), and the four water pieces begin at 0, 23, 50 and 74.6%, over their words (landing.css).
 export const BOXES = {
     "city": [1440, 720],
     "water": [1400, 440],

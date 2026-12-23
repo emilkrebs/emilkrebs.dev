@@ -33,6 +33,8 @@ export const CHANNEL = { photo: "wheel", ...crop(1, 0, 1330, 2020, 2910), width:
 /** The print the closing room is folded from: night on the ceiling, lamps and water on the walls, slabs on the floor. */
 export const ROOM = { print: "promenade.avif", small: "promenade-small.avif" };
 
+// Two of them have cuts the page's own layout counts on. story-road leaves its box at the foot, 18% in, where the
+// strip takes over (story.css), and the four water pieces begin at 0, 23, 50 and 74.6%, over their words (landing.css).
 export const BOXES = {
     "city": [1440, 720],
     "water": [1400, 440],
