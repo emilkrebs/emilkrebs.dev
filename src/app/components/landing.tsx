@@ -192,11 +192,11 @@ function WhatIDo({ t }: { t: LandingCopy }) {
 
 const WORK_TAGS = ["TypeScript", "LSP", "React", "Next.js", "Langium", "Theia", "Node.js"];
 
-/** The white side of the paper: here the page itself is the sky over the old town. */
+/** The white side of the paper: here the page itself is the sky over the city. */
 function Work({ t }: { t: LandingCopy }) {
     return (
-        <section id="work" className="on-paper relative overflow-clip">
-            <div className={`relative z-1 grid gap-x-6 gap-y-10 pt-24 md:grid-cols-12 md:pt-32 ${EDGE}`}>
+        <section id="work" className="work on-paper relative overflow-clip">
+            <div className={`work-words relative z-1 grid content-start gap-x-6 gap-y-10 pt-24 md:grid-cols-12 md:pt-32 ${EDGE}`}>
                 <h2 className={`${H2} md:col-span-6`}>{t.workHeading}</h2>
                 <div className="md:col-span-6 lg:col-span-5 lg:col-start-8 xl:pl-6">
                     <h3>

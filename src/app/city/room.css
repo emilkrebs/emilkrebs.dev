@@ -1,5 +1,6 @@
 /* The closing room (components/folded-room.tsx): one photograph of Qingdao
-   creased into five planes. The plates are made by art/collage.mjs; the idea
+   creased into five planes. The photograph is a stairway into the metro, and its
+   lines meet behind the back wall. The plates are made by art/collage.mjs; the idea
    is in DESIGN.md > The room. */
 
 .room-stage {
@@ -11,10 +12,10 @@
     --d: calc(var(--p) * 0.6); /* depth of the four flaps */
     --sw: calc(var(--w) + 2 * var(--d));
     --sh: calc(var(--h) + 2 * var(--d));
-    /* Where the photograph lies on the sheet: towers on the side walls, road and rails on the floor. */
-    --iw: calc(var(--sw) * 1.1);
-    --ix: calc(var(--sw) * -0.05);
-    --iy: 0px;
+    /* The photograph lies centred on the sheet: lamps on the ceiling, steel on the walls, stairs on the floor. */
+    --iw: var(--sw);
+    --ix: 0px;
+    --iy: calc((var(--sh) - var(--iw) * 1.263) / 2);
     --fold: 1; /* 1 is a room, 0 a flat sheet: written by the scroll position */
     --rx: 0deg; /* written by the pointer */
     --ry: 0deg;
@@ -30,12 +31,12 @@
 
 /* The photograph is fetched when the room is about to come into view. */
 .room-near {
-    --sheet: url("./viaduct.avif");
+    --sheet: url("./metro.avif");
 }
 
 @media (scripting: none) {
     .room-stage {
-        --sheet: url("./viaduct.avif");
+        --sheet: url("./metro.avif");
     }
 }
 
@@ -144,14 +145,12 @@
         --w: 86vw;
         --h: 27rem;
         --p: calc(var(--w) * 1.7);
-        --iw: calc(var(--sh) * 1.334);
-        --ix: calc(var(--w) * -0.314);
 
         height: 46rem;
     }
 
     .room-near {
-        --sheet: url("./viaduct-small.avif");
+        --sheet: url("./metro-small.avif");
     }
 
     .room-wall {

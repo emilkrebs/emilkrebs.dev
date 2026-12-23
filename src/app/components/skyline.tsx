@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-/** Fushan Bay at night, cut into four and laid down piece by piece when it comes into view. */
+/** Zhanqiao pier at night, cut into four and laid down piece by piece when it comes into view. */
 export function Skyline({ label }: { label: string }) {
     const bayRef = useRef<HTMLDivElement>(null);
 

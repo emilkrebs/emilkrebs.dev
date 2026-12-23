@@ -7,7 +7,7 @@ import type { TelevisionCopy } from "../lib/i18n";
 
 /** What the dial turns through after the portrait. */
 const CHANNELS = [
-    { src: "/pictures/collage/fushan-bay.webp", width: 1280, height: 853 },
+    { src: "/pictures/collage/qingdao-dusk.webp", width: 1170, height: 915 },
     { src: "/pictures/vailnote.webp", width: 1600, height: 1000 },
 ];
 

@@ -3,17 +3,22 @@
    and how large it is: no shadows. DESIGN.md > The cut-up. */
 
 :root {
-    --viaduct: url("./viaduct.avif");
-    --neon: url("./neon.webp");
-    --oldtown: url("./oldtown.avif");
-    --depot: url("./depot.avif");
+    --city-print: url("./city.avif");
+    --towers: url("./towers.avif");
+    --walkway: url("./walkway.avif");
+    --shore: url("./shore.avif");
+    --pier: url("./pier.webp");
+    --skyline: url("./skyline.avif");
+    --clock-tower: url("./clock-tower.avif");
+    --ceiling: url("./ceiling.avif");
     /* The one margin of every page. On wide windows it grows, so the content never gets wider than 100rem. */
     --gutter: max(clamp(1.5rem, 7vw, 7rem), (100vw - 100rem) / 2);
 }
 
 @media (width < 48rem) {
     :root {
-        --viaduct: url("./viaduct-small.avif");
+        --city-print: url("./city-small.avif");
+        --shore: url("./shore-small.avif");
     }
 }
 
@@ -69,10 +74,10 @@
     --city: 104vw;
 
     position: absolute;
-    top: max(-3vw, calc(100% - var(--city) * 0.4306 + 8px));
+    top: max(-10.2vw, calc(100% - var(--city) * 0.5 + 8px));
     left: -2vw;
     width: var(--city);
-    aspect-ratio: 1440 / 620;
+    aspect-ratio: 1440 / 720;
 }
 
 .city-road {
@@ -266,7 +271,8 @@
 
 .bay {
     position: relative;
-    aspect-ratio: 1400 / 566;
+    margin-top: clamp(3rem, 6.4vw, 7.6rem); /* clear of the heading */
+    aspect-ratio: 1400 / 440;
 }
 
 .bay-2 {
@@ -283,29 +289,47 @@
 
 .bay-words {
     display: grid;
-    grid-template-columns: 35.2% 19.2% 24.6% 1fr;
+    grid-template-columns: 35.4% 19.2% 24% 1fr;
 }
 
 /* ---------- Work: the page is white paper, and the paper is the sky ---------- */
 
 .work-city {
     position: relative;
-    aspect-ratio: 1920 / 760;
-    margin-top: -5vw; /* only the clock tower reaches up between the heading and the text */
+    aspect-ratio: 1920 / 966;
     mix-blend-mode: multiply;
+}
+
+/* The tall tower rises between the heading and the text, the others stay below the text: the second row is
+   the height by which it overtops them, and both the words and the city lie in it. */
+@media (width >= 48rem) {
+    .work {
+        --words: 8rem; /* the space above the heading */
+
+        display: grid;
+        grid-template-rows: minmax(var(--words), auto) calc(22.5vw - 1.5rem) auto;
+    }
+
+    .work-words {
+        grid-area: 1 / 1 / 3 / 2;
+    }
+
+    .work-city {
+        grid-area: 2 / 1 / 4 / 2;
+    }
+}
+
+/* From here on the heading would reach the tower, so the tower starts below it. */
+@media (width >= 115rem) {
+    .work {
+        --words: 17.5rem;
+    }
 }
 
 /* Below this the narrowest piece is no longer wide enough to read under. */
 @media (width < 84rem) {
     .bay-words {
         grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media (width < 64rem) {
-    /* Here the text stands right above the clock tower. */
-    .work-city {
-        margin-top: 1.5rem;
     }
 }
 
@@ -388,14 +412,15 @@
     }
 
     .work-city {
-        width: 210vw;
+        width: 220vw;
         margin-top: 1rem;
-        margin-left: -78vw;
+        margin-left: -57vw;
     }
 
     .bay {
         width: 215vw;
-        margin-left: -109vw;
+        margin-top: 0;
+        margin-left: calc(-115vw - var(--gutter) - 0.4rem); /* the pavilion at the end of the pier */
     }
 
     .bay-words {

@@ -20,7 +20,7 @@ const PAPER = "#f1f1ee";
  * trees and streets light up.
  */
 async function photocopy(file, { negative = false, width, crop, lo, hi, clahe = 6, grain = 10 }) {
-    let image = sharp(file);
+    let image = sharp(file).autoOrient(); // phone photographs lie on their side
     const { hasAlpha } = await image.metadata();
     if (crop) image = image.extract(crop);
     image = image.resize({ width });
@@ -132,14 +132,32 @@ const plate = (options, quality = 40) => async (name, out) => {
 const cut = (options) => async (name, out) =>
     (await scissor(`${SOURCE}/${name}.png`, options)).webp({ quality: 76, alphaQuality: 90 }).toFile(out);
 
-const VIADUCT = { negative: true, lo: 0.3, hi: 0.85 };
+/** A photograph that keeps its colours. sharp drops the camera's data, so no place or phone is published. */
+const photo = (crop, width) => async (name, out) =>
+    sharp(`${SOURCE}/${name}.jpg`).autoOrient().extract(crop).resize({ width }).linear(1.2).webp({ quality: 76 }).toFile(out);
+
+/** left, top, right and bottom in the photograph's own pixels. */
+const area = (left, top, right, bottom) => ({ left, top, width: right - left, height: bottom - top });
+
+// A bright day prints as it is: white buildings, black shade. art/cuts.mjs knows where each crop begins.
+const CITY = { lo: 0.42, hi: 0.85, clahe: 4, grain: 6, crop: area(1080, 1600, 3060, 3120) };
+const SHORE = { lo: 0.3, hi: 0.8, grain: 6, crop: area(0, 780, 2840, 3000) };
+const METRO = { lo: 0.2, hi: 0.75, clahe: 5, grain: 6, crop: area(604, 534, 2554, 2996) }; // the lines meet in its middle
+const SKYLINE = { lo: 0.25, hi: 0.72, clahe: 5, grain: 4 };
 const JOBS = [
-    ["viaduct", "src/app/city/viaduct.avif", plate({ ...VIADUCT, width: 2200, grain: 6 })],
-    ["viaduct", "src/app/city/viaduct-small.avif", plate({ ...VIADUCT, width: 1400, grain: 6 })],
-    ["depot", "src/app/city/depot.avif", plate({ negative: true, width: 980, lo: 0.3, hi: 0.85, crop: { left: 600, top: 280, width: 980, height: 806 } })],
-    ["oldtown", "src/app/city/oldtown.avif", plate({ negative: true, width: 1920, lo: 0.3, hi: 0.85 })],
-    ["neon", "src/app/city/neon.webp", (name, out) => sharp(`${SOURCE}/${name}.jpg`).webp({ quality: 74 }).toFile(out)],
-    ["neon", "public/pictures/collage/fushan-bay.webp", (name, out) => sharp(`${SOURCE}/${name}.jpg`).resize({ width: 1280 }).webp({ quality: 74 }).toFile(out)],
+    ["city", "src/app/city/city.avif", plate({ ...CITY, width: 1700 })],
+    ["city", "src/app/city/city-small.avif", plate({ ...CITY, width: 1100 })],
+    ["towers", "src/app/city/towers.avif", plate({ lo: 0.3, hi: 0.52, clahe: 4, grain: 4, width: 975, crop: area(765, 1545, 1740, 2370) })],
+    ["shore", "src/app/city/walkway.avif", plate({ ...SHORE, width: 1100, crop: area(260, 1200, 2460, 2500) })],
+    ["shore", "src/app/city/shore.avif", plate({ ...SHORE, width: 2000 })],
+    ["shore", "src/app/city/shore-small.avif", plate({ ...SHORE, width: 1100, crop: area(0, 780, 2000, 3000) })],
+    ["skyline", "src/app/city/skyline.avif", plate({ ...SKYLINE, width: 2000, crop: area(0, 128, 8160, 4123) })],
+    ["skyline", "src/app/city/clock-tower.avif", plate({ ...SKYLINE, width: 1500, crop: area(4378, 1870, 6843, 3528) })],
+    ["metro", "src/app/city/metro.avif", plate({ ...METRO, width: 1800 })],
+    ["metro", "src/app/city/metro-small.avif", plate({ ...METRO, width: 1000 })],
+    ["metro", "src/app/city/ceiling.avif", plate({ ...METRO, width: 1200, crop: area(0, 0, 2554, 1720) })],
+    ["pier", "src/app/city/pier.webp", photo(area(720, 640, 3947, 1656), 1600)],
+    ["towers", "public/pictures/collage/qingdao-dusk.webp", photo(area(690, 1500, 1860, 2415), 1170)],
     ["hand", "public/pictures/collage/hand.webp", cut({ width: 1300, lo: 0.2, hi: 0.78, clahe: 4, grain: 30 })],
     ["tv", "public/pictures/collage/television.webp", cut({ width: 1200, tolerance: 4, lo: 0.1, hi: 0.8, clahe: 4, grain: 26, hole: screen })],
 ];
