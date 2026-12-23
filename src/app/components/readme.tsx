@@ -22,10 +22,11 @@ const CENTERED_BLOCK = /<p align="center">([\s\S]*?)<\/p>/g;
 const ANCHOR_LINK = /<a href="(#[^"]+)">([^<]+)<\/a>/g;
 
 /**
- * The README's own in-page contents line (the centered paragraph whose links
- * are all anchors), so the page head can carry it as a jump row with the
- * README's own localized labels. Returns [] when no such line exists; the
- * renderer then keeps the line in the body as a fallback.
+ * The README's own in-page contents line (the centered paragraph with links to
+ * its sections), so the page head can carry it as a jump row with the README's
+ * own localized labels. Its link to the website is this page, so only the
+ * section links are taken. Returns [] when no such line exists; the renderer
+ * then keeps the line in the body as a fallback.
  */
 export function parseContents(content: string): { href: string; label: string }[] {
     const text = content.replace(PROVENANCE, "");
@@ -36,8 +37,7 @@ export function parseContents(content: string): { href: string; label: string }[
             href: match[1],
             label: match[2].trim(),
         }));
-        const linkCount = (inner.match(/<a /g) ?? []).length;
-        if (links.length > 0 && links.length === linkCount) return links;
+        if (links.length > 0) return links;
     }
     return [];
 }
