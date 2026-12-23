@@ -36,7 +36,7 @@ The two halves of that request are two kinds of thing on the page, and neither a
 - **Exact:** black ground, one very wide typeface, one straight grid, no decoration. This is the professional half.
 - **By hand:** cuts that are never quite straight, sheets that lie a little crooked, a print with grain. This is the human half. It only ever happens to pictures, never to type, layout or controls.
 
-**The rule of colour.** The world is black toner on white paper. Only what runs is in colour: the portrait on the television, the lights of Zhanqiao pier, and the products. This is why a screenshot is never tinted and a building in the collage never has a colour.
+**The rule of colour.** The world is black toner on white paper. Only what runs is in colour: the portrait on the television once a visitor points at it, the lights of Zhanqiao pier, and the products. This is why a screenshot is never tinted and a building in the collage never has a colour.
 
 **References, not material.** The covers are a reference for the language (a night city in hard black and white, a photograph used as the walls of a room, scissored photocopies, one shot of colour). Nothing from them is used or redrawn.
 
@@ -83,9 +83,9 @@ Rules: sentence case everywhere, no letterspaced capitals, no small label above 
 
 ## Portrait
 
-The real, unretouched photo of Emil, on the television. It keeps the green face-reticle and the "Thinking..." chip: owner decision, 2026-10-19, they say that there is a human behind the page. Do not propose removing or reshooting them. The reticle is decorative, static, and used nowhere else.
+The real, unretouched photo of Emil, cut out with scissors and leaning out of the television: his head is in front of the set, the rest of him behind its glass, his folded arm on its lower edge like on a windowsill. It keeps the green face-reticle and the "Thinking..." chip: owner decision, 2026-10-19, they say that there is a human behind the page. Do not propose removing or reshooting them. The reticle is decorative, static, and used nowhere else.
 
-The photo is always whole, with its own background. Never cut him out of it, never put him into the city, never print him in black and white. He lives in Kiel; Qingdao is the picture, and no copy may suggest otherwise.
+He is cut out like the hand, with an uneven white paper edge, and printed in black and white like it. Under the pointer, or with the dial in keyboard focus, he turns to colour in three held frames; on a touch screen, which cannot point, he is in colour from the start. The file itself is in colour, the print is a CSS filter (owner requests, 2026-12-23; it is the same photo as before, but the blurred park behind him did not fit the collage). `art/collage.mjs` only scales and cuts, it never retouches. He stays in the television: never put him into the city. When the dial turns, he is gone from the set completely. He lives in Kiel; Qingdao is the picture, and no copy may suggest otherwise.
 
 ## Layout
 
@@ -141,7 +141,7 @@ A collage is made by hand, so it moves by hand: in held frames, put down, nudged
 
 - **Once, on load:** the sheets of the first screen are laid down, the hand finds the dial, the television switches on. About two seconds. The name and the claim are there from the start.
 - **Once, on arrival:** the four pieces of the pier are laid down, and the room folds up with the scroll.
-- **In answer to the visitor:** the sheets shift a few pixels against each other with the pointer, the dial turns, links and buttons react.
+- **In answer to the visitor:** the sheets shift a few pixels against each other with the pointer, the portrait turns to colour, the dial turns, links and buttons react.
 
 Nothing moves by itself after that. The demo recording on `/med-research-mcp` is the only thing that plays by itself, because it is that page's evidence. `prefers-reduced-motion` stops all of it, and without JavaScript the finished picture is simply there.
 

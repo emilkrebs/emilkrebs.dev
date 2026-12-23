@@ -3,11 +3,12 @@
 - `collage.mjs`: the photocopier. Prints the photographs in `art/source` in
   hard black and white and writes them to `src/app/city` (the sheets, used as
   CSS backgrounds) and `public/pictures/collage` (the hand, the television
-  and its Qingdao channel).
+  and its Qingdao channel). The portrait (`public/pictures/portrait.webp`) is
+  cut the same way but keeps its colours.
 - `cuts.mjs`: the scissors. Every piece of paper as a list of points; writes
   `src/app/city/cuts.css`.
 - `cutout.swift`: lifts a subject off its background with macOS Vision. It
-  made `hand.png` and `tv.png` from the photographs, and is needed again only
+  made `hand.png`, `tv.png` and `portrait.png` from the photographs, and is needed again only
   for a new cut-out: `swift art/cutout.swift in.jpg out.png`.
 - `favicon.mjs`: draws the favicon and the touch icon.
 - `crab.aseprite`: the crab, exported by hand (below).
@@ -33,6 +34,7 @@ allows commercial use and changes.
 | `skyline.jpg` | The skyline from the water | © Emil Krebs |
 | `shore.jpg` | The walkway on the shore | © Emil Krebs |
 | `pier.jpg` | Zhanqiao pier at night | © Emil Krebs |
+| `portrait.png` | Emil, lifted with `cutout.swift`, the chair's armrest removed | © Emil Krebs |
 | `hand.jpg` | [La main de Madame Hugo](https://commons.wikimedia.org/wiki/File:Auguste_Vacquerie_-_La_main_de_Madame_Hugo_-_Google_Art_Project.jpg), Auguste Vacquerie, about 1853 | public domain |
 | `tv.jpg` | [Vintage television](https://www.rawpixel.com/image/5904973/vintage-television-free-public-domain-cc0-photo), rawpixel | CC0 |
 
