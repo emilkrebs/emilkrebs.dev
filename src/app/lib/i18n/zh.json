@@ -121,6 +121,7 @@
             "id": "this-site",
             "name": "本站",
             "description": "emilkrebs.dev 是一个静态导出的网站，无服务器，无数据库。页面上的城市是青岛，由我在当地拍摄的照片剪裁，用 CSS 折叠而成。",
+            "image": "/pictures/this-site-zh.webp",
             "linkLabel": "在 GitHub 查看源代码"
         }
     ],

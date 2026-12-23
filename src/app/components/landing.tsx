@@ -87,7 +87,6 @@ const PROJECT_BASE: ProjectBase[] = [
         id: "this-site",
         href: "https://github.com/emilkrebs/emilkrebs.dev",
         tags: ["Next.js", "TypeScript", "Tailwind CSS"],
-        image: "/pictures/this-site.webp",
     },
 ];
 

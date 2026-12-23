@@ -64,8 +64,14 @@ export function projectLead(locale: Locale): string {
     return project.description;
 }
 
+/** The head of the page in each language, without its buttons. */
+const OG_IMAGE: Record<Locale, string> = {
+    en: "/og/med-research-mcp.jpg",
+    zh: "/og/med-research-mcp-zh.jpg",
+};
+
 export function projectOgImage(locale: Locale): OgImage {
-    return { url: "/og/med-research-mcp.jpg", width: 1200, height: 630, alt: projectLead(locale) };
+    return { url: OG_IMAGE[locale], width: 1200, height: 630, alt: projectLead(locale) };
 }
 
 /** Upstream byte size of a vendored SKILL.md (the provenance line is ours). */
@@ -141,7 +147,7 @@ export function ProjectPage({ locale }: { locale: Locale }) {
             locale={locale}
             name={PROJECT_NAME}
             description={lead}
-            image="/og/med-research-mcp.jpg"
+            image={OG_IMAGE[locale]}
             analytics={false}
         >
             <ProjectHero title={PROJECT_NAME} mark="med-research" lead={lead}>
