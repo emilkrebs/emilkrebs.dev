@@ -73,7 +73,7 @@ const PROJECT_BASE: ProjectBase[] = [
     },
     {
         id: "bipoc",
-        href: "https://bipoclimatejusticenetwork.org/",
+        href: "https://github.com/emilkrebs/bipoc-website",
         tags: ["Next.js", "TypeScript", "Localization"],
         image: "/pictures/bipoc.webp",
     },

@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * Cuts the site's icons: the poster face's capital E as one piece of white
- * paper, trimmed with straight scissor cuts and creased once, so the foot turns
- * up in the site's signal red. Writes public/favicon.svg,
- * public/apple-touch-icon.png and src/app/favicon.ico.
+ * Cuts the site's icons: the television from the first screen as one piece of
+ * white paper, with the poster face's capital E on its screen and the dial in
+ * the site's signal red. Writes public/favicon.svg, public/apple-touch-icon.png
+ * and src/app/favicon.ico.
  * Run it from the repository root: node art/favicon.mjs
  *
- * Four units are one pixel of a 16px tab icon. The stem, the inside of the arms
- * and the crease's inner corner sit on that grid and stay sharp; only the
- * outer cuts run off it.
+ * Four units are one pixel of a 16px tab icon. The screen, the letter and the
+ * slots sit on that grid and stay sharp; only the scissored outline and the
+ * corners run off it.
  */
 import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
@@ -18,16 +18,22 @@ const GROUND = "#000";
 const PAPER = "#f1f1ee";
 const SIGNAL = "#ff4530";
 
-const SHEET = [[4, 5], [60, 4], [57, 16], [24, 16], [24, 24], [53, 23.5], [56, 36], [24, 36], [24, 48], [4, 60]];
-// Runs on under the sheet, so no ground shows through the crease.
-const FOOT = [[4, 60], [14, 48.2], [60, 47.3], [58, 60]];
+// The set, cut out by hand: no edge is quite straight, and it stands on its plinth.
+const SET = [[2, 5], [31, 4], [62, 5], [61, 30], [62, 53], [54, 53.5], [52, 60], [12, 59.5], [10, 54], [2, 53]];
+const SCREEN = [[11, 8], [45, 8], [48, 11], [48, 45], [45, 48], [11, 48], [8, 45], [8, 11]];
+// Type is never crooked on this site, so the letter is exact.
+const LETTER = [[16, 12], [40, 12], [40, 20], [24, 20], [24, 24], [36, 24], [36, 32], [24, 32], [24, 36], [40, 36], [40, 44], [16, 44]];
+const DIAL = [[54, 11.5], [58, 11.5], [60.5, 14], [60.5, 18], [58, 20.5], [54, 20.5], [51.5, 18], [51.5, 14]];
+const SLOTS = [28, 36, 44].map((y) => [[52, y], [60, y], [60, y + 4], [52, y + 4]]);
 
 const polygon = (points, fill) => `<path fill="${fill}" d="M${points.map((point) => point.join(" ")).join("L")}z"/>`;
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE} ${SIZE}">
   <path fill="${GROUND}" d="M0 0h${SIZE}v${SIZE}H0z"/>
-  ${polygon(FOOT, SIGNAL)}
-  ${polygon(SHEET, PAPER)}
+  ${polygon(SET, PAPER)}
+  ${[SCREEN, ...SLOTS].map((points) => polygon(points, GROUND)).join("\n  ")}
+  ${polygon(LETTER, PAPER)}
+  ${polygon(DIAL, SIGNAL)}
 </svg>
 `;
 await writeFile("public/favicon.svg", svg);
