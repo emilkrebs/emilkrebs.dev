@@ -2,20 +2,28 @@ import * as monaco from 'monaco-editor';
 import { createOnigScanner, createOnigString, loadWASM } from 'vscode-oniguruma';
 import { INITIAL, Registry, parseRawGrammar, type IGrammar } from 'vscode-textmate';
 import onigWasmUrl from 'vscode-oniguruma/release/onig.wasm?url';
+import { LANGUAGE_ID } from './dsl';
 import { grammarSource } from './grammar-source.js';
-
 
 const SCOPE_TO_TOKEN: ReadonlyArray<readonly [string, string]> = [
   ['comment.', 'comment'],
   ['keyword.control', 'keyword'],
   ['keyword.other.unit', 'unit'],
+  ['keyword.operator', 'delimiter'],
+  ['storage.type', 'keyword'],
+  ['support.class.entity-type', 'keyword'],
+  ['entity.name.function.decorator', 'keyword'],
+  ['punctuation.definition.annotation', 'keyword'],
   ['constant.language', 'constant'],
+  ['constant.other', 'constant'],
   ['constant.numeric', 'number'],
   ['string.quoted', 'string'],
   ['entity.name.type', 'type'],
-  ['entity.name.section', 'type'],
+  ['entity.name.section', 'name'],
+  ['entity.other', 'type'],
   ['support.type', 'type'],
-  ['variable.other.property', 'property'],
+  ['variable.', 'property'],
+  ['punctuation.', 'delimiter'],
   ['keyword.other', 'keyword'],
 ];
 
@@ -71,7 +79,7 @@ export function registerBiohackingTokens(): Promise<void> {
       if (!grammar) {
         throw new Error('failed to load biohacking grammar');
       }
-      monaco.languages.setTokensProvider('biohacking', new BiohackingTokenizer(grammar));
+      monaco.languages.setTokensProvider(LANGUAGE_ID, new BiohackingTokenizer(grammar));
     })();
   }
   return ready;

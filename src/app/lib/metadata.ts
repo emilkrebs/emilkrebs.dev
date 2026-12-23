@@ -21,11 +21,8 @@ export interface OgImage {
 const DEFAULT_OG_IMAGE = { url: "/og/default.jpg", width: 1200, height: 630 };
 
 export const viewport: Viewport = {
-    themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#f7f5f0" },
-        { media: "(prefers-color-scheme: dark)", color: "#141310" },
-    ],
-    colorScheme: "light dark",
+    themeColor: "#000000",
+    colorScheme: "dark",
     initialScale: 1,
     width: "device-width",
 };

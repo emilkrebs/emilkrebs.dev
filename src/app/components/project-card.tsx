@@ -1,10 +1,52 @@
 import Image from "next/image";
 import { ExternalNotice } from "./external-notice";
-import { PlaceholderPlate } from "./placeholder-plate";
 import { PreviewConsent } from "./preview-consent";
 import { SmartLink } from "./smart-link";
-import { StatusLabel, Tag } from "./tag";
+import { StatusLabel, TagLine } from "./tag";
 import { copy, storyCopy, type Locale } from "../lib/i18n";
+
+/** The looks a card can have. Each owns its sizes, so no page restyles a card from outside. */
+const VARIANTS = {
+    default: {
+        card: "flex flex-col gap-5",
+        plate: "aspect-16/10",
+        words: "",
+        title: "text-[1.75rem] md:text-3xl",
+        description: "",
+    },
+    /** A large plate with the text beside it. */
+    flagship: {
+        card: "grid items-end gap-x-6 gap-y-6 md:grid-cols-12",
+        plate: "aspect-16/10 md:col-span-8",
+        words: "md:col-span-4",
+        title: "text-4xl lg:text-5xl xl:text-[3.5rem]",
+        description: "",
+    },
+    /** In the story's narrower column. */
+    story: {
+        card: "flex flex-col gap-5",
+        plate: "aspect-16/10",
+        words: "",
+        title: "text-[1.75rem] md:text-[clamp(1.25rem,2.5vw,1.875rem)]/[1.2]",
+        description: "",
+    },
+    /** A small early project: square media, smaller type, and on phones a list with the plate beside the words. */
+    compact: {
+        card: "flex flex-col gap-5 max-md:grid max-md:grid-cols-[6.5rem_1fr]",
+        plate: "aspect-square",
+        words: "",
+        title: "text-[clamp(1rem,4.9vw,1.5rem)]/[calc(4/3)] md:text-[clamp(1.125rem,1.8vw,1.5rem)]/[calc(4/3)]",
+        description: "text-base",
+    },
+    /** NDA work: a blank plate, flatter on phones, no media and no details. */
+    confidential: {
+        card: "flex flex-col gap-5",
+        plate: "aspect-[5/2] md:aspect-square",
+        words: "",
+        title: "text-2xl md:text-[clamp(1.125rem,1.8vw,1.5rem)]/[calc(4/3)]",
+        description: "text-base",
+    },
+};
 
 export interface ProjectCardProps {
     name: string;
@@ -19,26 +61,18 @@ export interface ProjectCardProps {
     image?: string;
     /** A third-party live page, loaded only on click; the image stays visible until then. */
     preview?: string;
-    /** No screenshot yet: shows the shared pending plate instead. */
-    placeholder?: boolean;
-    caption?: string;
     /** Names the link's destination; falls back to the generic "Open". */
     linkLabel?: string;
-    // Overrides the href with a different URL, if provided.
-    linkOverride?: string;
-    /** A second arrow link beside the main one. A plain anchor: it may leave the Next app (e.g. /playground/). */
+    /** A second link beside the main one. A plain anchor: it may leave the Next app (e.g. /playground/). */
     extraLink?: { href: string; label: string };
-    /** NDA work: dashed frame, no media, no details. */
-    confidential?: boolean;
-    /** flagship: larger title. compact: square media, tighter type, no caption. */
-    variant?: "flagship" | "compact";
-    /** Paper-filled tags, as on the story page. */
-    filledTags?: boolean;
+    variant?: keyof typeof VARIANTS;
+    /** Flagship only: the plate on the right, the text on the left. */
+    mirrored?: boolean;
     /** The media's rendered width, for srcset selection. */
     sizes?: string;
 }
 
-/** The project card shared by the landing page and the story. */
+/** The project card shared by the landing page and the story: a plate, and the words under or beside it. */
 export function ProjectCard({
     name,
     description,
@@ -49,145 +83,70 @@ export function ProjectCard({
     status,
     image,
     preview,
-    placeholder,
-    caption,
     linkLabel,
-    linkOverride,
     extraLink,
-    confidential,
-    variant,
-    filledTags,
+    variant = "default",
+    mirrored,
     sizes = "100vw",
 }: ProjectCardProps) {
     const t = copy[locale];
-    const compact = variant === "compact";
+    const look = VARIANTS[variant];
+    const confidential = variant === "confidential";
     const label = linkLabel ?? t.open;
 
-    const link = linkOverride ?? href;
-
     return (
-        <article
-            className={`project-card relative overflow-hidden bg-paper-deep border flex flex-col group transition-colors duration-150 h-full ${confidential
-                ? "border-ink/35 border-dashed hover:border-ink/70"
-                : "border-hairline hover:border-ink"
-            }`}
-        >
-            {confidential && (
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 opacity-25"
-                    style={{
-                        backgroundImage:
-                            "radial-gradient(circle at 1px 1px, rgba(25, 25, 25, 0.35) 1px, transparent 0)",
-                        backgroundSize: "16px 16px",
-                    }}
-                />
-            )}
-            {(preview || image || placeholder || confidential) && (
-                <div className="relative">
-                    <div
-                        className={`relative border-b overflow-hidden ${compact ? "aspect-square" : "aspect-16/10"} ${confidential
-                            ? "border-dashed border-ink/30 bg-paper-deep"
-                            : "border-hairline bg-paper"
-                        }`}
-                    >
-                        {confidential ? (
-                            <div className="absolute inset-0 grid place-items-center p-6">
-                                <p className="mt-3 text-sm text-ink/85 text-center">
-                                    {storyCopy[locale].confidentialNotice}
-                                </p>
-                            </div>
-                        ) : preview ? (
-                            <PreviewConsent
-                                id={`consent-${name.toLowerCase().replace(/\s+/g, "-")}`}
-                                src={preview}
-                                title={`${name}${t.previewTitleSuffix}`}
-                                backdrop={image}
-                                backdropAlt={`${name}${t.screenshotAltSuffix}`}
-                                copy={t.consent}
-                                sizes={sizes}
-                            />
-                        ) : image ? (
-                            <Image
-                                src={image}
-                                alt={`${name}${t.screenshotAltSuffix}`}
-                                fill
-                                sizes={sizes}
-                                unoptimized={image.endsWith(".svg")}
-                                className={
-                                    image.endsWith(".svg")
-                                        ? "object-contain p-4 sm:p-6"
-                                        : "object-cover object-top"
-                                }
-                            />
-                        ) : (
-                            <PlaceholderPlate label={name} />
-                        )}
-                    </div>
-                    {!compact && caption && (
-                        <p
-                            className={`px-8 pt-3 font-mono text-xs uppercase tracking-[0.08em] ${confidential ? "text-ink-soft" : "text-ink/75"}`}
-                        >
-                            {caption}
-                        </p>
+        <article className={`group ${look.card}`}>
+            {(preview || image || confidential) && (
+                <div className={`relative overflow-hidden bg-panel ${look.plate} ${mirrored ? "md:order-last" : ""}`}>
+                    {confidential ? (
+                        <div className="absolute inset-0 grid place-items-center p-6">
+                            <p className="bg-ground px-3 py-2 text-center text-base">{storyCopy[locale].confidentialNotice}</p>
+                        </div>
+                    ) : preview ? (
+                        <PreviewConsent
+                            src={preview}
+                            title={`${name}${t.previewTitleSuffix}`}
+                            backdrop={image}
+                            backdropAlt={`${name}${t.screenshotAltSuffix}`}
+                            copy={t.consent}
+                            sizes={sizes}
+                        />
+                    ) : image && (
+                        <Image
+                            src={image}
+                            alt={`${name}${t.screenshotAltSuffix}`}
+                            fill
+                            sizes={sizes}
+                            unoptimized={image.endsWith(".svg")}
+                            className={image.endsWith(".svg") ? "object-contain p-6 sm:p-8" : "object-cover object-top"}
+                        />
                     )}
                 </div>
             )}
-            <div className={`${compact ? "p-5 md:p-6" : "p-8 md:p-10"} flex flex-col flex-1`}>
-                <div className="flex items-start justify-between gap-4">
-                    <h3
-                        className={`${variant === "flagship"
-                            ? "text-3xl"
-                            : compact
-                                ? "text-lg md:text-xl"
-                                : "text-2xl"
-                        } font-semibold tracking-tight`}
-                    >
-                        {name}
-                    </h3>
-                    {status && <StatusLabel confidential={confidential}>{status}</StatusLabel>}
+            <div className={look.words}>
+                <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+                    <h3 className={`display ${look.title}`}>{name}</h3>
+                    {status && <StatusLabel>{status}</StatusLabel>}
                 </div>
-                <p
-                    className={`${compact ? "mt-3 text-sm" : "mt-4 text-base"} leading-relaxed text-ink/85 flex-1 max-w-[62ch]`}
-                >
-                    {description}
-                </p>
-                {tags.length > 0 && (
-                    <div className={`${compact ? "mt-4" : "mt-6"} flex flex-wrap gap-2`}>
-                        {tags.map((tag) => (
-                            <Tag key={tag} filled={filledTags} confidential={confidential}>
-                                {tag}
-                            </Tag>
-                        ))}
-                    </div>
-                )}
-                <div className={`${compact ? "mt-5" : "mt-8"} flex flex-wrap items-center gap-x-8 gap-y-3`}>
-                    {link ? (
+                <p className={`mt-3 max-w-[46ch] ${look.description}`}>{description}</p>
+                {tags.length > 0 && <TagLine tags={tags} className="mt-2" />}
+                <div className="mt-4 flex flex-wrap items-baseline gap-x-7 gap-y-2">
+                    {href ? (
                         notice ? (
-                            <ExternalNotice href={link} title={name} copy={t.externalNotice} label={label} />
+                            <ExternalNotice href={href} title={name} copy={t.externalNotice} label={label} />
                         ) : (
-                            <SmartLink
-                                href={link}
-                                className="inline-flex items-center gap-2 font-medium group-hover:text-signal transition-colors duration-150"
-                            >
+                            <SmartLink href={href} className="link link-lead font-bold">
                                 {label}
                                 <span className="sr-only">: {name}</span>
-                                <span className="text-signal" aria-hidden="true">→</span>
                             </SmartLink>
                         )
                     ) : (
-                        <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">
-                            {t.privateLabel}
-                        </span>
+                        <span className="text-ink-soft">{t.privateLabel}</span>
                     )}
                     {extraLink && (
-                        <a
-                            href={extraLink.href}
-                            className="inline-flex items-center gap-2 font-medium hover:text-signal transition-colors duration-150"
-                        >
+                        <a href={extraLink.href} className="link font-bold">
                             {extraLink.label}
                             <span className="sr-only">: {name}</span>
-                            <span className="text-signal" aria-hidden="true">→</span>
                         </a>
                     )}
                 </div>

@@ -21,3 +21,6 @@ export const RESUME_PATH = "/resume.pdf";
 // The .bio DSL playground: a separate Vite app, served same-origin in the static build
 // and from the Vite dev server in development.
 export const PLAYGROUND_PATH = `${process.env.NEXT_PUBLIC_PLAYGROUND_URL ?? ""}/playground/`;
+
+/** The heading in content/imprint.md that lists the photographs behind the collage. */
+export const PHOTO_CREDITS_ANCHOR = "photo-credits";

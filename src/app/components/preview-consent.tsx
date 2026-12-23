@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import type { PreviewConsentCopy } from "../lib/i18n";
 
 interface PreviewConsentProps {
-    id: string;
     src: string;
     title: string;
     /** A real screenshot of the previewed page, shown until the visitor loads the live version. */
@@ -24,7 +23,7 @@ interface PreviewConsentProps {
  * mounted after the click, so nothing is requested from the third party
  * before the visitor agrees.
  */
-export function PreviewConsent({ id, src, title, backdrop, backdropAlt = "", copy, sizes = "100vw" }: PreviewConsentProps) {
+export function PreviewConsent({ src, title, backdrop, backdropAlt = "", copy, sizes = "100vw" }: PreviewConsentProps) {
     const [loaded, setLoaded] = useState(false);
     const [fadeIn, setFadeIn] = useState(false);
     const [gone, setGone] = useState(false);
@@ -36,7 +35,7 @@ export function PreviewConsent({ id, src, title, backdrop, backdropAlt = "", cop
     }, [loaded]);
 
     return (
-        <div id={id} className="relative size-full">
+        <div className="relative size-full">
             {loaded && (
                 <iframe
                     src={src}
@@ -64,15 +63,15 @@ export function PreviewConsent({ id, src, title, backdrop, backdropAlt = "", cop
                             className="absolute inset-0 object-cover object-top blur-sm scale-105"
                         />
                     )}
-                    {/* A small solid panel, centered: the notice reads at full contrast over the blurred screenshot. */}
-                    <div className="relative flex max-w-[17rem] flex-col items-center gap-3 bg-paper border border-hairline px-4 py-3 text-center">
-                        <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft leading-relaxed">
+                    {/* A small slip of black paper, centered: the notice reads at full contrast over the blurred screenshot. */}
+                    <div className="slip relative flex max-w-[18rem] flex-col items-center gap-4 bg-ground px-6 pt-5 pb-6 text-center">
+                        <p className="text-base leading-snug">
                             {copy.notice}
                         </p>
                         <button
                             type="button"
                             onClick={() => setLoaded(true)}
-                            className="bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-[0.08em] text-paper hover:bg-signal transition-colors duration-150"
+                            className="button text-base"
                         >
                             {copy.load}
                         </button>

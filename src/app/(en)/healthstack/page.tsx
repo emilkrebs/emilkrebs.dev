@@ -6,31 +6,32 @@ import { join } from "path";
 import content from "../../content/healthstack.json";
 import { PlaceholderPlate } from "../../components/placeholder-plate";
 import {
+    AlertLabel,
+    DocHeading,
     HeadLink,
     HeadMeta,
     JumpRow,
     PageSection,
     Plate,
-    PROSE_MEASURE,
+    PROSE,
     ProjectHero,
     ProjectShell,
 } from "../../components/project-layout";
 import { LINK_CLASS } from "../../components/readme";
 import { PLAYGROUND_PATH } from "../../lib/constants";
 import { copy } from "../../lib/i18n";
-import { FULL_WIDTH_SIZES } from "../../lib/image-sizes";
 import { pageMetadata } from "../../lib/metadata";
 import { ROUTES, routePath, type RouteKey } from "../../lib/routes";
 
 /**
  * The Healthstack page, set in the same record grammar as /med-research-mcp
- * (DESIGN.md > Pages): a head with the mark beside the name, the lead shared
- * with the landing card, one block-link, the jump row and the metadata line
- * with its exit; then one document, its h2s opening hairline-ruled sections.
- * Headings, rules, spec tables, cards and the evidence (the live playground
+ * (DESIGN.md > Pages): a head with the mark in the city, the lead shared
+ * with the landing card, one button, the jump row and the metadata line
+ * with its exit; then one document, its h2s opening the sections.
+ * Headings, facts, agents and the evidence (the live playground
  * and the dev-build screenshots) all run the section's full measure, aligned
  * with each other; only running prose stops at the prose measure. The agents
- * close the document as a card group, as the skills close the record page.
+ * close the document, as the skills close the record page.
  */
 
 interface Spec {
@@ -44,7 +45,7 @@ interface CapabilitySection {
     heading: string;
     /** The jump row's label. */
     short: string;
-    /** `*accent*` renders in the serif italic, `` `code` `` as inline code. */
+    /** `*accent*` renders in bold, `` `code` `` as inline code. */
     body: string;
     specs: Spec[];
     /** Screenshot path; until one exists, `placeholder` labels the pending plate. */
@@ -137,20 +138,18 @@ function isRouteKey(key: string): key is RouteKey {
 }
 
 /**
- * Authored copy in the README's inline grammar: `*accent*` in the serif
- * italic, `` `code` `` as the code chip, `[label](route:<key>)` as a link to
+ * Authored copy in the README's inline grammar: `*accent*` in
+ * bold, `` `code` `` as the code chip, `[label](route:<key>)` as a link to
  * a page of this site, resolved through the route table.
  */
 function InlineText({ text }: { text: string }) {
     return text.split(/(\*[^*]+\*|`[^`]+`|\[[^\]]+\]\(route:[a-z_]+\))/).map((part, i) => {
         if (part.length > 2 && part.startsWith("*") && part.endsWith("*")) {
-            return <em key={i} className="font-serif italic">{part.slice(1, -1)}</em>;
+            return <em key={i}>{part.slice(1, -1)}</em>;
         }
         if (part.length > 2 && part.startsWith("`") && part.endsWith("`")) {
             return (
-                <code key={i} className="bg-paper-deep font-mono text-[0.85em] px-1.5 py-0.5">
-                    {part.slice(1, -1)}
-                </code>
+                <code key={i}>{part.slice(1, -1)}</code>
             );
         }
         const link = /^\[([^\]]+)\]\(route:([a-z_]+)\)$/.exec(part);
@@ -167,38 +166,19 @@ function InlineText({ text }: { text: string }) {
     });
 }
 
-/** An h2 set like the README's on /med-research-mcp: it opens a hairline-ruled section. */
-function DocHeading({ id, children }: { id: string; children: string }) {
-    return (
-        <h2
-            id={id}
-            className="mt-12 mb-4 scroll-mt-18 border-t border-hairline pt-6 text-2xl font-semibold leading-snug tracking-tight md:mt-16 md:text-3xl"
-        >
-            {children}
-        </h2>
-    );
-}
-
-/**
- * A capability's facts in the README table's grammar: mono labels as in its
- * head row, body-set values as in its cells, hairline rules, paper ground.
- */
+/** A capability's facts, in the columns the prose leaves free. */
 function SpecTable({ specs }: { specs: Spec[] }) {
-    const fill = (6 - (specs.length % 6)) % 6;
     return (
-        <dl className="mt-6 grid grid-cols-2 gap-px border border-hairline bg-hairline md:grid-cols-3">
+        <dl className="max-md:mt-8 md:col-span-5 lg:col-start-9 lg:col-span-4">
             {specs.map((spec) => (
-                <div key={spec.label} className="min-w-0 bg-paper px-4 py-3">
-                    <dt className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">
+                <div key={spec.label} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-x-4 py-1">
+                    <dt className="text-ink-soft">
                         {spec.label}
                     </dt>
-                    <dd className="mt-1 text-sm leading-relaxed [overflow-wrap:anywhere]">
+                    <dd className="font-bold [overflow-wrap:anywhere]">
                         {spec.value}
                     </dd>
                 </div>
-            ))}
-            {Array.from({ length: fill }).map((_, i) => (
-                <div key={`fill-${i}`} aria-hidden="true" className="bg-paper" />
             ))}
         </dl>
     );
@@ -214,7 +194,7 @@ interface ShotProps {
 /** A body paragraph: full-measure left edge, stopped at the prose measure. */
 function Prose({ text, className = "" }: { text: string; className?: string }) {
     return (
-        <p className={className ? `leading-relaxed ${PROSE_MEASURE} ${className}` : `leading-relaxed ${PROSE_MEASURE}`}>
+        <p className={className ? `${PROSE} ${className}` : PROSE}>
             <InlineText text={text} />
         </p>
     );
@@ -224,13 +204,13 @@ function Prose({ text, className = "" }: { text: string; className?: string }) {
 function Shot({ src, alt, caption, placeholder }: ShotProps) {
     return (
         <div className="mt-10">
-            <Plate caption={caption} className="aspect-16/10 bg-paper">
+            <Plate caption={caption} className="aspect-16/10 bg-ground">
                 {src ? (
                     <Image
                         src={src}
                         alt={alt}
                         fill
-                        sizes={FULL_WIDTH_SIZES}
+                        sizes="100vw"
                         className="object-cover object-center"
                     />
                 ) : (
@@ -245,8 +225,10 @@ function Capability({ section }: { section: CapabilitySection }) {
     return (
         <>
             <DocHeading id={section.id}>{section.heading}</DocHeading>
-            <Prose text={section.body} />
-            <SpecTable specs={section.specs} />
+            <div className="gap-x-6 md:grid md:grid-cols-12">
+                <Prose text={section.body} className="md:col-span-7" />
+                <SpecTable specs={section.specs} />
+            </div>
             <Shot
                 src={section.image}
                 alt={section.imageAlt ?? `${section.heading} in the Healthstack dev build`}
@@ -268,12 +250,12 @@ function Playground({ built }: { built: boolean }) {
                 action={
                     built && (
                         // A separate Vite app, not a Next.js route: a plain anchor, no client routing.
-                        <a href={PLAYGROUND_PATH} className="hover:text-signal transition-colors duration-150">
-                            {language.openFullScreen} <span className="text-signal" aria-hidden="true">→</span>
+                        <a href={PLAYGROUND_PATH} className="link">
+                            {language.openFullScreen}
                         </a>
                     )
                 }
-                className="h-120 bg-paper md:h-168"
+                className="h-120 bg-ground md:h-168"
             >
                 {built ? (
                     <iframe
@@ -284,10 +266,10 @@ function Playground({ built }: { built: boolean }) {
                     />
                 ) : (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
-                        <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">
+                        <p className="text-base text-ink-soft">
                             {language.fallbackLabel}
                         </p>
-                        <p className="max-w-[52ch] text-sm leading-relaxed text-ink/85">
+                        <p className="max-w-[52ch] text-base">
                             {language.fallbackBody}
                         </p>
                     </div>
@@ -297,19 +279,14 @@ function Playground({ built }: { built: boolean }) {
     );
 }
 
-/** A hairline card on paper, the anatomy of the skill cards on /med-research-mcp. */
-function AgentCard({ agent }: { agent: Agent }) {
+function AgentEntry({ agent }: { agent: Agent }) {
     return (
-        <article className="flex h-full flex-col border border-hairline">
-            <div className="flex-1 p-5">
-                <h3 className="text-base font-semibold [overflow-wrap:anywhere]">{agent.name}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink/85">
-                    <InlineText text={agent.description} />
-                </p>
-            </div>
-            <div className="border-t border-hairline px-5 py-3 font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">
-                {agent.role}
-            </div>
+        <article>
+            <h3 className="display text-[1.75rem] md:text-3xl">{agent.name}</h3>
+            <p className="mt-3 max-w-[34rem]">
+                <InlineText text={agent.description} />
+            </p>
+            <p className="mt-2 text-base text-ink-soft">{agent.role}</p>
         </article>
     );
 }
@@ -330,25 +307,24 @@ export default function HealthstackPage() {
             image="/pictures/healthstack-dashboard.webp"
             analytics
         >
-            <ProjectHero title={page.meta.title} mark="/pictures/healthstack.svg" status={head.status} lead={lead}>
+            <ProjectHero title={page.meta.title} mark="healthstack" status={head.status} lead={lead}>
                 <HeadLink href={`#${language.id}`}>{head.tryLanguage}</HeadLink>
                 <JumpRow label={head.contentsAria} items={contents} />
                 <HeadMeta
-                    meta={head.stack.join(" · ")}
+                    meta={head.stack.join(", ")}
                     exits={playgroundBuilt ? [{ label: head.playgroundExit, href: PLAYGROUND_PATH }] : []}
                 />
             </ProjectHero>
 
-            <PageSection className="pt-12 pb-16 md:pt-16 md:pb-24">
-                <Prose text={page.intro} className="mb-6" />
-                {/* Set like the README's [!IMPORTANT] alert on /med-research-mcp. */}
-                <aside className="border border-hairline bg-paper-deep p-4 md:p-5">
-                    <p className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-ink">
-                        <span className="size-1.5 bg-signal" aria-hidden="true" />
-                        {preview.label}
-                    </p>
-                    <Prose text={preview.body} />
-                </aside>
+            <PageSection className="pb-28 md:pb-40">
+                <div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
+                    <Prose text={page.intro} className="lg:col-span-6" />
+                    {/* Set like the README's [!IMPORTANT] alert on /med-research-mcp. */}
+                    <aside className="bg-panel p-6 md:p-7 lg:col-span-6">
+                        <AlertLabel>{preview.label}</AlertLabel>
+                        <Prose text={preview.body} />
+                    </aside>
+                </div>
 
                 <DocHeading id={language.id}>{language.heading}</DocHeading>
                 <Prose text={language.body} />
@@ -360,9 +336,9 @@ export default function HealthstackPage() {
 
                 <DocHeading id={agents.id}>{agents.heading}</DocHeading>
                 <Prose text={agents.body} />
-                <div className="mt-8 grid gap-4 md:grid-cols-2">
+                <div className="mt-14 mb-16 grid gap-x-6 gap-y-12 md:grid-cols-2">
                     {agents.list.map((agent) => (
-                        <AgentCard key={agent.name} agent={agent} />
+                        <AgentEntry key={agent.name} agent={agent} />
                     ))}
                 </div>
                 <Shot src={agents.image} alt={agents.imageAlt} caption={agents.caption} />

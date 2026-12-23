@@ -8,7 +8,7 @@ import type { Element, ElementContent, Root, RootContent, Text } from "hast";
  *
  * - readme mode: strips the GitHub listing chrome (centered icon, title,
  *   tagline, badges, language line, demo GIF and its caption); the in-page
- *   anchor line is kept as a mono contents row, or dropped when the page
+ *   contents line is kept as a row of links, or dropped when the page
  *   head carries it instead (liftContents, see components/readme.tsx);
  * - GitHub alerts ([!IMPORTANT]) become labelled asides;
  * - headings get GitHub-style slugs so the README's #install, #privacy and
@@ -83,7 +83,7 @@ function stripChrome(tree: Root, liftContents?: boolean) {
             const links = descendants(node, "a");
             const hasMedia = descendants(node, "img").length > 0 || descendants(node, "sub").length > 0;
             const isLanguageLine = links.some((a) => /README(\.zh-CN)?\.md$/.test(String(a.properties?.href ?? "")));
-            const isAnchorLine = links.length > 0 && links.every((a) => String(a.properties?.href ?? "").startsWith("#"));
+            const isAnchorLine = links.some((a) => String(a.properties?.href ?? "").startsWith("#"));
             if (isAnchorLine && !hasMedia && !isLanguageLine) {
                 if (liftContents) {
                     children.splice(i, 1);

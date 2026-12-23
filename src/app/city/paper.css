@@ -1,0 +1,124 @@
+/* What every picture on the site is made of: paper, the way it is put down, and
+   the television. Everything lies flat. The only depth is which sheet is on top
+   and how large it is: no shadows. DESIGN.md > The cut-up. */
+
+/* A piece is a white sheet with a print on it. Pieces of one picture share a
+   box, so the photograph and the scissor line scale together. */
+.paper-box {
+    container-type: inline-size;
+}
+
+.paper {
+    position: absolute;
+    inset: 0;
+    background: var(--color-paper);
+    clip-path: polygon(var(--sheet-cut));
+    transform: var(--at, none);
+    translate: calc(var(--px, 0) * var(--shift, 0) * 1px) calc(var(--py, 0) * var(--shift, 0) * 1px);
+}
+
+.paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-ground) var(--print, none) var(--print-at, 0 0) / var(--print-size, auto) no-repeat;
+    clip-path: polygon(var(--print-cut));
+}
+
+/* Every piece is put down, nudged, nudged again and left alone, in held frames.
+   Whoever uses this gives the place it comes from. */
+@keyframes lay {
+    0% {
+        transform: translateY(-300vh);
+    }
+
+    1% {
+        transform: translate(var(--from-x, 0), var(--from-y, 0)) rotate(var(--from-turn, 0deg));
+    }
+
+    34% {
+        transform: translate(calc(var(--from-x, 0px) * 0.35), calc(var(--from-y, 0px) * 0.35)) rotate(calc(var(--from-turn, 0deg) * -0.4));
+    }
+
+    67% {
+        transform: translate(calc(var(--from-x, 0px) * -0.1), calc(var(--from-y, 0px) * -0.12)) rotate(calc(var(--from-turn, 0deg) * 0.2));
+    }
+
+    98%,
+    100% {
+        transform: var(--at, none);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+}
+
+/* ---------- The television (components/television.tsx) ---------- */
+
+.television {
+    position: relative;
+    aspect-ratio: 1260 / 892;
+}
+
+.television-set {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+}
+
+.television-screen,
+.television-over {
+    position: absolute;
+    top: 13.3%;
+    left: 9.8%;
+    width: 60.4%;
+    height: 66.8%;
+}
+
+.television-screen {
+    overflow: hidden;
+    background: #101010;
+}
+
+.television-screen img {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    translate: -50% 0;
+}
+
+.television-dial {
+    position: absolute;
+    inset: 3% 2%;
+    cursor: pointer;
+}
+
+/* ---------- A document lies on the page as a sheet of white paper ---------- */
+
+.sheet {
+    clip-path: polygon(0 0.45rem, 100% 0, calc(100% - 0.35rem) 100%, 0.25rem calc(100% - 0.3rem));
+}
+
+/* A slip laid over a picture: the consent gate. */
+.slip {
+    clip-path: polygon(0 0.3rem, 100% 0, calc(100% - 0.3rem) 100%, 0.2rem calc(100% - 0.25rem));
+}
+
+/* The dialogs are sheets too, put down in the same held frames. */
+@media (prefers-reduced-motion: no-preference) {
+    .dialog {
+        --from-x: 26px;
+        --from-y: -34px;
+        --from-turn: -4deg;
+
+        animation: lay 0.32s steps(1, end) both;
+    }
+}

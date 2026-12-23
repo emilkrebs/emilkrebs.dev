@@ -1,0 +1,327 @@
+/* The story (components/story-page.tsx, story.tsx).
+   The road into the city hangs down the page as a strip, the strip runs on as
+   blank paper, and the years are written on it. Measured in --u, a hundredth
+   of the window, so the picture, the strip and the text column stay locked. */
+
+.story {
+    --u: min(1vw, 17px);
+    /* Where the road leaves its picture: the last corner of story-road in art/cuts.mjs, in hundredths of its box. */
+    --strip: calc(18 * var(--u));
+    --road-end: calc(76.4 * var(--u));
+    --text: calc(33.34 * var(--u));
+    --date: clamp(1.125rem, 1.4vw, 1.5rem);
+    /* The dates stand on the page's margin as long as the strip leaves them room for a word. */
+    --date-edge: min(var(--gutter), var(--strip) - 7.6 * var(--date));
+
+    display: grid;
+    grid-template-columns: var(--text) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto auto auto;
+    padding-bottom: 9rem;
+    overflow-x: clip;
+}
+
+.story > * {
+    grid-column: 2;
+    margin-right: var(--gutter);
+}
+
+.story-art {
+    position: relative;
+    grid-row: 1 / 5;
+    grid-column: 1 / -1;
+    margin-right: 0;
+}
+
+/* The road's print ends, its paper does not. */
+.story-art::after {
+    content: "";
+    position: absolute;
+    top: var(--road-end);
+    bottom: 0;
+    left: 0;
+    width: var(--strip);
+    background: var(--color-paper);
+    clip-path: polygon(0 0, 100% 0, 98.6% 100%, 0 calc(100% - 0.9rem));
+}
+
+.story-city {
+    position: relative;
+    width: calc(100 * var(--u));
+    aspect-ratio: var(--box-story);
+}
+
+.story-road-small {
+    display: none;
+}
+
+.story-title {
+    position: relative;
+    grid-row: 1;
+    margin-top: calc(1.1 * var(--u));
+    margin-left: -0.05em;
+    font-size: calc(10 * var(--u));
+    text-wrap: nowrap;
+}
+
+/* Chinese characters fill their square: smaller, so they stand on the same horizon. */
+.story-title:not(:lang(en)) {
+    margin-top: calc(0.4 * var(--u));
+    font-size: calc(7.8 * var(--u));
+}
+
+/* The road passes on the left until here. */
+.story-lead {
+    position: relative;
+    grid-row: 2;
+    max-width: 24em;
+    margin-top: calc(35.6 * var(--u));
+    font-size: clamp(1.375rem, 1.95vw, 2rem);
+    line-height: 1.3;
+    text-wrap: pretty;
+}
+
+.story-intro {
+    position: relative;
+    grid-row: 3;
+    margin-top: 1.75rem;
+}
+
+.story-contents {
+    position: relative;
+    grid-row: 4;
+    padding-block: 2.5rem 1rem;
+}
+
+.story-contents li {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 0 1.5rem;
+    padding-block: 0.3rem;
+}
+
+.eras {
+    grid-row: 5;
+    grid-column: 1 / -1;
+    margin-right: 0;
+}
+
+.era {
+    display: grid;
+    grid-template-columns: var(--strip) minmax(0, 1fr);
+}
+
+/* One length of the strip per era. The gap between two lengths is the cut. */
+.era-paper {
+    --a: 100%;
+    --b: 97%;
+    --tilt-top: 1rem;
+    --tilt-bottom: 0.2rem;
+
+    margin-top: 0.4rem;
+    background: var(--color-paper);
+    color: var(--color-ground);
+    clip-path: polygon(0 0, var(--a) var(--tilt-top), var(--b) calc(100% - var(--tilt-bottom)), 0 calc(100% - 0.9rem));
+}
+
+.era:nth-child(even) .era-paper {
+    --a: 96%;
+    --b: 100%;
+    --tilt-top: 0.3rem;
+    --tilt-bottom: 1.1rem;
+}
+
+.era:nth-child(3n) .era-paper {
+    --a: 98%;
+    --b: 95%;
+    --tilt-top: 1.4rem;
+    --tilt-bottom: 0.4rem;
+}
+
+.era-period {
+    position: sticky;
+    top: var(--nav);
+    padding: 5.6rem 1.25rem 1.5rem var(--date-edge);
+    font-size: var(--date);
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.era-text {
+    padding: 5.25rem var(--gutter) 5.5rem calc(var(--text) - var(--strip));
+}
+
+.era-title {
+    max-width: 18em;
+    margin-bottom: 1.75rem;
+    font-size: clamp(1.625rem, 3.4vw, 3.75rem);
+}
+
+/* The dates of an era lie on a tab of the same strip, above it, so a period that sticks slides underneath. */
+.events {
+    position: relative;
+    z-index: 1;
+    width: min(100vw - var(--gutter), var(--text) + 38rem);
+    margin: 2.75rem 0 2.75rem calc(var(--text) * -1);
+    padding-block: 1.6rem 1.75rem;
+    clip-path: polygon(0 0.5rem, 99.2% 0, 100% calc(100% - 0.6rem), 0 100%);
+}
+
+.events li {
+    display: grid;
+    grid-template-columns: calc(var(--text) - var(--date-edge)) minmax(0, 1fr);
+    padding: 0.35rem 1.5rem 0.35rem var(--date-edge);
+}
+
+.event-date {
+    font-size: var(--date);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.event-what {
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0 1.5rem;
+}
+
+.story-quote {
+    grid-row: 6;
+    padding-top: 7rem;
+}
+
+.story-quote p {
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    line-height: 1.25;
+    text-wrap: pretty;
+}
+
+@media (width < 48rem) {
+    .story {
+        display: block;
+        position: relative;
+        padding: 0 var(--gutter) 6rem;
+    }
+
+    .story > * {
+        margin-right: 0;
+    }
+
+    .story-art {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+
+    .story-art::after,
+    .story-road {
+        display: none;
+    }
+
+    .story-road-small {
+        display: block;
+    }
+
+    .story-city {
+        aspect-ratio: var(--box-story-small);
+    }
+
+    .story-title,
+    .story-title:not(:lang(en)) {
+        margin-top: 1.25rem;
+        font-size: 17vw;
+    }
+
+    /* Beside the road, under the towers. */
+    .story-lead {
+        min-height: 41vw;
+        margin-top: 78vw;
+        margin-left: 40vw;
+        font-size: 1.25rem;
+        line-height: 1.35;
+    }
+
+    .story-intro {
+        margin-top: 2.25rem;
+    }
+
+    .story-contents {
+        padding-block: 1.75rem 0;
+    }
+
+    .story-contents li {
+        display: block;
+        padding-block: 0.45rem;
+    }
+
+    .story-contents li > * {
+        display: block;
+        width: fit-content;
+    }
+
+    .era {
+        display: block;
+        padding-top: 6rem;
+    }
+
+    /* On a phone the strip is off the page, and only its tabs reach in. */
+    .era-paper,
+    .era:nth-child(n) .era-paper {
+        width: fit-content;
+        margin: 0 0 1.5rem calc(var(--gutter) * -1);
+        clip-path: polygon(0 0.25rem, 100% 0, calc(100% - 0.6rem) 100%, 0 calc(100% - 0.15rem));
+    }
+
+    .era-period {
+        position: static;
+        padding: 0.6rem 1.5rem 0.65rem var(--gutter);
+    }
+
+    .era-text {
+        padding: 0;
+    }
+
+    .era-title {
+        margin-bottom: 1.25rem;
+        font-size: clamp(4.9vw, calc((100vw - 2 * var(--gutter)) / (var(--chars) * 0.345)), 7.6vw);
+    }
+
+    .events {
+        margin-left: calc(var(--gutter) * -1);
+        padding-block: 1.1rem 1.25rem;
+    }
+
+    .events li {
+        grid-template-columns: 6.25rem minmax(0, 1fr);
+        padding-block: 0.4rem;
+        padding-left: var(--gutter);
+    }
+
+    .event-date {
+        line-height: inherit;
+    }
+
+    .event-what {
+        display: block;
+    }
+
+    .event-what > * {
+        display: block;
+    }
+
+    .story-quote {
+        padding-top: 6rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .story-city .paper {
+        --from-x: -34px;
+        --from-y: -26px;
+        --from-turn: -3deg;
+
+        animation: lay 0.36s steps(1, end) 0.08s both;
+    }
+}

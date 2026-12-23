@@ -1,0 +1,501 @@
+/* The landing page (components/landing.tsx): the first screen, the pier under
+   "What I do" and the skyline under Work. The closing room is in room.css. */
+
+:root {
+    --city-print: url("./city.avif");
+}
+
+@media (width < 48rem) {
+    :root {
+        --city-print: url("./city-small.avif");
+    }
+}
+
+/* ---------- The first screen ---------- */
+
+.cutup {
+    /* "Emil Krebs" is 5.9em wide in the poster face: from margin to margin. */
+    --name: min(calc((100vw - 2 * var(--gutter)) / 5.9), 36svh);
+    --cap: 0.71em; /* its capitals: a line this tall has no air above the letters */
+    --bearing: 0.058em; /* its left side bearing */
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: max(100svh, 37.5rem);
+    margin-top: calc(var(--nav) * -1); /* the nav lies on the photograph's black sky */
+    overflow: clip;
+}
+
+.cutup-scene {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 16.25rem;
+    margin-bottom: 10px;
+    overflow: clip;
+}
+
+/* Wider than the page, so no sheet shows its end when it shifts. */
+.cutup-city {
+    --city: 104vw;
+
+    position: absolute;
+    top: max(-10.2vw, calc(100% - var(--city) * 0.5 + 8px));
+    left: -2vw;
+    width: var(--city);
+    aspect-ratio: var(--box-city);
+}
+
+.city-road {
+    --shift: 1;
+    --at: rotate(-0.6deg);
+}
+
+.city-towers {
+    --shift: -1.4;
+    --at: rotate(0.8deg);
+}
+
+/* The television and the hand are measured in the name's own em, so the set stands on the letters at every width. */
+.cutup-name {
+    --tv: min(2.5em, calc((100svh - 238px - var(--cap)) * 1.412)); /* never taller than the room above the letters */
+    --tv-left: calc(1.13em - var(--tv) * 0.496); /* its feet centred on "Emil" */
+
+    position: relative;
+    z-index: 2;
+    margin-left: var(--gutter);
+    font-size: var(--name);
+}
+
+.cutup-name h1 {
+    margin-left: calc(var(--bearing) * -1);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1em;
+    letter-spacing: -0.02em;
+    line-height: var(--cap);
+    white-space: nowrap;
+}
+
+.cutup-name .television {
+    position: absolute;
+    bottom: 100%;
+    left: var(--tv-left);
+    width: var(--tv);
+    margin-bottom: calc(var(--tv) * -0.0184);
+}
+
+/* The portrait's chip and reticle are identity: DESIGN.md > Portrait. The
+   cut-out is there twice, exactly on top of itself: whole behind the glass,
+   and his head again in front of the set, so he leans out of it with his arm on
+   its lower edge. */
+.television .portrait {
+    position: absolute;
+    top: -36%;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    height: 152%;
+    translate: -50% 0;
+}
+
+.television-over .portrait {
+    clip-path: inset(0 0 70%);
+}
+
+/* Printed like the city, and in colour under the pointer or with the dial in
+   focus. Without a pointer to ask with, he is in colour from the start. */
+@media (hover: hover) {
+    .television .portrait {
+        filter: grayscale(1) brightness(1.05) contrast(1.45);
+        transition: filter 0.25s steps(3, end);
+    }
+
+    .television:hover .portrait,
+    .television:has(.television-dial:focus-visible) .portrait {
+        filter: none;
+    }
+}
+
+.reticle {
+    position: absolute;
+    top: -35%;
+    left: 37.5%;
+    width: 33.5%;
+    height: 54%;
+    border: 3px solid var(--color-reticle);
+}
+
+.reticle-chip {
+    position: absolute;
+    top: -3px;
+    left: 100%;
+    padding: 0.375em 0.5625em 0.5em;
+    background: var(--color-reticle);
+    color: #04130a;
+    font-size: clamp(0.8125rem, calc(var(--tv) * 0.032), 1rem); /* small sets: clear of the hand */
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* A point on the dial. The picture hangs from it by the tip of the index finger. */
+.cutup-hand {
+    position: absolute;
+    bottom: 100%;
+    left: calc(var(--tv-left) + var(--tv) * 0.892);
+    width: 0;
+    height: 0;
+    margin-bottom: calc(var(--tv) * 0.48);
+    translate: calc(var(--px, 0) * -0.6px) calc(var(--py, 0) * -0.4px);
+    pointer-events: none;
+}
+
+.cutup-hand img {
+    --hand: max(4.4em, 72vw);
+    --turn: 14deg;
+
+    position: absolute;
+    top: calc(var(--hand) * -0.838);
+    left: calc(var(--hand) * -0.875);
+    width: var(--hand);
+    max-width: none;
+    height: auto;
+    transform: rotate(var(--turn)) scaleX(-1);
+    transform-origin: 87.5% 96.1%;
+}
+
+.cutup-foot {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.6rem var(--gutter) 1.75rem;
+}
+
+.cutup-claim {
+    max-width: 37em;
+    font-size: 1.5rem;
+    line-height: 1.36;
+    text-wrap: pretty;
+}
+
+.cutup-links {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 1.75rem;
+    font-size: 1.25rem;
+    white-space: nowrap;
+}
+
+/* The nav is clear while the sky is behind it and black from then on. Low
+   windows keep it black: there the hand would reach into the menu. */
+.nav-sky {
+    background: var(--color-ground);
+}
+
+@supports (animation-timeline: scroll()) {
+    @media (height > 49.4rem) {
+        .nav-sky {
+            animation: nightfall linear both;
+            animation-timeline: scroll();
+            animation-range: 0 8rem;
+        }
+    }
+}
+
+@keyframes nightfall {
+    from,
+    40% {
+        background: transparent;
+    }
+}
+
+/* ---------- What I do: one photograph cut into four, each piece standing on its words ---------- */
+
+.pier {
+    position: relative;
+    margin-top: clamp(3rem, 6.4vw, 7.6rem); /* clear of the heading */
+    aspect-ratio: var(--box-pier);
+}
+
+.pier-2 {
+    --at: translateY(-1.2%) rotate(-0.7deg);
+}
+
+.pier-3 {
+    --at: translateY(0.4%) rotate(0.5deg);
+}
+
+.pier-4 {
+    --at: translateY(-0.8%) rotate(-0.4deg);
+}
+
+.pier-words {
+    display: grid;
+    grid-template-columns: 23% 27% 24.6% 1fr;
+}
+
+/* ---------- Work: the page is white paper, and the paper is the sky ---------- */
+
+.work-city {
+    position: relative;
+    aspect-ratio: var(--box-town);
+    mix-blend-mode: multiply;
+}
+
+/* The tall tower rises between the heading and the text, the others stay below the text: the second row is
+   the height by which it overtops them, and both the words and the city lie in it. */
+@media (width >= 48rem) {
+    .work {
+        --words: 8rem; /* the first row: down to where the tower begins */
+
+        display: grid;
+        grid-template-rows: minmax(var(--words), auto) calc(22.5vw - 1.5rem) auto;
+    }
+
+    .work-words {
+        grid-area: 1 / 1 / 3 / 2;
+    }
+
+    .work-city {
+        grid-area: 2 / 1 / 4 / 2;
+    }
+}
+
+/* From here on the heading would reach the tower, so the tower starts below it. */
+@media (width >= 115rem) {
+    .work {
+        --words: 17.5rem;
+    }
+}
+
+/* Below this the narrowest piece is no longer wide enough to read under. */
+@media (width < 84rem) {
+    .pier-words {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (width < 64rem) and (orientation: portrait) {
+    .cutup-city {
+        --city: 200vw;
+
+        left: -22vw;
+    }
+
+    .cutup-name {
+        --tv: 3.9em;
+        --tv-left: -0.1em;
+    }
+
+    .cutup-hand img {
+        --hand: 5.6em;
+        --turn: 22deg;
+    }
+}
+
+@media (width < 48rem) {
+    .cutup {
+        --name: calc((100vw - 2 * var(--gutter)) / 3.35);
+
+        min-height: max(100svh, 46rem);
+    }
+
+    .cutup-scene {
+        min-height: 20.6rem;
+    }
+
+    .cutup-city {
+        --city: 285vw;
+
+        left: -38vw;
+    }
+
+    .cutup-name {
+        --tv: 3.3em;
+        --tv-left: -0.24em;
+    }
+
+    .cutup-name h1 {
+        width: min-content;
+        margin-block: -0.075em;
+        line-height: 0.86em;
+        white-space: normal;
+    }
+
+    .cutup-hand img {
+        --hand: 5em;
+        --turn: 30deg;
+    }
+
+    .reticle-chip {
+        padding: 5px 7px 7px;
+        font-size: 0.95rem;
+    }
+
+    .cutup-foot {
+        display: block;
+        padding: 1.25rem var(--gutter) 1.4rem;
+    }
+
+    .cutup-claim {
+        font-size: 1.125rem;
+        line-height: 1.4;
+    }
+
+    .cutup-links {
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        margin-top: 0.9rem;
+        font-size: 1.125rem;
+    }
+
+    .cutup-links .button {
+        order: -1;
+    }
+
+    .work-city {
+        width: 220vw;
+        margin-top: 1rem;
+        margin-left: -57vw;
+    }
+
+    .pier {
+        width: 195vw;
+        margin-top: 0;
+        margin-left: calc(-95vw - var(--gutter) - 0.4rem); /* the pavilion at the end of the pier */
+    }
+
+    .pier-words {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- The move: a collage being made ----------
+   Without animation all of it is simply already there. */
+
+@media (prefers-reduced-motion: no-preference) {
+    .cutup .paper,
+    .cutup .television,
+    .cutup .reticle,
+    .pier-laid .paper {
+        animation: lay 0.36s steps(1, end) var(--wait, 0s) both;
+    }
+
+    .cutup-hand img {
+        animation: reach 0.6s steps(1, end) 1.06s both;
+    }
+
+    .city-back {
+        --wait: 0.08s;
+        --from-y: -26px;
+    }
+
+    .city-road {
+        --wait: 0.28s;
+        --from-x: -46px;
+        --from-y: -40px;
+        --from-turn: -9deg;
+    }
+
+    .city-towers {
+        --wait: 0.5s;
+        --from-x: 60px;
+        --from-y: -44px;
+        --from-turn: 6deg;
+    }
+
+    .cutup .television {
+        --wait: 0.78s;
+        --from-x: 18px;
+        --from-y: -54px;
+        --from-turn: -3deg;
+    }
+
+    /* The set switches on once the hand has found the dial. */
+    .cutup .portrait,
+    .cutup .reticle-chip {
+        animation: appear 0.01s var(--wait) both;
+    }
+
+    .cutup .portrait {
+        --wait: 1.62s;
+    }
+
+    .cutup .reticle {
+        --wait: 1.72s;
+        --from-x: 26px;
+        --from-y: 18px;
+        --from-turn: 0deg;
+    }
+
+    .cutup .reticle-chip {
+        --wait: 1.98s;
+    }
+
+    .pier-waiting .paper {
+        transform: translateY(-300vh);
+    }
+
+    .pier-1 {
+        --from-x: -40px;
+        --from-y: -20px;
+        --from-turn: -3deg;
+    }
+
+    .pier-2 {
+        --wait: 0.18s;
+        --from-x: 10px;
+        --from-y: -44px;
+        --from-turn: 4deg;
+    }
+
+    .pier-3 {
+        --wait: 0.36s;
+        --from-x: 26px;
+        --from-y: -26px;
+        --from-turn: -3deg;
+    }
+
+    .pier-4 {
+        --wait: 0.54s;
+        --from-x: 48px;
+        --from-y: -36px;
+        --from-turn: 4deg;
+    }
+}
+
+@keyframes reach {
+    0% {
+        transform: translateY(-300vh);
+    }
+
+    1% {
+        transform: translate(62%, -46%) rotate(calc(var(--turn) - 9deg)) scaleX(-1);
+    }
+
+    22% {
+        transform: translate(34%, -25%) rotate(calc(var(--turn) - 5deg)) scaleX(-1);
+    }
+
+    44% {
+        transform: translate(13%, -10%) rotate(calc(var(--turn) - 1deg)) scaleX(-1);
+    }
+
+    66% {
+        transform: translate(2%, -3%) rotate(calc(var(--turn) + 2deg)) scaleX(-1);
+    }
+
+    84% {
+        transform: rotate(calc(var(--turn) - 1.5deg)) scaleX(-1);
+    }
+
+    98%,
+    100% {
+        transform: rotate(var(--turn)) scaleX(-1);
+    }
+}

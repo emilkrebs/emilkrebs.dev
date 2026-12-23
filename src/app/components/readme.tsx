@@ -2,7 +2,7 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import { rehypeProjectDoc } from "../lib/rehype-project-doc";
-import { PROSE_MEASURE } from "./project-layout";
+import { AlertLabel, DocHeading, PROSE, PROSE_MEASURE } from "./project-layout";
 import { SmartLink } from "./smart-link";
 
 /**
@@ -22,10 +22,11 @@ const CENTERED_BLOCK = /<p align="center">([\s\S]*?)<\/p>/g;
 const ANCHOR_LINK = /<a href="(#[^"]+)">([^<]+)<\/a>/g;
 
 /**
- * The README's own in-page contents line (the centered paragraph whose links
- * are all anchors), so the page head can carry it as a jump row with the
- * README's own localized labels. Returns [] when no such line exists; the
- * renderer then keeps the line in the body as a fallback.
+ * The README's own in-page contents line (the centered paragraph with links to
+ * its sections), so the page head can carry it as a jump row with the README's
+ * own localized labels. Its link to the website is this page, so only the
+ * section links are taken. Returns [] when no such line exists; the renderer
+ * then keeps the line in the body as a fallback.
  */
 export function parseContents(content: string): { href: string; label: string }[] {
     const text = content.replace(PROVENANCE, "");
@@ -36,8 +37,7 @@ export function parseContents(content: string): { href: string; label: string }[
             href: match[1],
             label: match[2].trim(),
         }));
-        const linkCount = (inner.match(/<a /g) ?? []).length;
-        if (links.length > 0 && links.length === linkCount) return links;
+        if (links.length > 0) return links;
     }
     return [];
 }
@@ -52,82 +52,75 @@ export function parseSkill(content: string): { description: string; body: string
 }
 
 /** The document link style, shared with the authored record copy on /healthstack. */
-export const LINK_CLASS = "underline decoration-hairline underline-offset-4 hover:text-signal hover:decoration-signal transition-colors duration-150 [overflow-wrap:anywhere]";
+export const LINK_CLASS = "link [overflow-wrap:anywhere]";
 
 /** Shared by both documents; the plugin decides what survives and how. */
 const components = {
     h2: ({ children, id }: { children?: React.ReactNode; id?: string }) => (
-        <h2 id={id} className="mt-10 mb-4 text-2xl md:text-3xl font-semibold tracking-tight leading-snug">{children}</h2>
+        <DocHeading id={id}>{children}</DocHeading>
     ),
     h3: ({ children, id }: { children?: React.ReactNode; id?: string }) => (
-        <h3 id={id} className="mt-8 mb-3 text-xl md:text-2xl font-semibold tracking-tight leading-snug">{children}</h3>
+        <h3 id={id} className="mt-12 mb-3 text-2xl font-bold leading-snug">{children}</h3>
     ),
     h4: ({ children, id }: { children?: React.ReactNode; id?: string }) => (
-        <h4 id={id} className="mt-6 mb-2 text-lg md:text-xl font-semibold tracking-tight">{children}</h4>
+        <h4 id={id} className="mt-6 mb-2 text-xl font-bold">{children}</h4>
     ),
     h5: ({ children, id }: { children?: React.ReactNode; id?: string }) => (
-        <h5 id={id} className="mt-4 mb-2 text-base font-semibold">{children}</h5>
+        <h5 id={id} className="mt-4 mb-2 text-base font-bold">{children}</h5>
     ),
     h6: ({ children, id }: { children?: React.ReactNode; id?: string }) => (
-        <h6 id={id} className="mt-4 mb-2 text-base font-semibold text-ink/85">{children}</h6>
+        <h6 id={id} className="mt-4 mb-2 text-base font-bold text-ink/85">{children}</h6>
     ),
     p: ({ children, className }: { children?: React.ReactNode; className?: string }) => {
         if (className?.includes("readme-contents")) {
             return (
-                <p className="mb-6 flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">
+                <p className="mb-6 flex flex-wrap gap-x-2 gap-y-1 text-base text-ink-soft">
                     {children}
                 </p>
             );
         }
         if (className?.includes("readme-alert-label")) {
             return (
-                <p className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-ink">
-                    <span className="size-1.5 bg-signal" aria-hidden="true" />
-                    {children}
-                </p>
+                <AlertLabel>
+                    <span className="inline-block lowercase first-letter:uppercase">{children}</span>
+                </AlertLabel>
             );
         }
-        return <p className={`mb-4 leading-relaxed ${PROSE_MEASURE}`}>{children}</p>;
+        return <p className={`mb-5 ${PROSE}`}>{children}</p>;
     },
     a: ({ children, href }: { children?: React.ReactNode; href?: string }) => (
         <SmartLink href={href ?? ""} className={LINK_CLASS}>{children}</SmartLink>
     ),
     ul: ({ children }: { children?: React.ReactNode }) => (
-        <ul className={`pl-6 mb-4 list-disc space-y-1 ${PROSE_MEASURE}`}>{children}</ul>
+        <ul className={`mb-5 list-disc space-y-2 pl-6 ${PROSE}`}>{children}</ul>
     ),
     ol: ({ children }: { children?: React.ReactNode }) => (
-        <ol className={`pl-6 mb-4 list-decimal space-y-1 ${PROSE_MEASURE}`}>{children}</ol>
+        <ol className={`mb-5 list-decimal space-y-2 pl-6 ${PROSE}`}>{children}</ol>
     ),
-    li: ({ children }: { children?: React.ReactNode }) => <li className="leading-relaxed">{children}</li>,
-    strong: ({ children }: { children?: React.ReactNode }) => <strong className="font-semibold">{children}</strong>,
-    em: ({ children }: { children?: React.ReactNode }) => <em className="font-serif italic">{children}</em>,
+    strong: ({ children }: { children?: React.ReactNode }) => <strong className="font-bold">{children}</strong>,
     del: ({ children }: { children?: React.ReactNode }) => <del className="line-through">{children}</del>,
-    code: ({ children }: { children?: React.ReactNode }) => (
-        <code className="bg-paper-deep font-mono text-[0.85em] px-1.5 py-0.5 [overflow-wrap:anywhere]">{children}</code>
-    ),
     pre: ({ children }: { children?: React.ReactNode }) => (
-        <pre className="mb-4 overflow-x-auto border border-hairline bg-paper-deep p-4 font-mono text-sm leading-relaxed">{children}</pre>
+        <pre className="mt-1 mb-6 overflow-x-auto bg-panel px-5 py-4.5 font-mono text-base leading-relaxed">{children}</pre>
     ),
     blockquote: ({ children, className }: { children?: React.ReactNode; className?: string }) =>
         className?.includes("readme-alert") ? (
-            <aside className="mb-6 border border-hairline bg-paper-deep p-4 md:p-5">{children}</aside>
+            <aside className="mt-10 mb-6 max-w-[47.5rem] bg-panel p-6 md:p-7 [&>p:last-child]:mb-0">{children}</aside>
         ) : (
-            <blockquote className={`mb-4 border-l-2 border-ink/30 pl-4 text-ink/85 ${PROSE_MEASURE}`}>{children}</blockquote>
+            <blockquote className={`mb-4 bg-panel px-6 py-5 ${PROSE_MEASURE}`}>{children}</blockquote>
         ),
-    hr: () => <hr className="my-8 border-hairline" />,
+    hr: () => <hr className="my-10 border-0" />,
     table: ({ children }: { children?: React.ReactNode }) => (
-        <div className="mb-6 overflow-x-auto border border-hairline">
+        <div className="mt-2 mb-8 overflow-x-auto">
             {/* The min-width keeps columns legible on phones: the wrapper
                 scrolls, the page never widens. */}
-            <table className="w-full min-w-[560px] border-collapse text-sm">{children}</table>
+            <table className="w-full min-w-[560px] border-collapse text-base md:[&_td:first-child_code]:whitespace-nowrap">{children}</table>
         </div>
     ),
-    thead: ({ children }: { children?: React.ReactNode }) => <thead className="bg-paper-deep">{children}</thead>,
     th: ({ children }: { children?: React.ReactNode }) => (
-        <th className="border-b border-hairline px-4 py-2.5 text-left font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">{children}</th>
+        <th className="border-b-2 border-ink py-2.5 pr-8 text-left font-bold">{children}</th>
     ),
     td: ({ children }: { children?: React.ReactNode }) => (
-        <td className="border-b border-hairline px-4 py-2.5 align-top leading-relaxed [overflow-wrap:anywhere]">{children}</td>
+        <td className="border-b border-hairline py-3 pr-8 align-top leading-normal [overflow-wrap:anywhere]">{children}</td>
     ),
     // The plugin drops images; this keeps any survivor from reaching the DOM.
     img: () => null,
@@ -144,7 +137,7 @@ interface ReadmeProps {
 /** The project README, GitHub chrome stripped, anchors and all. */
 export function Readme({ content, sha, liftContents }: ReadmeProps) {
     return (
-        <div className="readme-doc project-readme">
+        <div className="readme-doc">
             <Markdown
                 remarkPlugins={[remarkGfm]}
                 rehypePlugins={[rehypeRaw, [rehypeProjectDoc, { sha, mode: "readme", liftContents }]]}

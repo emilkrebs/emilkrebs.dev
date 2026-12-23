@@ -21,7 +21,7 @@ export function LocaleSwitcher({ href, hrefLang, label, aria, zhReadersOnly }: L
         <a
             href={href}
             hrefLang={hrefLang}
-            className={`${zhReadersOnly ? "hidden zh-reader:inline " : ""}border border-hairline px-2 py-1 font-mono text-xs uppercase tracking-[0.08em] text-ink-soft hover:text-ink hover:border-ink transition-colors duration-150`}
+            className={`${zhReadersOnly ? "hidden zh-reader:inline " : ""}border-2 border-hairline px-2 text-base leading-7 text-ink-soft hover:text-ink hover:border-ink transition-colors duration-150`}
         >
             {/* The visible label starts the accessible name, so voice control can target it by what it shows. */}
             <span lang={hrefLang}>{label}</span>

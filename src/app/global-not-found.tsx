@@ -1,6 +1,7 @@
 import "./globals.css";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Television } from "./components/television";
 import { fontVariables } from "./lib/fonts";
 
 /**
@@ -16,29 +17,21 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
     return (
         <html lang="en" className={fontVariables} data-scroll-behavior="smooth">
-            <body className="min-h-screen flex flex-col bg-paper text-ink antialiased">
-                <main id="main" className="flex-1">
-                    <section className="mx-auto max-w-[1120px] px-6 py-24 md:py-32">
-                        <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-soft">
-                            404 - not in the spec
+            <body>
+                <main id="main" className="grid min-h-svh content-center justify-items-center gap-10 px-(--gutter) py-10">
+                    <div className="w-[min(100%,88svh)]">
+                        <Television sizes="(min-width: 48rem) 60vw, 100vw">
+                            <p className="display grid size-full place-items-center text-[clamp(3.5rem,min(16vw,16svh),12rem)]" aria-hidden="true">
+                                404
+                            </p>
+                        </Television>
+                    </div>
+                    <div className="text-center">
+                        <h1 className="text-2xl leading-snug">Nothing is on here. This page does not exist.</h1>
+                        <p className="mt-6">
+                            <Link href="/" className="button">Back to home</Link>
                         </p>
-                        <h1 className="mt-6 text-3xl md:text-4xl font-semibold tracking-tight">
-                            This page does not exist.
-                        </h1>
-                        <p className="mt-4 text-base leading-relaxed text-ink/85 max-w-[52ch]">
-                            The address is not part of this document. Head back to the
-                            start of the spec.
-                        </p>
-                        <div className="mt-10">
-                            <Link
-                                href="/"
-                                className="inline-flex items-center gap-2 font-medium hover:text-signal transition-colors duration-150"
-                            >
-                                <span className="text-signal" aria-hidden="true">←</span>
-                                Back to home
-                            </Link>
-                        </div>
-                    </section>
+                    </div>
                 </main>
             </body>
         </html>

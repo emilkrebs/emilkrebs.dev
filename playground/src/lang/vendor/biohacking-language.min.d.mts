@@ -7,8 +7,7 @@
  * playground needs; keep them in sync with the bundle's public API.
  */
 import type { AstNode, LangiumDocument, URI } from 'langium';
-import type { DefaultSharedModuleContext } from 'langium/lsp';
-import type { LocationLink } from 'vscode-languageserver';
+import type { CompletionProvider, DefaultSharedModuleContext, DefinitionProvider, HoverProvider } from 'langium/lsp';
 
 export interface BioImportParseResult {
   /** The parsed entry model. */
@@ -24,11 +23,9 @@ export interface BioImportParseResult {
 export type BioFileReader = (uri: URI) => Promise<string | undefined>;
 
 export interface BiohackingLspProviders {
-  CompletionProvider: { getCompletion(doc: LangiumDocument, params: unknown): unknown };
-  HoverProvider: { getHoverContent(doc: LangiumDocument, params: unknown): unknown };
-  DefinitionProvider?: {
-    getDefinition(doc: LangiumDocument, params: unknown): Promise<LocationLink[] | undefined>;
-  };
+  CompletionProvider: CompletionProvider;
+  HoverProvider: HoverProvider;
+  DefinitionProvider?: DefinitionProvider;
 }
 
 export interface BiohackingServicesLike {

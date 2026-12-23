@@ -22,3 +22,12 @@ As a service provider we are responsible according to § 7 paragraph 1 of DDG fo
 ### Liability for Links
 
 This site contains links to external websites over which we have no control. Therefore we can not accept any responsibility for their content. The respective provider or operator of the pages is always responsible for the contents of any Linked Site. The linked sites were checked at the time of linking for possible violations of law. Illegal contents did not exist at the time of linking. A permanent control of the linked pages is unreasonable without concrete evidence of a violation. Upon notification of violations, we will remove such links immediately.
+
+
+## Photo credits
+
+The city on these pages is Qingdao, photographed by Emil Krebs in 2026. The hand and the television are found pictures. All of them were cropped, cut out, or printed in black and white for this site.
+
+- Qingdao: the city under the Laoshan mountains, the walkway on the shore, the towers at dusk, the skyline from the water, the stairs to the metro, and Zhanqiao pier at night. Photographs by Emil Krebs, © 2026, all rights reserved.
+- Hand: [La main de Madame Hugo](https://commons.wikimedia.org/wiki/File:Auguste_Vacquerie_-_La_main_de_Madame_Hugo_-_Google_Art_Project.jpg) by Auguste Vacquerie, about 1853, public domain.
+- Television: [Vintage television](https://www.rawpixel.com/image/5904973/vintage-television-free-public-domain-cc0-photo) from rawpixel, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).

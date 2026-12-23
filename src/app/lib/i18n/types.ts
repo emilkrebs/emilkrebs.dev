@@ -11,7 +11,6 @@ export interface PreviewConsentCopy {
 }
 
 export interface ExternalNoticeCopy {
-    open: string;
     closeNoticeAria: string;
     heading: string;
     close: string;
@@ -31,11 +30,17 @@ export interface WeChatCopy {
     closeAria: string;
 }
 
+export interface TelevisionCopy {
+    /** The dial's accessible name, before and after what is on. */
+    dial: string[];
+    channels: { portrait: string; dusk: string; vailnote: string };
+}
+
 export interface FooterCopy {
     location: string;
     copyright: string;
     resume: string;
-    links: { story: string; healthstack: string; medResearch: string; imprint: string; privacy: string };
+    links: { story: string; healthstack: string; medResearch: string; imprint: string; privacy: string; photos: string };
 }
 
 export interface BackHeaderCopy {
@@ -43,6 +48,8 @@ export interface BackHeaderCopy {
 }
 
 export interface StoryCopy {
+    title: string;
+    description: string;
     contents: string;
     confidentialNotice: string;
     events: string;
@@ -50,12 +57,12 @@ export interface StoryCopy {
 }
 
 export interface ProjectPageCopy {
-    /** The head's install block-link: jumps to the README's install section. */
+    /** The head's install button: jumps to the README's install section. */
     installGuide: string;
     /** Accessible name of the head's contents jump row. */
     contentsAria: string;
     demoAlt: string;
-    /** One line under the demo plate: what the ten seconds show. */
+    /** One line above the demo plate: what the ten seconds show. */
     demoNote: string;
     skillsHeading: string;
     skillsLead: string;
@@ -77,27 +84,26 @@ export interface ProjectCopy {
     name: string;
     description: string;
     status?: string;
-    caption?: string;
     /** Names the link's destination; falls back to the generic "Open". */
     linkLabel?: string;
-    /** Overrides the href; used for special routing cases. */
-    linkOverride?: string;
-    /** A second arrow link on the card, e.g. Healthstack's live playground. */
+    /** A second link on the card, e.g. Healthstack's live playground. */
     extraLinkLabel?: string;
 }
-
 
 export interface LandingCopy {
     navAria: string;
     nav: { story: string; work: string; projects: string; contact: string };
     switcher: LocaleSwitcherCopy;
-    /** [before, accent, after]: the title and the claim; the middle part is set in the serif accent. */
-    heroTagline: string[];
+    /** The title and the claim, in one breath. */
+    heroTagline: string;
     ctas: { github: string; linkedin: string; email: string };
     /** Chinese locale only. */
     wechat?: WeChatCopy;
     portraitAlt: string;
     thinking: string;
+    television: TelevisionCopy;
+    /** Describes the photograph the strengths stand under. */
+    pierAlt: string;
     strengthsHeading: string;
     strengths: { title: string; proof: string }[];
     workHeading: string;

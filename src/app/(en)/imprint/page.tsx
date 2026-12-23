@@ -1,11 +1,9 @@
-import RenderMarkdown from "../../components/markdown";
-import { Metadata } from "next";
 import { readFileSync } from "fs";
+import type { Metadata } from "next";
 import { join } from "path";
+import { LegalPage } from "../../components/legal-page";
 import { EMAIL_ADDRESS, PHONE_NUMBER } from "../../lib/constants";
 import { pageMetadata } from "../../lib/metadata";
-import { Analytics } from "../../components/analytics";
-import BackHeader from "../../components/back-header";
 
 export const metadata: Metadata = pageMetadata({
     route: "imprint",
@@ -18,13 +16,5 @@ const markdown = readFileSync(join(process.cwd(), "src/app/content/imprint.md"),
     .replaceAll("{{PHONE_NUMBER}}", PHONE_NUMBER);
 
 export default function Imprint() {
-    return (
-        <main id="main" className="flex min-h-screen w-full flex-col items-center justify-start">
-            <Analytics />
-            <BackHeader route="imprint" maxWidth="3xl" />
-            <section className="w-full max-w-3xl px-6 pt-10 md:pt-16 pb-24">
-                <RenderMarkdown content={markdown} />
-            </section>
-        </main>
-    );
+    return <LegalPage route="imprint" content={markdown} />;
 }

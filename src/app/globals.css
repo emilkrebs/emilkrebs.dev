@@ -1,428 +1,118 @@
 @import "tailwindcss";
+@import "./components.css" layer(components);
+@import "./city/cuts.css" layer(components);
+@import "./city/paper.css" layer(components);
+@import "./city/landing.css" layer(components);
+@import "./city/room.css" layer(components);
+@import "./city/story.css" layer(components);
+@import "./city/project.css" layer(components);
 
+/* One night, no light variant. The world is black toner and white paper; only
+   what runs is in colour. What each token means: DESIGN.md > Colors.
+   The playground repeats them (playground/src/style.css and theme.ts), and paper
+   and signal are in art/favicon.mjs and art/collage.mjs: change them together. */
 @theme {
-    --font-sans: var(--font-schibsted-grotesk), ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-    --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", monospace;
-    --font-serif: var(--font-instrument-serif), Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+    --font-sans: var(--font-text), "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    --font-display: var(--font-poster), "Arial Black", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Noto Sans CJK SC", monospace;
 
-    --color-paper: #f7f5f0;
-    --color-paper-deep: #ece8df;
-    --color-ink: #141310;
-    --color-ink-soft: #5f5b55;
-    --color-signal: #e8450c;
-    /* green */
-    --color-signal-accent: #22c55e;
-    --color-hairline: rgba(20, 19, 16, 0.14);
+    --color-ground: #000;
+    --color-panel: #181817;
+    --color-ink: #f1f1ee;
+    --color-ink-soft: #aeaea8;
+    --color-paper: #f1f1ee;
+    --color-hairline: rgb(241 241 238 / 26%);
+    /* The red of Qingdao's May Wind sculpture: marks and focus. */
+    --color-signal: #ff4530;
+    /* A link's underline under the pointer, nowhere else. */
+    --color-orange: #ff8a1f;
+    /* The portrait's face-reticle and chip, nowhere else. */
+    --color-reticle: #22c55e;
 }
 
 /* Visitors who read Chinese, flagged on <html> by the head script in components/root-shell.tsx. */
 @custom-variant zh-reader (html[data-zh-reader] &);
 
-html {
-    scroll-behavior: smooth;
-    color-scheme: light dark;
+:root {
+    /* The one margin of every page. On wide windows it grows, so the content never gets wider than 100rem. */
+    --gutter: max(clamp(1.5rem, 7vw, 7rem), (100vw - 100rem) / 2);
+    /* The height of the sticky bar on every page. */
+    --nav: 4rem;
 }
 
-/* sections anchor below the sticky nav */
-section[id] {
-    scroll-margin-top: 4.5rem;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --color-paper: #141310;
-        --color-paper-deep: #1c1915;
-        --color-ink: #f7f5f0;
-        --color-ink-soft: #9b968c;
-        --color-hairline: rgba(247, 245, 240, 0.14);
-    }
-}
-
-/* Chinese pages: vermilion accent, CJK-first font stacks, CJK-friendly typesetting. */
-html:lang(zh) {
-    --color-signal: #c8102e;
-    --font-sans: var(--font-schibsted-grotesk), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: var(--font-plex-mono), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", ui-monospace, SFMono-Regular, monospace;
-}
-
-/* #c8102e is 3.2:1 on night paper; this red clears 4.5:1 on both night surfaces. */
-@media (prefers-color-scheme: dark) {
-    html:lang(zh) {
-        --color-signal: #f04438;
-    }
-}
-
-html:lang(zh) body {
-    font-family: var(--font-sans);
-    line-height: 1.75;
-    letter-spacing: 0.02em;
-}
-
-html:lang(zh) .leading-relaxed,
-html:lang(zh) [class*="leading-[1.6]"] {
-    line-height: 1.8;
-}
-
-/* Headlines wrap to two lines in Chinese; 1.1 is too tight for full-width glyphs. */
-html:lang(zh) [class*="leading-[1.1]"] {
-    line-height: 1.3;
-}
-
-/* Wide tracking opens gaps between CJK glyphs. */
-html:lang(zh) [class*="tracking-[0.08em]"] {
-    letter-spacing: 0.04em;
-}
-
-/* Negative tracking crowds CJK headings; the Latin h1 wordmark and nav logo keep theirs. */
-html:lang(zh) :is(h2, h3):is(.tracking-tight, [class*="tracking-[-"]) {
-    letter-spacing: 0;
-}
-
-@layer components {
-    @media screen and (not (prefers-contrast: more)) and (not (forced-colors: active)) {
-        html:lang(zh) {
-            /* Fades a strip in and out at both ends, so no cell or vein is cut. */
-            --zh-fade-ends: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
-        }
-
-        /* 1. 宣纸 xuanzhi — handmade-paper grain for the whole page, light mode
-              only. A seamless 1024px tile, pre-normalized to mean #f7f5f0. */
-        @media (prefers-color-scheme: light) {
-            html:lang(zh) body {
-                background-image: url("./zh-textures/05-xuanzhi-paper-pro.webp");
-                background-size: 1024px auto;
-                background-repeat: repeat;
-            }
-        }
-
-        /* 2. 云纹 yunwen — cloud watermark behind each page's title: the hero
-              name (.hero-title) on the landing, the MDX h1 (.page-title) on
-              the story. Both titles isolate, so the watermark sits under
-              their glyphs. The mask fades before the copy below and to the
-              right, and the left edge fades so wide viewports never show a
-              cut column of cloud. */
-        html:lang(zh) :is(.hero-title, .page-title) {
-            isolation: isolate;
-        }
-
-        html:lang(zh) :is(.hero-title, .page-title)::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            pointer-events: none;
-            background-image: url("./zh-textures/02-yunwen-ink.webp");
-            background-repeat: repeat;
-            background-size: 440px auto;
-            mask-image:
-                linear-gradient(to bottom, black 55%, transparent 100%),
-                linear-gradient(to right, transparent 0%, black 8%, black 55%, transparent 75%);
-            mask-composite: intersect;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            html:lang(zh) :is(.hero-title, .page-title)::before {
-                background-image: url("./zh-textures/02-yunwen-paper.webp");
-            }
-        }
-
-        /* Hero: the name is not positioned, so the box spans the hero section
-           (relative) from its top edge, through its pt-16 / md:pt-24 and the
-           name's line, to half a rem short of the tagline's mt-8. It follows
-           the fluid name, so it always stops before the tagline, and on
-           mobile before the portrait plate stacked below. */
-        html:lang(zh) .hero-title::before {
-            top: 0;
-            right: 0;
-            left: 0;
-            height: calc(4rem + 1lh + 1.5rem);
-
-            @variant md {
-                height: calc(6rem + 1lh + 1.5rem);
-            }
-        }
-
-        /* Story title: the box reaches up into the section's top padding
-           (pt-10 / md:pt-16) and out to its side padding, and ends before
-           the lead line. */
-        html:lang(zh) .page-title {
-            position: relative;
-        }
-
-        html:lang(zh) .page-title::before {
-            top: -2.5rem;
-            right: -1.5rem;
-            bottom: -1rem;
-            left: -1.5rem;
-
-            @variant md {
-                top: -4rem;
-            }
-        }
-
-        /* 3. 回纹 huiwen — the divider. On the landing (.landing), a meander
-              strip in place of every section hairline below the hero, so the
-              rhythm reads as a system, not decoration. On the story, one
-              strip parts the contents table from the timeline
-              (.story-timeline), centred in the gap between them. The strip
-              is centred and fades at both ends so no fret is cut mid-cell.
-              The 664x24 tile draws at exactly 332x12, so every repeat meets
-              the next on the same pixel phase. */
-        html:lang(zh) .landing > section + section {
-            position: relative;
-            /* The hairline would strike through the frets. A border-image
-               with zero slices paints nothing in its place, but only once the
-               strip has loaded: before that, or if it fails, the hairline
-               stays. */
-            border-image: url("./zh-textures/01-huiwen-strip-pro.webp") 0;
-        }
-
-        html:lang(zh) .landing > section + section::before,
-        html:lang(zh) .story-timeline::before {
-            content: "";
-            position: absolute;
-            right: 0;
-            left: 0;
-            height: 12px;
-            transform: translateY(-50%);
-            pointer-events: none;
-            background-image: url("./zh-textures/01-huiwen-strip-pro.webp");
-            background-repeat: repeat-x;
-            background-position: center;
-            background-size: auto 12px;
-            opacity: 0.65;
-            mask-image: var(--zh-fade-ends);
-        }
-
-        html:lang(zh) .landing > section + section::before {
-            top: 0;
-        }
-
-        /* Half the timeline's top margin (mt-20, md:mt-24). */
-        html:lang(zh) .story-timeline::before {
-            top: -2.5rem;
-
-            @variant md {
-                top: -3rem;
-            }
-        }
-
-        @media (prefers-color-scheme: dark) {
-            html:lang(zh) .landing > section + section::before,
-            html:lang(zh) .story-timeline::before {
-                opacity: 0.5;
-                filter: invert(1);
-            }
-        }
-
-        /* 4. 冰裂纹 binglie — crackle glaze on the landing's project cards
-              (.project-card) only, ink lines by day and light lines at night.
-              The story's showcase cards stay flat: there are dozens of them,
-              and crackle on each is noise. Both tiles top out near 9% alpha, so
-              ink-soft tags keep 4.5:1 where a line crosses them. The tiles
-              carry their own alpha: no blend modes, no negative z-index. */
-        html:lang(zh) .project-card {
-            background-image: url("./zh-textures/04-binglie-lines-ink.webp");
-            background-repeat: repeat;
-            background-size: 1024px auto;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            html:lang(zh) .project-card {
-                background-image: url("./zh-textures/04-binglie-lines.webp");
-            }
-        }
-
-        /* 5. 碑拓 tapian — rubbing for inscriptions. The story's pull quote
-              (.pull-quote) sits on a rubbing sheet from its signal rule to a
-              faded right edge, 1.5rem above and below with a short feather,
-              so it reads as a sheet, not a shadow. By day the sheet is the
-              ink rubbing (ink on paper, veins left bare); at night it is the
-              stone itself. The quote isolates so the sheet sits under its
-              text. */
-        html:lang(zh) .pull-quote {
-            position: relative;
-            isolation: isolate;
-        }
-
-        html:lang(zh) .pull-quote::before {
-            content: "";
-            position: absolute;
-            top: -1.5rem;
-            right: 0;
-            bottom: -1.5rem;
-            left: 0;
-            z-index: -1;
-            pointer-events: none;
-            background-image: url("./zh-textures/06-tapian-band-ink.webp");
-            background-repeat: repeat;
-            background-size: 512px auto;
-            mask-image:
-                linear-gradient(to bottom, transparent 0, black 6px, black calc(100% - 6px), transparent 100%),
-                linear-gradient(to right, black 0%, black 60%, transparent 100%);
-            mask-composite: intersect;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            html:lang(zh) .pull-quote::before {
-                background-image: url("./zh-textures/06-tapian-band.webp");
-                background-size: 1024px auto;
-            }
-
-            /* At night the stone also runs as a 40px band just under the
-               footer hairline, across the footer's column (.footer-column),
-               fading at both ends and ending inside its 64px top padding
-               before any footer copy. The column holds the WeChat link, so
-               the band sits in the root stacking context. */
-            html:lang(zh) .footer-column {
-                position: relative;
-            }
-
-            html:lang(zh) .footer-column::before {
-                content: "";
-                position: absolute;
-                top: 0;
-                right: 0;
-                left: 0;
-                height: 40px;
-                z-index: -1;
-                pointer-events: none;
-                background-image: url("./zh-textures/06-tapian-band.webp");
-                background-repeat: repeat;
-                background-size: 1024px auto;
-                mask-image:
-                    linear-gradient(to bottom, black 0%, black 60%, transparent 100%),
-                    var(--zh-fade-ends);
-                mask-composite: intersect;
-            }
-        }
-    }
-}
-
-body {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-schibsted-grotesk), ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-    -webkit-font-smoothing: antialiased;
-}
-
-::selection {
-    background-color: var(--color-signal);
-    color: var(--color-paper);
-}
-
-*:focus-visible {
-    outline: 2px solid var(--color-signal);
-    outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer base {
     html {
-        scroll-behavior: auto;
-    }
-}
-
-.duotone-frame {
-    background-color: var(--color-paper-deep);
-}
-
-.duotone-frame img {
-    filter: grayscale(100%) contrast(1.12);
-    mix-blend-mode: multiply;
-    opacity: 0.95;
-    transition: opacity 300ms, filter 600ms ease;
-}
-
-.duotone-frame .duotone-tint {
-    background-color: var(--color-signal);
-    mix-blend-mode: multiply;
-    opacity: 0.35;
-    pointer-events: none;
-    transition: opacity 600ms ease;
-}
-
-.duotone-frame .duotone-lift {
-    background-color: var(--color-paper);
-    mix-blend-mode: screen;
-    opacity: 0.18;
-    pointer-events: none;
-    transition: opacity 600ms ease;
-}
-
-@media (prefers-color-scheme: dark) {
-    .duotone-frame img {
-        mix-blend-mode: screen;
+        background: var(--color-ground);
+        color-scheme: dark;
+        scroll-behavior: smooth;
     }
 
-    .duotone-frame .duotone-tint {
-        mix-blend-mode: screen;
-        opacity: 0.22;
+    /* Sections anchor below the sticky nav. */
+    section[id] {
+        scroll-margin-top: var(--nav);
     }
 
-    .duotone-frame .duotone-lift {
-        mix-blend-mode: multiply;
-        opacity: 0.28;
+    body {
+        background: var(--color-ground);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: 1.125rem;
+        line-height: 1.5;
+        /* Special Gothic has no italic and one display weight: never let the browser fake either. */
+        font-synthesis: none;
+        -webkit-font-smoothing: antialiased;
     }
-}
 
-.duotone-frame:hover img {
-    filter: none;
-}
-
-.duotone-frame:hover .duotone-tint,
-.duotone-frame:hover .duotone-lift {
-    opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .duotone-frame img,
-    .duotone-frame .duotone-tint,
-    .duotone-frame .duotone-lift {
-        transition: none;
+    em,
+    i {
+        font-style: normal;
+        font-weight: 600;
     }
-}
 
-/* TypeFox logo asset is a white wordmark — invert to ink on the light card */
-.typefox-logo {
-    width: 200px;
-    height: auto;
-    max-width: 100%;
-    filter: brightness(0);
-}
-
-@media (prefers-color-scheme: dark) {
-    .typefox-logo {
-        filter: none;
+    ::selection {
+        background-color: var(--color-signal);
+        color: var(--color-ground);
     }
-}
 
-/* Vendored project documents (components/readme.tsx): the inline-code chip
-   resets inside code blocks, anchored headings clear the sticky back header,
-   and the table's last row does not double the frame's bottom hairline. */
-@layer components {
-    .readme-doc pre code {
-        background-color: transparent;
+    *:focus-visible {
+        outline: 3px solid var(--color-signal);
+        outline-offset: 4px;
+    }
+
+    code {
+        padding: 0.125rem 0.375rem;
+        background: var(--color-panel);
+        font-size: 0.85em;
+    }
+
+    /* A block of code carries the panel itself. */
+    pre code {
         padding: 0;
+        background: none;
         font-size: inherit;
     }
 
-    .readme-doc [id] {
-        scroll-margin-top: 4.5rem;
-    }
-
-    .readme-doc tbody tr:last-child td {
-        border-bottom: 0;
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
     }
 }
 
-/* Project record page: the README's h2s open spec sections with a hairline,
-   so the long document scans as sections instead of one prose block. Scoped
-   to the README body (.project-readme); skill bodies keep their compact
-   cards, and the heading's own utilities set its margins. */
-@layer components {
-    .project-readme h2 {
-        border-top: 1px solid var(--color-hairline);
-        padding-top: 1.5rem;
-    }
+/* Chinese pages: no Latin webfont carries Chinese, so the system CJK faces take
+   over, with the line height full-width glyphs need. In no layer on purpose:
+   it has to win over the utilities that set the Latin line heights. */
+html:lang(zh) body {
+    line-height: 1.75;
 }
 
+html:lang(zh) .leading-relaxed {
+    line-height: 1.85;
+}
 
+/* The poster face has one weight; its Chinese stand-in needs its heaviest to keep up. */
+html:lang(zh) .display:not(:lang(en)) {
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.2;
+}
