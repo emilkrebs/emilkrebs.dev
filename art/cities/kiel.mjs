@@ -30,6 +30,9 @@ export const PRINTS = {
 /** The city's channel on the television, in colour: the harbour and the bridge, seen from the TypeFox office. */
 export const CHANNEL = { photo: "wheel", ...crop(1, 0, 1330, 2020, 2910), width: 1170 };
 
+/** The print the closing room is folded from: night on the ceiling, lamps and water on the walls, slabs on the floor. */
+export const ROOM = { print: "promenade.avif", small: "promenade-small.avif" };
+
 export const BOXES = {
     "city": [1440, 720],
     "water": [1400, 440],

@@ -11,6 +11,9 @@
  * print on it (--print-cut, inset by an uneven few units so the border looks
  * cut by hand), the background placement and the piece's own centre.
  *
+ * The closing room is folded from a whole print and has no corners: room.css
+ * reads the file as `--room-print` and its height by width as `--room-ratio`.
+ *
  * `small` is the same print for phones. `border` scales the white border and 0
  * leaves it out. With `bleed` there is none either, and the print runs on that
  * far past the sheet, so no line of white paper shows against the black page.
@@ -81,22 +84,31 @@ function outlines(name, { k, x, y, cut, border = 1, bleed = 0 }, [width, height]
     transform-origin: ${share(middle(0), width)}% ${share(middle(1), height)}%;`;
 }
 
-function cityRules(city, { PRINTS, BOXES, PIECES }) {
+/** The print the room is folded from, and its shape. */
+function room({ print }, { area }, city) {
+    return `    --room-print: url("./${city}/${print}");\n    --room-ratio: ${Number((area.height / area.width).toFixed(3))};\n`;
+}
+
+/** The same print in its smaller size, on phones. */
+const onPhones = (selector, property, city, file) => `@media (width < 48rem) {
+    ${selector} {
+        ${property}: url("./${city}/${file}");
+    }
+}
+`;
+
+function cityRules(city, { PRINTS, BOXES, PIECES, ROOM }) {
     const scope = `[data-city="${city}"]`;
     const pieces = Object.entries(PIECES);
     const small = pieces.filter(([, piece]) => piece.small);
     return [
-        `${scope} {\n${boxes(Object.entries(BOXES))}}\n`,
+        `${scope} {\n${boxes(Object.entries(BOXES))}${room(ROOM, PRINTS[ROOM.print], city)}}\n`,
         ...pieces.map(([name, piece]) => {
             const box = BOXES[piece.box];
             return `${scope} .${name} {${photograph(piece, PRINTS[piece.print], city, box[0])}${outlines(name, piece, box)}\n}\n`;
         }),
-        ...small.map(([name, piece]) => `@media (width < 48rem) {
-    ${scope} .${name} {
-        --print: url("./${city}/${piece.small}");
-    }
-}
-`),
+        ...small.map(([name, piece]) => onPhones(`${scope} .${name}`, "--print", city, piece.small)),
+        onPhones(scope, "--room-print", city, ROOM.small),
     ];
 }
 

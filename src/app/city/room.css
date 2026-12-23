@@ -1,24 +1,10 @@
 /* The closing room (components/folded-room.tsx): one photograph of the city
-   creased into five planes. Its lines meet behind the back wall. The prints are
-   made by art/collage.mjs; the idea is in DESIGN.md > The room. */
-
-/* The promenade along the harbour: night on the ceiling, lamps and water on the walls, slabs on the floor. */
-[data-city="kiel"] {
-    --room-print: url("./kiel/promenade.avif");
-    --room-print-small: url("./kiel/promenade-small.avif");
-    --room-ratio: 1.101; /* height by width */
-}
-
-/* The stairs into the metro: lamps on the ceiling, steel on the walls, steps on the floor. */
-[data-city="qingdao"] {
-    --room-print: url("./qingdao/metro.avif");
-    --room-print-small: url("./qingdao/metro-small.avif");
-    --room-ratio: 1.263; /* height by width */
-}
+   creased into five planes. Its lines meet behind the back wall. Which print it
+   is (--room-print) and its height by width (--room-ratio) come from art/cities
+   through cuts.css; the idea is in DESIGN.md > The room. */
 
 .room-stage {
-    --print: var(--room-print);
-    --photo: none; /* --print, once it is fetched */
+    --photo: none; /* --room-print, once it is fetched */
     /* The back wall is the only free size. Everything else is folded from it. */
     --wall: min(62vw, 90svh);
     --h: calc(var(--wall) * 0.615);
@@ -45,12 +31,12 @@
 
 /* The photograph is fetched when the room is about to come into view. */
 .room-near {
-    --photo: var(--print);
+    --photo: var(--room-print);
 }
 
 @media (scripting: none) {
     .room-stage {
-        --photo: var(--print);
+        --photo: var(--room-print);
     }
 }
 
@@ -170,7 +156,6 @@
 
 @media (width < 48rem) {
     .room-stage {
-        --print: var(--room-print-small);
         --wall: 86vw;
         --h: 27rem;
         --p: calc(var(--wall) * 1.7);

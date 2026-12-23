@@ -29,6 +29,9 @@ export const PRINTS = {
 /** The city's channel on the television, in colour: the towers at dusk. */
 export const CHANNEL = { photo: "towers", ...crop(1, 690, 1500, 1860, 2415), width: 1170 };
 
+/** The print the closing room is folded from: lamps on the ceiling, steel on the walls, steps on the floor. */
+export const ROOM = { print: "metro.avif", small: "metro-small.avif" };
+
 export const BOXES = {
     "city": [1440, 720],
     "water": [1400, 440],

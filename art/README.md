@@ -5,8 +5,8 @@
   used as CSS backgrounds) and `public/pictures/collage` (the hand, the
   television and each city's channel on it). The portrait
   (`public/pictures/portrait.webp`) is cut the same way but keeps its colours.
-- `cuts.mjs`: the scissors. Writes every piece of paper, a list of points, to
-  `src/app/city/cuts.css`.
+- `cuts.mjs`: the scissors. Writes every piece of paper, a list of points, and
+  the print each city's room is folded from to `src/app/city/cuts.css`.
 - `cities`: what the two tools above work on, one file per city: the crops,
   how each is printed, and the corners of every piece. After changing a crop,
   run both.

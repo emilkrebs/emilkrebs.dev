@@ -26,6 +26,8 @@
     --box-story-small: 390 / 500;
     --box-tower: 800 / 560;
     --box-lines: 700 / 566;
+    --room-print: url("./kiel/promenade.avif");
+    --room-ratio: 1.101;
 }
 
 [data-city="kiel"] .city-back {
@@ -154,6 +156,12 @@
     }
 }
 
+@media (width < 48rem) {
+    [data-city="kiel"] {
+        --room-print: url("./kiel/promenade-small.avif");
+    }
+}
+
 [data-city="qingdao"] {
     --box-city: 1440 / 720;
     --box-water: 1400 / 440;
@@ -161,6 +169,8 @@
     --box-story: 1440 / 1102;
     --box-story-small: 390 / 500;
     --box-lines: 700 / 566;
+    --room-print: url("./qingdao/metro.avif");
+    --room-ratio: 1.263;
 }
 
 [data-city="qingdao"] .city-back {
@@ -276,5 +286,11 @@
 @media (width < 48rem) {
     [data-city="qingdao"] .city-back {
         --print: url("./qingdao/city-small.avif");
+    }
+}
+
+@media (width < 48rem) {
+    [data-city="qingdao"] {
+        --room-print: url("./qingdao/metro-small.avif");
     }
 }
