@@ -8,8 +8,11 @@ import type { TelevisionCopy } from "../lib/i18n";
 
 type Channel = keyof TelevisionCopy["channels"];
 
-/** What the dial turns through. */
-const CHANNELS: Channel[] = ["portrait", "city", "vailnote"];
+/** What the dial turns through after the portrait. */
+const picturesOf = (city: City): { id: Channel; src: string; width: number; height: number }[] => [
+    { id: "city", src: `/pictures/collage/${city}.webp`, width: 1170, height: 915 },
+    { id: "vailnote", src: "/pictures/vailnote.webp", width: 1600, height: 1000 },
+];
 
 /** How far the sheets may shift against each other, in pixels from edge to edge. */
 const REACH = { x: 22, y: 14 };
@@ -38,6 +41,8 @@ export function CutUp({ name, city, portraitAlt, thinking, television, children 
     const [channel, setChannel] = useState<Channel>("portrait");
     // The other channels are fetched once a visitor goes near the dial.
     const [warm, setWarm] = useState(false);
+    const pictures = picturesOf(city);
+    const channels: Channel[] = ["portrait", ...pictures.map(({ id }) => id)];
 
     useEffect(() => {
         const root = rootRef.current;
@@ -75,7 +80,7 @@ export function CutUp({ name, city, portraitAlt, thinking, television, children 
 
     const turnDial = () => {
         setWarm(true);
-        setChannel(CHANNELS[(CHANNELS.indexOf(channel) + 1) % CHANNELS.length]);
+        setChannel(channels[(channels.indexOf(channel) + 1) % channels.length]);
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         handRef.current?.animate(
             ["-3deg", "2.5deg", "1deg", "0deg"].map((rotate) => ({ rotate, easing: "step-end" })),
@@ -91,11 +96,6 @@ export function CutUp({ name, city, portraitAlt, thinking, television, children 
         preload: true,
         className: `portrait ${channel === "portrait" ? "" : "invisible"}`,
     };
-
-    const pictures: { id: Channel; src: string; width: number; height: number }[] = [
-        { id: "city", src: `/pictures/collage/${city}.webp`, width: 1170, height: 915 },
-        { id: "vailnote", src: "/pictures/vailnote.webp", width: 1600, height: 1000 },
-    ];
 
     return (
         <section ref={rootRef} id="top" className="cutup">
