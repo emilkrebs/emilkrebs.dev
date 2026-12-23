@@ -7,7 +7,7 @@ import './style.css';
 
 import * as monaco from 'monaco-editor';
 import EditorWorker from './editor-worker.js?worker';
-import type { Diagnostic } from 'vscode-languageserver';
+import { CompletionItemKind, InsertTextFormat, type CompletionItem, type Diagnostic } from 'vscode-languageserver';
 import type { LangiumDocument } from 'langium';
 
 
@@ -259,8 +259,60 @@ function toMonacoSeverity(severity: number): monaco.MarkerSeverity {
   return monaco.MarkerSeverity.Hint;
 }
 
-function lspKindToMonaco(kind: number | undefined): monaco.languages.CompletionItemKind {
-  return (kind ?? 0) as monaco.languages.CompletionItemKind;
+const Kind = monaco.languages.CompletionItemKind;
+
+/** The protocol and Monaco number the same kinds differently. */
+const COMPLETION_KIND: Record<CompletionItemKind, monaco.languages.CompletionItemKind> = {
+  [CompletionItemKind.Text]: Kind.Text,
+  [CompletionItemKind.Method]: Kind.Method,
+  [CompletionItemKind.Function]: Kind.Function,
+  [CompletionItemKind.Constructor]: Kind.Constructor,
+  [CompletionItemKind.Field]: Kind.Field,
+  [CompletionItemKind.Variable]: Kind.Variable,
+  [CompletionItemKind.Class]: Kind.Class,
+  [CompletionItemKind.Interface]: Kind.Interface,
+  [CompletionItemKind.Module]: Kind.Module,
+  [CompletionItemKind.Property]: Kind.Property,
+  [CompletionItemKind.Unit]: Kind.Unit,
+  [CompletionItemKind.Value]: Kind.Value,
+  [CompletionItemKind.Enum]: Kind.Enum,
+  [CompletionItemKind.Keyword]: Kind.Keyword,
+  [CompletionItemKind.Snippet]: Kind.Snippet,
+  [CompletionItemKind.Color]: Kind.Color,
+  [CompletionItemKind.File]: Kind.File,
+  [CompletionItemKind.Reference]: Kind.Reference,
+  [CompletionItemKind.Folder]: Kind.Folder,
+  [CompletionItemKind.EnumMember]: Kind.EnumMember,
+  [CompletionItemKind.Constant]: Kind.Constant,
+  [CompletionItemKind.Struct]: Kind.Struct,
+  [CompletionItemKind.Event]: Kind.Event,
+  [CompletionItemKind.Operator]: Kind.Operator,
+  [CompletionItemKind.TypeParameter]: Kind.TypeParameter,
+};
+
+function toMonacoCompletion(item: CompletionItem, cursor: monaco.IRange): monaco.languages.CompletionItem {
+  const edit = item.textEdit && 'range' in item.textEdit ? item.textEdit : undefined;
+  const doc = item.documentation;
+  return {
+    label: item.label,
+    kind: COMPLETION_KIND[item.kind ?? CompletionItemKind.Text],
+    detail: item.detail,
+    documentation: typeof doc === 'object' ? { value: doc.value } : doc,
+    sortText: item.sortText,
+    filterText: item.filterText,
+    insertText: edit?.newText ?? item.insertText ?? item.label,
+    insertTextRules: item.insertTextFormat === InsertTextFormat.Snippet
+      ? monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet
+      : undefined,
+    range: edit
+      ? {
+          startLineNumber: edit.range.start.line + 1,
+          startColumn: edit.range.start.character + 1,
+          endLineNumber: edit.range.end.line + 1,
+          endColumn: edit.range.end.character + 1,
+        }
+      : cursor,
+  };
 }
 
 async function main(): Promise<void> {
@@ -359,32 +411,16 @@ async function main(): Promise<void> {
   });
 
   monaco.languages.registerCompletionItemProvider(LANGUAGE_ID, {
-    triggerCharacters: ['.'],
-    provideCompletionItems: async (m, position) => {
-      if (!latest) return { suggestions: [] };
-      const items = await lang.completion(latest, position.lineNumber - 1, position.column - 1);
-      const suggestions: monaco.languages.CompletionItem[] = ((items ?? []) as unknown[]).map((it) => {
-        const item = it as {
-          label: string;
-          kind?: number;
-          detail?: string;
-          documentation?: { value?: string } | string;
-          insertText?: string;
-          filterText?: string;
-        };
-        const doc = item.documentation;
-        const documentation = typeof doc === 'string' ? doc : doc?.value ?? '';
-        return {
-          label: item.label,
-          kind: lspKindToMonaco(item.kind),
-          detail: item.detail,
-          documentation: documentation ? { value: documentation } : undefined,
-          insertText: item.insertText ?? item.label,
-          filterText: item.filterText ?? item.label,
-          range: { startLineNumber: position.lineNumber, startColumn: position.column, endLineNumber: position.lineNumber, endColumn: position.column },
-        };
-      });
-      return { suggestions };
+    triggerCharacters: ['.', '"'],
+    provideCompletionItems: async (m, position, _context, token) => {
+      if (m.uri.toString() !== EDITOR_URI.toString()) return { suggestions: [] };
+      const list = await lang.completion(m.getValue(), position.lineNumber - 1, position.column - 1);
+      if (token.isCancellationRequested) return { suggestions: [] };
+      const cursor = monaco.Range.fromPositions(position);
+      return {
+        suggestions: (list?.items ?? []).map((item) => toMonacoCompletion(item, cursor)),
+        incomplete: list?.isIncomplete,
+      };
     },
   });
 

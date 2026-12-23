@@ -1,7 +1,7 @@
 import type { LangiumDocument } from 'langium';
 import { EmptyFileSystem, isMultiReference } from 'langium';
 import { URI } from 'vscode-uri';
-import type { LocationLink, Range } from 'vscode-languageserver';
+import type { CompletionItem, CompletionList, LocationLink, Range } from 'vscode-languageserver';
 import { createBiohackingServices } from './lang/index.js';
 import { parseBioWithImports, type BioImportParseResult } from './lang/index.js';
 import { SAMPLES } from './samples';
@@ -24,12 +24,35 @@ export interface LinkInfo {
 
 export interface LanguageServer {
   parse(text: string): Promise<BioImportParseResult>;
-  completion(doc: LangiumDocument, line: number, character: number): Promise<unknown>;
+  /** Reads the text itself: completions are asked for while the last parsed document is already out of date. */
+  completion(text: string, line: number, character: number): Promise<CompletionList | undefined>;
   hover(doc: LangiumDocument, line: number, character: number): Promise<unknown>;
   definition(doc: LangiumDocument, line: number, character: number): Promise<LocationLink[] | undefined>;
   links(doc: LangiumDocument): Promise<LinkInfo[]>;
   document(uri: string): LangiumDocument | undefined;
   source(uri: string): string | undefined;
+}
+
+/** `use intervention "Vit`: a reference by name, begun with or without its quote. */
+const BEGUN_NAME = /\buse\s+\w+\s+("[^"]*|[^\s"{}]+)$/;
+
+/**
+ * Names are strings in the language, but the server proposes them bare, and
+ * only as long as none has been begun. So it is asked at the place where the
+ * name starts, and the edit puts in the quotes and takes over what was typed.
+ */
+function nameEdit(item: CompletionItem, begun: string, closed: boolean): CompletionItem {
+  if (item.detail !== 'EntityDecl' || !item.textEdit || !('range' in item.textEdit)) return item;
+  const { start, end } = item.textEdit.range;
+  const newText = JSON.stringify(item.textEdit.newText);
+  return {
+    ...item,
+    filterText: begun.startsWith('"') ? newText : item.label,
+    textEdit: {
+      newText,
+      range: { start, end: { line: end.line, character: end.character + begun.length + (closed ? 1 : 0) } },
+    },
+  };
 }
 
 export function createLanguageServer(): LanguageServer {
@@ -40,11 +63,12 @@ export function createLanguageServer(): LanguageServer {
 
   const documents = new Map<string, LangiumDocument>();
 
+  const read = (text: string, validation: boolean): Promise<BioImportParseResult> =>
+    parseBioWithImports(biohacking, text, URI.parse(ENTRY_URI), readSampleFile, { validation });
+
   return {
     async parse(text: string): Promise<BioImportParseResult> {
-      const result = await parseBioWithImports(biohacking, text, URI.parse(ENTRY_URI), readSampleFile, {
-        validation: true,
-      });
+      const result = await read(text, true);
       documents.clear();
       documents.set(result.entryDocument.uri.toString(), result.entryDocument);
       for (const model of result.imported) {
@@ -55,14 +79,21 @@ export function createLanguageServer(): LanguageServer {
       return result;
     },
 
-    async completion(doc: LangiumDocument, line: number, character: number) {
-      return biohacking.lsp.CompletionProvider.getCompletion(
-        doc,
-        {
-          textDocument: { uri: doc.uri.toString() },
-          position: { line, character },
-        },
-      );
+    async completion(text: string, line: number, character: number) {
+      const lines = text.split(/\r?\n/);
+      const before = lines[line].slice(0, character);
+      const after = lines[line].slice(character);
+      const begun = BEGUN_NAME.exec(before)?.[1] ?? '';
+      const closed = begun.startsWith('"') && after.startsWith('"');
+      if (begun) {
+        lines[line] = before.slice(0, -begun.length) + after.slice(closed ? 1 : 0);
+      }
+      const { entryDocument } = await read(lines.join('\n'), false);
+      const list = (await biohacking.lsp.CompletionProvider.getCompletion(entryDocument, {
+        textDocument: { uri: ENTRY_URI },
+        position: { line, character: character - begun.length },
+      })) as CompletionList | undefined;
+      return list && { ...list, items: list.items.map((item) => nameEdit(item, begun, closed)) };
     },
 
     async hover(doc: LangiumDocument, line: number, character: number) {
