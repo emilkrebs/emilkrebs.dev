@@ -1,4 +1,13 @@
-# Crab sprite source
+# Pixel art sources
+
+- `crab.aseprite`: the crab, exported by hand (below).
+- `seabed.mjs`: draws the footer's seabed, `src/app/seabed/{day,night}.png`.
+- `favicon.mjs`: cuts the favicon and touch icon out of the crab sheet; run it
+  again after changing the crab.
+
+Both scripts run from the repository root with `node`.
+
+# Crab sprite
 
 `crab.aseprite` is the editable source of the footer easter egg
 (`src/app/components/crab-sprite.tsx`). The shipped runtime asset is the
