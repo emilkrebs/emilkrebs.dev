@@ -1,20 +1,9 @@
-import '@fontsource/averia-serif-libre/400.css';
-import '@fontsource/averia-serif-libre/700.css';
-import '@fontsource-variable/handjet/elgr.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
 import './style.css';
 
 import * as monaco from 'monaco-editor';
 import EditorWorker from './editor-worker.js?worker';
 import { CompletionItemKind, InsertTextFormat, type CompletionItem, type Diagnostic } from 'vscode-languageserver';
 import type { LangiumDocument } from 'langium';
-
-
-
-
-
-
 import { createLanguageServer, type LanguageServer } from './dsl';
 import { registerBiohackingTokens } from './tokenizer';
 import { SAMPLES, type Sample } from './samples';
@@ -26,79 +15,162 @@ self.MonacoEnvironment = {
 const LANGUAGE_ID = 'biohacking';
 const EDITOR_URI = monaco.Uri.parse('file:///protocol.bio');
 
-interface EditorPalette {
-  ground: string;
-  ink: string;
-  soft: string;
-  keyword: string;
-  value: string;
-  text: string;
-  line: string;
-  selection: string;
-  guide: string;
-  error: string;
-}
+const EDITOR_THEME = 'print';
+const EDITOR_FONT = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
-/** The site's two schemes (src/app/globals.css), spelled out for Monaco. */
-const EDITOR_PALETTES: Record<'day' | 'night', EditorPalette> = {
-  day: {
-    ground: '#DFEAE4', ink: '#0B2B32', soft: '#36575A', keyword: '#0A5C61', value: '#B3241D',
-    text: '#5E4A1E', line: '#D5E3DC', selection: '#B4CBC1', guide: '#B9CDC4', error: '#B3241D',
-  },
-  night: {
-    ground: '#08252C', ink: '#DCEBE2', soft: '#93B4B0', keyword: '#6FF0E0', value: '#F2BB8C',
-    text: '#A9CFA2', line: '#0D2F37', selection: '#17646A', guide: '#17424A', error: '#FF6B5E',
-  },
+/**
+ * The site is a black and white print, so the code is where the other three
+ * process inks go: cyan for what the language says, magenta for values, yellow
+ * for text. Names stay paper white. The numbers are contrast on the black ground.
+ */
+const INK = {
+  ground: '#000000',
+  panel: '#181817',
+  paper: '#f1f1ee', // 18.6
+  soft: '#aeaea8', // 9.4
+  comment: '#9c9c96', // 7.6
+  cyan: '#36d1ff', // 11.7
+  magenta: '#ff7ac8', // 8.9
+  yellow: '#ffe45c', // 16.5
+  signal: '#ff4530', // 6.1
+  amber: '#ff9f1c', // 10.2
+  line: '#121211',
+  selection: '#333331',
+  guide: '#2b2b29',
+  none: '#00000000',
 };
 
-for (const [name, c] of Object.entries(EDITOR_PALETTES)) {
-  const bare = (hex: string) => hex.slice(1);
-  monaco.editor.defineTheme(`fjord-${name}`, {
-    base: name === 'night' ? 'vs-dark' : 'vs',
-    inherit: false,
-    rules: [
-      { token: '', foreground: bare(c.ink), background: bare(c.ground) },
-      { token: 'comment', foreground: bare(c.soft), fontStyle: 'italic' },
-      { token: 'keyword', foreground: bare(c.keyword) },
-      { token: 'constant', foreground: bare(c.value) },
-      { token: 'number', foreground: bare(c.value) },
-      { token: 'unit', foreground: bare(c.ink), fontStyle: 'bold' },
-      { token: 'string', foreground: bare(c.text) },
-      { token: 'type', foreground: bare(c.ink), fontStyle: 'bold' },
-      { token: 'property', foreground: bare(c.ink) },
-      { token: 'delimiter', foreground: bare(c.soft) },
-    ],
-    colors: {
-      'editor.background': c.ground,
-      'editor.foreground': c.ink,
-      'editorLineNumber.foreground': c.soft,
-      'editorLineNumber.activeForeground': c.ink,
-      'editorCursor.foreground': c.keyword,
-      'editor.selectionBackground': c.selection,
-      'editor.lineHighlightBackground': c.line,
-      'editorGutter.background': c.ground,
-      'editorIndentGuide.background1': c.guide,
-      'editorIndentGuide.activeBackground1': c.soft,
-      'editorWidget.background': c.ground,
-      'editorWidget.border': c.soft,
-      'editorSuggestWidget.background': c.ground,
-      'editorSuggestWidget.foreground': c.ink,
-      'editorSuggestWidget.selectedBackground': c.selection,
-      'editorSuggestWidget.selectedForeground': c.ink,
-      'editorSuggestWidget.highlightForeground': c.keyword,
-      'editorHoverWidget.background': c.ground,
-      'editorHoverWidget.foreground': c.ink,
-      'editorHoverWidget.border': c.soft,
-      'editorError.foreground': c.error,
-      'editorWarning.foreground': c.value,
-      'editorInfo.foreground': c.soft,
-    },
-  });
-}
+monaco.editor.defineTheme(EDITOR_THEME, {
+  base: 'vs-dark',
+  inherit: false,
+  rules: [
+    { token: '', foreground: INK.paper, background: INK.ground },
+    { token: 'comment', foreground: INK.comment },
+    { token: 'keyword', foreground: INK.cyan },
+    { token: 'constant', foreground: INK.magenta },
+    { token: 'number', foreground: INK.magenta },
+    { token: 'unit', foreground: INK.magenta },
+    { token: 'string', foreground: INK.yellow },
+    { token: 'type', foreground: INK.paper, fontStyle: 'bold' },
+    { token: 'name', foreground: INK.paper, fontStyle: 'bold' },
+    { token: 'property', foreground: INK.paper },
+    { token: 'delimiter', foreground: INK.soft },
+  ],
+  colors: {
+    foreground: INK.paper,
+    descriptionForeground: INK.soft,
+    errorForeground: INK.signal,
+    'icon.foreground': INK.paper,
+    focusBorder: INK.signal,
+    'widget.shadow': INK.none,
+    'scrollbar.shadow': INK.none,
+    'scrollbarSlider.background': '#f1f1ee42',
+    'scrollbarSlider.hoverBackground': '#f1f1ee80',
+    'scrollbarSlider.activeBackground': INK.paper,
 
-const nightQuery = window.matchMedia('(prefers-color-scheme: dark)');
-const editorTheme = () => (nightQuery.matches ? 'fjord-night' : 'fjord-day');
-nightQuery.addEventListener('change', () => monaco.editor.setTheme(editorTheme()));
+    'editor.background': INK.ground,
+    'editor.foreground': INK.paper,
+    'editorGutter.background': INK.ground,
+    'editorLineNumber.foreground': '#7d7d78',
+    'editorLineNumber.activeForeground': INK.paper,
+    'editorCursor.foreground': INK.signal,
+    'editor.lineHighlightBackground': INK.line,
+    'editor.lineHighlightBorder': INK.none,
+    'editor.selectionBackground': INK.selection,
+    'editor.inactiveSelectionBackground': INK.guide,
+    'editor.selectionHighlightBackground': INK.guide,
+    'editor.wordHighlightBackground': INK.guide,
+    'editor.wordHighlightStrongBackground': INK.guide,
+    'editor.wordHighlightTextBackground': INK.guide,
+    'editor.hoverHighlightBackground': INK.guide,
+    'editor.findMatchBackground': '#5c5c57',
+    'editor.findMatchHighlightBackground': INK.selection,
+    'editorIndentGuide.background1': INK.guide,
+    'editorIndentGuide.activeBackground1': '#7d7d78',
+    'editorBracketMatch.background': INK.selection,
+    'editorBracketMatch.border': INK.soft,
+    'editorBracketHighlight.foreground1': INK.soft,
+    'editorBracketHighlight.foreground2': INK.soft,
+    'editorBracketHighlight.foreground3': INK.soft,
+    'editorBracketHighlight.foreground4': INK.soft,
+    'editorBracketHighlight.foreground5': INK.soft,
+    'editorBracketHighlight.foreground6': INK.soft,
+    'editorBracketHighlight.unexpectedBracket.foreground': INK.signal,
+    'editorLink.activeForeground': INK.cyan,
+    'editorUnicodeHighlight.border': '#7d7d78',
+    'editorUnicodeHighlight.background': INK.none,
+    'editorStickyScroll.background': INK.ground,
+    'editorStickyScroll.shadow': INK.none,
+    'editorStickyScroll.border': INK.guide,
+    'editorStickyScrollHover.background': INK.line,
+    'editorOverviewRuler.errorForeground': INK.signal,
+    'editorOverviewRuler.warningForeground': INK.amber,
+    'editorOverviewRuler.infoForeground': INK.soft,
+    'editorError.foreground': INK.signal,
+    'editorWarning.foreground': INK.amber,
+    'editorInfo.foreground': INK.soft,
+
+    'editorWidget.background': INK.panel,
+    'editorWidget.foreground': INK.paper,
+    'editorWidget.border': INK.soft,
+    'editorHoverWidget.background': INK.panel,
+    'editorHoverWidget.foreground': INK.paper,
+    'editorHoverWidget.border': INK.soft,
+    'editorHoverWidget.statusBarBackground': INK.panel,
+    'editorSuggestWidget.background': INK.panel,
+    'editorSuggestWidget.border': INK.soft,
+    'editorSuggestWidget.foreground': INK.paper,
+    'editorSuggestWidget.selectedBackground': INK.paper,
+    'editorSuggestWidget.selectedForeground': INK.ground,
+    'editorSuggestWidget.selectedIconForeground': INK.ground,
+    'editorSuggestWidget.highlightForeground': INK.cyan,
+    'editorSuggestWidget.focusHighlightForeground': '#005a78',
+    'textLink.foreground': INK.cyan,
+    'textLink.activeForeground': INK.cyan,
+    'textCodeBlock.background': INK.ground,
+    'list.hoverBackground': INK.guide,
+    'list.focusBackground': INK.paper,
+    'list.focusForeground': INK.ground,
+    'list.activeSelectionBackground': INK.paper,
+    'list.activeSelectionForeground': INK.ground,
+    'list.inactiveSelectionBackground': INK.guide,
+    'list.highlightForeground': INK.cyan,
+    'list.focusHighlightForeground': '#005a78',
+    'menu.background': INK.panel,
+    'menu.foreground': INK.paper,
+    'menu.border': INK.soft,
+    'menu.selectionBackground': INK.paper,
+    'menu.selectionForeground': INK.ground,
+    'menu.separatorBackground': INK.selection,
+    'input.background': INK.ground,
+    'input.foreground': INK.paper,
+    'input.border': INK.soft,
+    'quickInput.background': INK.panel,
+    'quickInput.foreground': INK.paper,
+    'quickInputList.focusBackground': INK.paper,
+    'quickInputList.focusForeground': INK.ground,
+    'peekView.border': INK.paper,
+    'peekViewTitle.background': INK.panel,
+    'peekViewTitleLabel.foreground': INK.paper,
+    'peekViewTitleDescription.foreground': INK.soft,
+    'peekViewEditor.background': INK.ground,
+    'peekViewEditorGutter.background': INK.ground,
+    'peekViewEditor.matchHighlightBackground': INK.selection,
+    'peekViewResult.background': INK.panel,
+    'peekViewResult.fileForeground': INK.paper,
+    'peekViewResult.lineForeground': INK.soft,
+    'peekViewResult.matchHighlightBackground': INK.selection,
+    'peekViewResult.selectionBackground': INK.selection,
+    'peekViewResult.selectionForeground': INK.paper,
+    'editorMarkerNavigation.background': INK.panel,
+    'editorMarkerNavigationError.background': INK.signal,
+    'editorMarkerNavigationError.headerBackground': INK.ground,
+    'editorMarkerNavigationWarning.background': INK.amber,
+    'editorMarkerNavigationWarning.headerBackground': INK.ground,
+    'editorMarkerNavigationInfo.background': INK.soft,
+    'editorMarkerNavigationInfo.headerBackground': INK.ground,
+  },
+});
 
 function el(html: string): HTMLElement {
   const t = document.createElement('template');
@@ -139,36 +211,34 @@ function buildShell(activeIndex: number, fileName: string): void {
         <a href="/healthstack/">What is Healthstack?</a>
       </p>
     </header>
-    <div id="switch-confirm" class="confirm-bar" hidden>
-      <span class="token"></span><span class="confirm-msg"></span>
-      <button type="button" id="confirm-keep">Keep editing</button>
-      <button type="button" id="confirm-discard">Discard and switch</button>
-    </div>
-    <nav class="samples" aria-label="Sample protocols">
-      ${SAMPLES.map(
-        (s, i) => `<button type="button" data-sample="${i}" class="${i === activeIndex ? 'active' : ''}" aria-pressed="${i === activeIndex}">${s.label}</button>`,
-      ).join('')}
-    </nav>
-    <section class="plate">
-      <div class="caption">
-        <span><span class="token"></span><span id="editor-caption">Editor: ${fileName}</span></span>
+    <main class="tool">
+      <nav class="samples" aria-label="Sample protocols">
+        ${SAMPLES.map(
+          (s, i) => `<button type="button" data-sample="${i}" class="${i === activeIndex ? 'active' : ''}" aria-pressed="${i === activeIndex}">${s.label}</button>`,
+        ).join('')}
+      </nav>
+      <div id="switch-confirm" class="confirm-bar" hidden>
+        <span class="confirm-msg"></span>
+        <button type="button" id="confirm-keep">Keep editing</button>
+        <button type="button" id="confirm-discard">Discard and switch</button>
       </div>
-      <div id="editor-host"></div>
-    </section>
-    <section class="plate">
-      <div class="caption">
-        <span><span class="token"></span>Diagnostics</span>
-        <span id="diag-counts" aria-live="polite"></span>
-      </div>
-      <div id="diag-list"></div>
-    </section>
-    <p class="statusline" aria-live="polite">
-      <span class="dot"></span><span id="status">Language server starting…</span>
-    </p>
-    <section class="plate reference">
-      <div class="caption">
-        <span><span class="token"></span>Syntax at a glance</span>
-      </div>
+      <section class="editor">
+        <div class="file-bar">
+          <span id="editor-caption">Editor: ${fileName}</span>
+          <span id="status" aria-live="polite">Language server starting…</span>
+        </div>
+        <div id="editor-host"></div>
+      </section>
+      <section class="problems">
+        <div class="caption">
+          <h2>Diagnostics</h2>
+          <span id="diag-counts" aria-live="polite"></span>
+        </div>
+        <div id="diag-list"></div>
+      </section>
+    </main>
+    <section class="reference">
+      <h2>Syntax at a glance</h2>
       <div class="ref-row">
         <code>type nootropic extends substance { … }</code>
         <span class="gloss">Declare a type; subtypes inherit their members</span>
@@ -194,6 +264,15 @@ function buildShell(activeIndex: number, fileName: string): void {
   `;
 }
 
+/** Prints the reference's code in the editor's own inks, with the editor's own grammar. */
+async function colorReference(): Promise<void> {
+  for (const code of document.querySelectorAll<HTMLElement>('.reference code')) {
+    const html = await monaco.editor.colorize(code.textContent ?? '', LANGUAGE_ID, {});
+    // Monaco sets hard spaces and a closing break; the page wraps its own lines.
+    code.innerHTML = html.replace(/&#160;|&nbsp;|\u00a0/g, ' ').replace(/<br\s*\/?>$/, '');
+  }
+}
+
 function severityClass(severity: number): string {
   if (severity <= 1) return 'error';
   if (severity === 2) return 'warning';
@@ -207,17 +286,18 @@ function renderDiagnostics(diags: Diagnostic[], missingImports: string[]): void 
   const errors = diags.filter((d) => d.severity === 1).length;
   const warnings = diags.filter((d) => d.severity === 2).length;
   const rest = diags.length - errors - warnings;
-  const countsText = `${errors} errors, ${warnings} warnings, ${rest} notes`;
+  const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
+  const countsText = `${count(errors, 'error')}, ${count(warnings, 'warning')}, ${count(rest, 'note')}`;
   if (counts.textContent !== countsText) counts.textContent = countsText;
 
   const rows: string[] = [];
   for (const d of diags) {
     const sev = severityClass(d.severity ?? 3);
-    const label = sev === 'error' ? 'Error.' : sev === 'warning' ? 'Warning.' : 'Note.';
+    const label = sev === 'error' ? 'Error' : sev === 'warning' ? 'Warning' : 'Note';
     rows.push(`
       <div class="diag-row">
-        <span class="sev ${sev}"><span class="sr-only">${label}</span></span>
-        <span class="where mono">${d.range.start.line + 1}:${d.range.start.character + 1}</span>
+        <span class="sev ${sev}">${label}</span>
+        <span class="where">${d.range.start.line + 1}:${d.range.start.character + 1}</span>
         <span class="msg">${escapeHtml(String(d.message))}</span>
       </div>
     `);
@@ -225,8 +305,8 @@ function renderDiagnostics(diags: Diagnostic[], missingImports: string[]): void 
   for (const imp of missingImports) {
     rows.push(`
       <div class="diag-row">
-        <span class="sev warning"><span class="sr-only">Warning.</span></span>
-        <span class="where mono">import</span>
+        <span class="sev warning">Warning</span>
+        <span class="where">import</span>
         <span class="msg">Unresolved import: ${escapeHtml(imp)} (relative imports resolve against the browser bundle; use @std/…)</span>
       </div>
     `);
@@ -242,8 +322,8 @@ function renderCrash(message: string): void {
   const list = document.getElementById('diag-list')!;
   list.innerHTML = `
     <div class="diag-row">
-      <span class="sev error"><span class="sr-only">Error.</span></span>
-      <span class="where mono">server</span>
+      <span class="sev error">Error</span>
+      <span class="where">server</span>
       <span class="msg">Analysis failed: ${escapeHtml(message)}</span>
     </div>`;
 }
@@ -350,10 +430,11 @@ async function main(): Promise<void> {
   const model = monaco.editor.createModel(initial.sample.content, LANGUAGE_ID, EDITOR_URI);
   const editor = monaco.editor.create(document.getElementById('editor-host')!, {
     model,
-    theme: editorTheme(),
-    fontFamily: "'IBM Plex Mono', monospace",
-    fontSize: 13,
-    lineHeight: 20,
+    theme: EDITOR_THEME,
+    fontFamily: EDITOR_FONT,
+    fontSize: 14,
+    lineHeight: 22,
+    cursorWidth: 2,
     minimap: { enabled: false },
     scrollBeyondLastLine: false,
     automaticLayout: true,
@@ -363,6 +444,8 @@ async function main(): Promise<void> {
     hideCursorInOverviewRuler: true,
     padding: { top: 14, bottom: 14 },
   });
+
+  void colorReference();
 
   const lang: LanguageServer = createLanguageServer();
   let latest: LangiumDocument | null = null;
