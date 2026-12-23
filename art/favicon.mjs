@@ -1,61 +1,59 @@
 #!/usr/bin/env node
 /**
- * Cuts the site's icons out of the crab sprite (Krebs is German for crab):
- * its first frame, centred on a 32x32 square of night water. Writes
- * public/favicon.svg, public/apple-touch-icon.png and src/app/favicon.ico.
+ * Cuts the site's icons: the poster face's capital E as one piece of white
+ * paper, trimmed with straight scissor cuts and creased once, so the foot turns
+ * up in the site's signal red. Writes public/favicon.svg,
+ * public/apple-touch-icon.png and src/app/favicon.ico.
  * Run it from the repository root: node art/favicon.mjs
+ *
+ * Four units are one pixel of a 16px tab icon. The stem, the inside of the arms
+ * and the crease's inner corner sit on that grid and stay sharp; only the
+ * outer cuts run off it.
  */
 import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
-const SPRITE = "public/pictures/easter-egg/crab-sprite.png";
-const WATER = "#0a2a31";
-const SIZE = 32;
+const SIZE = 64;
+const GROUND = "#000";
+const PAPER = "#f1f1ee";
+const SIGNAL = "#ff4530";
 
-const { data } = await sharp(SPRITE)
-    .extract({ left: 0, top: 0, width: SIZE, height: 40 })
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
+const SHEET = [[4, 5], [60, 4], [57, 16], [24, 16], [24, 24], [53, 23.5], [56, 36], [24, 36], [24, 48], [4, 60]];
+// Runs on under the sheet, so no ground shows through the crease.
+const FOOT = [[4, 60], [14, 48.2], [60, 47.3], [58, 60]];
 
-const cells = [];
-for (let y = 0; y < 40; y++) {
-    for (let x = 0; x < SIZE; x++) {
-        const i = (y * SIZE + x) * 4;
-        if (data[i + 3] > 127) cells.push({ x, y, fill: `#${data.subarray(i, i + 3).toString("hex")}` });
-    }
-}
-const rows = cells.map((cell) => cell.y);
-const lift = Math.round((SIZE - (Math.max(...rows) - Math.min(...rows) + 1)) / 2) - Math.min(...rows);
+const polygon = (points, fill) => `<path fill="${fill}" d="M${points.map((point) => point.join(" ")).join("L")}z"/>`;
 
-// One path per colour, one run per row.
-const paths = new Map();
-for (const { x, y, fill } of cells) {
-    const runs = paths.get(fill) ?? [];
-    const last = runs.at(-1);
-    if (last && last.y === y && last.x + last.w === x) last.w++;
-    else runs.push({ x, y, w: 1 });
-    paths.set(fill, runs);
-}
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE} ${SIZE}" shape-rendering="crispEdges">
-  <rect width="${SIZE}" height="${SIZE}" fill="${WATER}"/>
-${[...paths].map(([fill, runs]) => `  <path fill="${fill}" d="${runs.map((r) => `M${r.x} ${r.y + lift}h${r.w}v1h-${r.w}z`).join("")}"/>`).join("\n")}
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE} ${SIZE}">
+  <path fill="${GROUND}" d="M0 0h${SIZE}v${SIZE}H0z"/>
+  ${polygon(FOOT, SIGNAL)}
+  ${polygon(SHEET, PAPER)}
 </svg>
 `;
 await writeFile("public/favicon.svg", svg);
 
-const small = await sharp(Buffer.from(svg)).resize(SIZE, SIZE, { kernel: "nearest" }).png().toBuffer();
-await sharp(small).resize(160, 160, { kernel: "nearest" }).extend({ top: 10, bottom: 10, left: 10, right: 10, background: WATER }).png().toFile("public/apple-touch-icon.png");
+/** The icon as a PNG of the given width, drawn at that size rather than scaled to it. */
+const png = (width) => sharp(Buffer.from(svg), { density: (72 * width) / SIZE }).resize(width, width).png().toBuffer();
 
-// An .ico may simply wrap a PNG: a 6-byte header, one 16-byte entry, the file.
-const header = Buffer.alloc(22);
+// Home screens round the corners off: 18px of ground on every side keeps the cuts clear of them.
+await sharp(await png(144)).extend({ top: 18, bottom: 18, left: 18, right: 18, background: GROUND }).png().toFile("public/apple-touch-icon.png");
+
+// An .ico may simply wrap PNGs: a 6-byte header, one 16-byte entry per size, the files.
+const sizes = [32, 16];
+const files = await Promise.all(sizes.map(png));
+const header = Buffer.alloc(6 + 16 * sizes.length);
 header.writeUInt16LE(1, 2);
-header.writeUInt16LE(1, 4);
-header.writeUInt8(SIZE, 6);
-header.writeUInt8(SIZE, 7);
-header.writeUInt16LE(1, 10);
-header.writeUInt16LE(32, 12);
-header.writeUInt32LE(small.length, 14);
-header.writeUInt32LE(header.length, 18);
-await writeFile("src/app/favicon.ico", Buffer.concat([header, small]));
-console.log(`favicon.svg ${svg.length} bytes, favicon.ico ${header.length + small.length} bytes`);
+header.writeUInt16LE(sizes.length, 4);
+let offset = header.length;
+for (const [i, file] of files.entries()) {
+    const entry = 6 + 16 * i;
+    header.writeUInt8(sizes[i], entry);
+    header.writeUInt8(sizes[i], entry + 1);
+    header.writeUInt16LE(1, entry + 4);
+    header.writeUInt16LE(32, entry + 6);
+    header.writeUInt32LE(file.length, entry + 8);
+    header.writeUInt32LE(offset, entry + 12);
+    offset += file.length;
+}
+await writeFile("src/app/favicon.ico", Buffer.concat([header, ...files]));
+console.log(`favicon.svg ${svg.length} bytes, favicon.ico ${offset} bytes`);
