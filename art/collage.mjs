@@ -164,7 +164,7 @@ const JOBS = [
     ["metro", "src/app/city/metro.avif", plate({ ...METRO, width: 1800 })],
     ["metro", "src/app/city/metro-small.avif", plate({ ...METRO, width: 1000 })],
     ["metro", "src/app/city/ceiling.avif", plate({ ...METRO, width: 1200, crop: area(0, 0, 2554, 1720) })],
-    ["pier", "src/app/city/pier.webp", photo(area(720, 640, 3947, 1656), 1600)],
+    ["pier", "src/app/city/pier.webp", photo(area(1696, 680, 3936, 1432), 1600)],
     ["towers", "public/pictures/collage/qingdao-dusk.webp", photo(area(690, 1500, 1860, 2415), 1170)],
     ["portrait", "public/pictures/portrait.webp", cut({ print: original, width: 1000, edge: 13, tolerance: 4 })],
     ["hand", "public/pictures/collage/hand.webp", cut({ width: 1300, lo: 0.2, hi: 0.78, clahe: 4, grain: 30 })],

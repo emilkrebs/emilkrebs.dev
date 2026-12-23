@@ -315,7 +315,7 @@
 
 .bay-words {
     display: grid;
-    grid-template-columns: 35.4% 19.2% 24% 1fr;
+    grid-template-columns: 23% 27% 24.6% 1fr;
 }
 
 /* ---------- Work: the page is white paper, and the paper is the sky ---------- */
@@ -444,9 +444,9 @@
     }
 
     .bay {
-        width: 215vw;
+        width: 195vw;
         margin-top: 0;
-        margin-left: calc(-115vw - var(--gutter) - 0.4rem); /* the pavilion at the end of the pier */
+        margin-left: calc(-95vw - var(--gutter) - 0.4rem); /* the pavilion at the end of the pier */
     }
 
     .bay-words {
