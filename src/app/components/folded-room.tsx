@@ -12,7 +12,7 @@ interface FoldedRoomProps {
 const TURN = { x: -4, y: 6.4 };
 
 /**
- * A photograph of Qingdao folded into a room, DESIGN.md > The room. The folds
+ * A photograph of the city folded into a room, DESIGN.md > The room. The folds
  * are CSS (city/room.css), and the markup is a finished room without this
  * script. It fetches the photograph when the room comes near, folds the flat
  * sheet up as the page scrolls into it, and turns the room to the pointer.

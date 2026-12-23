@@ -43,10 +43,10 @@ export function ProjectShell({ route, locale = "en", name, description, image, a
     );
 }
 
-/** Each product's own mark, an SVG that keeps its colours, and the piece of the city it stands in (art/cuts.mjs). */
+/** Each product's own mark, an SVG that keeps its colours, and the piece of the city it stands in (art/cities). */
 const MARKS = {
-    "healthstack": { src: "/pictures/healthstack.svg", cut: "clock-tower" },
-    "med-research": { src: "/pictures/med-research-mcp.svg", cut: "ceiling-lines" },
+    "healthstack": { src: "/pictures/healthstack.svg", cut: "tower" },
+    "med-research": { src: "/pictures/med-research-mcp.svg", cut: "lines" },
 };
 
 interface ProjectHeroProps {

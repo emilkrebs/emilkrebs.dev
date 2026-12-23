@@ -33,7 +33,7 @@ export interface WeChatCopy {
 export interface TelevisionCopy {
     /** The dial's accessible name, before and after what is on. */
     dial: string[];
-    channels: { portrait: string; dusk: string; vailnote: string };
+    channels: { portrait: string; city: string; vailnote: string };
 }
 
 export interface FooterCopy {
@@ -103,7 +103,7 @@ export interface LandingCopy {
     thinking: string;
     television: TelevisionCopy;
     /** Describes the photograph the strengths stand under. */
-    pierAlt: string;
+    waterfrontAlt: string;
     strengthsHeading: string;
     strengths: { title: string; proof: string }[];
     workHeading: string;

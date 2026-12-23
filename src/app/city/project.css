@@ -11,7 +11,7 @@
     overflow-x: clip;
 }
 
-/* One line at every width: --chars is the length of the name. A short name ends before the clock tower. */
+/* One line at every width: --chars is the length of the name. A short name ends before the tower. */
 .project-name {
     position: relative;
     z-index: 1;
@@ -67,7 +67,7 @@
 }
 
 .scene-healthstack .scene-city {
-    aspect-ratio: var(--box-clock-tower);
+    aspect-ratio: var(--box-tower);
 }
 
 .scene-healthstack .scene-mark {
@@ -84,13 +84,18 @@
 .scene-med-research .scene-city {
     width: 80%;
     margin-left: auto;
-    aspect-ratio: var(--box-ceiling);
+    aspect-ratio: var(--box-lines);
 }
 
 .scene-med-research .scene-mark {
     bottom: 0;
     left: 12%;
     width: 50%;
+}
+
+/* The railing runs away to the right: the mark lies on the cobbles beside it. */
+[data-city="kiel"] .scene-med-research .scene-mark {
+    left: 50%;
 }
 
 .doc-heading {

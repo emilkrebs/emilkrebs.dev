@@ -17,8 +17,17 @@ export interface OgImage {
     alt: string;
 }
 
-// JPEG, not WebP: link unfurlers (LinkedIn above all) do not reliably render WebP.
-const DEFAULT_OG_IMAGE = { url: "/og/default.jpg", width: 1200, height: 630 };
+/** The size link previews are made in: the site's own, not a product's plate. */
+export const SHARE_SIZE = { width: 1200, height: 630 };
+
+/**
+ * The first screen of each language's landing page.
+ * JPEG, not WebP: link unfurlers (LinkedIn above all) do not reliably render WebP.
+ */
+const DEFAULT_OG_IMAGE: Record<Locale, string> = {
+    en: "/og/default.jpg",
+    zh: "/og/default-zh.jpg",
+};
 
 export const viewport: Viewport = {
     themeColor: "#000000",
@@ -76,7 +85,7 @@ interface PageMetadataOptions {
 export function pageMetadata({ route, locale = "en", title, description, image }: PageMetadataOptions): Metadata {
     const url = absoluteUrl(routePath(route, locale));
     const fullTitle = title ? `${title} | ${SITE_NAME}` : copy[locale].meta.title;
-    const ogImage = image ?? { ...DEFAULT_OG_IMAGE, alt: copy[locale].meta.title };
+    const ogImage = image ?? { url: DEFAULT_OG_IMAGE[locale], ...SHARE_SIZE, alt: copy[locale].meta.title };
     return {
         ...(title && { title }),
         description,

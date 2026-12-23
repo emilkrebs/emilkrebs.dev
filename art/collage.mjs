@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 /**
  * The photocopier. Turns the photographs in art/source into the site's
- * collage: the city plates (src/app/city, CSS backgrounds) and the scissored
- * cut-outs (public/pictures/collage). Where every photograph comes from, and
- * under which licence, is in art/README.md.
+ * collage: the sheets of each city (src/app/city/<city>, CSS backgrounds), its
+ * channel on the television and the scissored cut-outs
+ * (public/pictures/collage). What a city prints, and how, is in art/cities;
+ * where every photograph comes from, and under which licence, in art/README.md.
  *
  * Run it from the repository root: node art/collage.mjs [name...]
+ * A name is a photograph, like `tv` or `qingdao/pier`.
  */
 import { stat } from "node:fs/promises";
 import sharp from "sharp";
-import { CROPS } from "./photographs.mjs";
+import * as CITIES from "./cities/index.mjs";
 
 const SOURCE = "art/source";
 const PAPER = "#f1f1ee";
@@ -141,33 +143,19 @@ const plate = (options, quality = 40) => async (name, out) => {
 const cut = (options) => async (name, out) =>
     (await scissor(`${SOURCE}/${name}.png`, options)).webp({ quality: 76, alphaQuality: 90 }).toFile(out);
 
-/** A photograph that keeps its colours. sharp drops the camera's data, so no place or phone is published. */
-const photo = (area, width) => async (name, out) =>
-    sharp(`${SOURCE}/${name}.jpg`).autoOrient().extract(area).resize({ width }).linear(1.2).webp({ quality: 76 }).toFile(out);
+/** A photograph that keeps its colours, with its contrast raised (`gain`) and darkened (`offset`). sharp drops the camera's data, so no place or phone is published. */
+const photo = ({ area, width, gain = 1.2, offset = 0 }) => async (name, out) =>
+    sharp(`${SOURCE}/${name}.jpg`).autoOrient().extract(area).resize({ width }).linear(gain, offset).webp({ quality: 76 }).toFile(out);
 
-// The metro stairs, cropped so that the lines meet in the middle, and the dusk on the television: neither is cut by art/cuts.mjs.
-const STAIRS = { left: 604, top: 534, width: 1950, height: 2462 };
-const DUSK = { left: 690, top: 1500, width: 1170, height: 915 };
+/** A city's sheets, and its channel on the television. */
+const cityJobs = ([city, { PRINTS, CHANNEL }]) => [
+    ...Object.entries(PRINTS).map(([file, print]) =>
+        [`${city}/${print.photo}`, `src/app/city/${city}/${file}`, print.colour ? photo(print) : plate(print)]),
+    [`${city}/${CHANNEL.photo}`, `public/pictures/collage/${city}.webp`, photo(CHANNEL)],
+];
 
-// A bright day prints as it is: white buildings, black shade.
-const CITY = { ...CROPS.city, lo: 0.42, hi: 0.85, clahe: 4, grain: 6 };
-const SHORE = { lo: 0.3, hi: 0.8, grain: 6 };
-const METRO = { lo: 0.2, hi: 0.75, clahe: 5, grain: 6 };
-const SKYLINE = { lo: 0.25, hi: 0.72, clahe: 5, grain: 4 };
 const JOBS = [
-    ["city", "src/app/city/city.avif", plate({ ...CITY, width: 1700 })],
-    ["city", "src/app/city/city-small.avif", plate({ ...CITY, width: 1100 })],
-    ["towers", "src/app/city/towers.avif", plate({ ...CROPS.towers, lo: 0.3, hi: 0.52, clahe: 4, grain: 4, width: 975 })],
-    ["shore", "src/app/city/walkway.avif", plate({ ...SHORE, ...CROPS.walkway, width: 1100 })],
-    ["shore", "src/app/city/shore.avif", plate({ ...SHORE, ...CROPS.shore, width: 2000 })],
-    ["shore", "src/app/city/shore-small.avif", plate({ ...SHORE, ...CROPS.shoreSmall, width: 1100 })],
-    ["skyline", "src/app/city/skyline.avif", plate({ ...SKYLINE, ...CROPS.skyline, width: 2000 })],
-    ["skyline", "src/app/city/clock-tower.avif", plate({ ...SKYLINE, ...CROPS.clockTower, width: 1500 })],
-    ["metro", "src/app/city/metro.avif", plate({ ...METRO, area: STAIRS, width: 1800 })],
-    ["metro", "src/app/city/metro-small.avif", plate({ ...METRO, area: STAIRS, width: 1000 })],
-    ["metro", "src/app/city/ceiling.avif", plate({ ...METRO, ...CROPS.ceiling, width: 1200 })],
-    ["pier", "src/app/city/pier.webp", photo(CROPS.pier.area, 1600)],
-    ["towers", "public/pictures/collage/qingdao-dusk.webp", photo(DUSK, 1170)],
+    ...Object.entries(CITIES).flatMap(cityJobs),
     ["portrait", "public/pictures/portrait.webp", cut({ print: original, width: 1000, edge: 13, tolerance: 4 })],
     ["hand", "public/pictures/collage/hand.webp", cut({ width: 1300, lo: 0.2, hi: 0.78, clahe: 4, grain: 30 })],
     ["tv", "public/pictures/collage/television.webp", cut({ width: 1200, tolerance: 4, lo: 0.1, hi: 0.8, clahe: 4, grain: 26, hole: screen })],
@@ -175,7 +163,7 @@ const JOBS = [
 
 const only = process.argv.slice(2);
 const unknown = only.filter((name) => !JOBS.some(([job]) => job === name));
-if (unknown.length) throw new Error(`No photograph called ${unknown.join(", ")}: see JOBS`);
+if (unknown.length) throw new Error(`No photograph called ${unknown.join(", ")}. There are: ${[...new Set(JOBS.map(([name]) => name))].join(", ")}`);
 await Promise.all(JOBS.filter(([name]) => !only.length || only.includes(name)).map(async ([name, out, make]) => {
     const { width, height } = await make(name, out);
     console.log(`${out} ${width}x${height} ${Math.round((await stat(out)).size / 1024)} KB`);

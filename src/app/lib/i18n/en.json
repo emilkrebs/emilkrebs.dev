@@ -29,9 +29,9 @@
     "thinking": "Thinking...",
     "television": {
         "dial": ["Television, showing ", ". Turn the dial."],
-        "channels": { "portrait": "Emil Krebs", "dusk": "Qingdao at dusk", "vailnote": "VailNote" }
+        "channels": { "portrait": "Emil Krebs", "city": "Kiel, seen from the office", "vailnote": "VailNote" }
     },
-    "pierAlt": "Zhanqiao pier in Qingdao at night, one photograph cut into four",
+    "waterfrontAlt": "The harbour in Kiel at night, one photograph cut into four",
     "strengthsHeading": "What I do",
     "strengths": [
         {
@@ -110,7 +110,7 @@
         {
             "id": "this-site",
             "name": "This site",
-            "description": "emilkrebs.dev is a statically exported site with no server or database. The city on its pages is Qingdao, cut from photographs I took there and folded in CSS.",
+            "description": "emilkrebs.dev is a statically exported site with no server or database. The city on its pages is Kiel, where I live, cut from my own photographs and folded in CSS.",
             "linkLabel": "Source on GitHub"
         }
     ],

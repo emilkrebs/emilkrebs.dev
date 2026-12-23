@@ -1,15 +1,5 @@
-/* The landing page (components/landing.tsx): the first screen, the pier under
-   "What I do" and the skyline under Work. The closing room is in room.css. */
-
-:root {
-    --city-print: url("./city.avif");
-}
-
-@media (width < 48rem) {
-    :root {
-        --city-print: url("./city-small.avif");
-    }
-}
+/* The landing page (components/landing.tsx): the first screen, the waterfront under
+   "What I do" and the city under Work. The closing room is in room.css. */
 
 /* ---------- The first screen ---------- */
 
@@ -214,27 +204,76 @@
     }
 }
 
-/* ---------- What I do: one photograph cut into four, each piece standing on its words ---------- */
+/* ---------- How each city's pictures lie in What I do and Work: the rules below only read this ----------
+   Work is a grid. --work-words is its first row, down to where the tall tower begins, and --work-rise the height by
+   which that tower overtops the rest. */
 
-.pier {
-    position: relative;
-    margin-top: clamp(3rem, 6.4vw, 7.6rem); /* clear of the heading */
-    aspect-ratio: var(--box-pier);
+[data-city="kiel"] {
+    --work-words: calc(4rem + 8.6vw); /* the tower climbs in steps, so its roof may begin beside the heading */
+    --work-rise: calc(20vw - 1.5rem);
 }
 
-.pier-2 {
+[data-city="qingdao"] {
+    --work-words: 8rem;
+    --work-rise: calc(22.5vw - 1.5rem);
+}
+
+/* From here on the heading would reach Qingdao's tower, so the tower starts below it. */
+@media (width >= 115rem) {
+    [data-city="qingdao"] {
+        --work-words: 17.5rem;
+    }
+}
+
+/* Here the words begin in the middle of the page: Kiel's tower moves out of their way. */
+@media (48rem <= width < 64rem) {
+    [data-city="kiel"] {
+        --work-rise: calc(24vw - 1.5rem);
+        --town-width: 120vw;
+        --town-left: -20vw;
+    }
+}
+
+/* A phone shows a part of each picture, larger. */
+@media (width < 48rem) {
+    [data-city="kiel"] {
+        --town-width: 220vw;
+        --town-left: -38vw;
+        --water-width: 193vw;
+        --water-left: calc(-43.6vw - var(--gutter)); /* the tower on the water and the houses beside it */
+    }
+
+    [data-city="qingdao"] {
+        --town-width: 220vw;
+        --town-left: -57vw;
+        --water-width: 195vw;
+        --water-left: calc(-95vw - var(--gutter) - 0.4rem); /* the pavilion at the end of the pier */
+    }
+}
+
+/* ---------- What I do: one photograph cut into four, each piece standing on its words ---------- */
+
+.waterfront {
+    position: relative;
+    width: var(--water-width, auto);
+    margin-top: clamp(3rem, 6.4vw, 7.6rem); /* clear of the heading */
+    margin-left: var(--water-left, 0);
+    aspect-ratio: var(--box-water);
+}
+
+.water-2 {
     --at: translateY(-1.2%) rotate(-0.7deg);
 }
 
-.pier-3 {
+.water-3 {
     --at: translateY(0.4%) rotate(0.5deg);
 }
 
-.pier-4 {
+.water-4 {
     --at: translateY(-0.8%) rotate(-0.4deg);
 }
 
-.pier-words {
+.waterfront-words {
     display: grid;
     grid-template-columns: 23% 27% 24.6% 1fr;
 }
@@ -243,18 +282,18 @@
 
 .work-city {
     position: relative;
+    width: var(--town-width, auto);
+    margin-left: var(--town-left, 0);
     aspect-ratio: var(--box-town);
     mix-blend-mode: multiply;
 }
 
-/* The tall tower rises between the heading and the text, the others stay below the text: the second row is
-   the height by which it overtops them, and both the words and the city lie in it. */
+/* The tall tower rises between the heading and the text, the others stay below the text: both the words and
+   the city lie in the second row. */
 @media (width >= 48rem) {
     .work {
-        --words: 8rem; /* the first row: down to where the tower begins */
-
         display: grid;
-        grid-template-rows: minmax(var(--words), auto) calc(22.5vw - 1.5rem) auto;
+        grid-template-rows: minmax(var(--work-words), auto) var(--work-rise) auto;
     }
 
     .work-words {
@@ -266,17 +305,17 @@
     }
 }
 
-/* From here on the heading would reach the tower, so the tower starts below it. */
-@media (width >= 115rem) {
-    .work {
-        --words: 17.5rem;
+/* Below this the narrowest piece is no longer wide enough to read under. */
+@media (width < 84rem) {
+    .waterfront-words {
+        grid-template-columns: 1fr 1fr;
     }
 }
 
-/* Below this the narrowest piece is no longer wide enough to read under. */
-@media (width < 84rem) {
-    .pier-words {
-        grid-template-columns: 1fr 1fr;
+/* On phones and upright tablets the buildings at the right are off the page, so they are not fetched either. */
+@media (width < 48rem), (width < 64rem) and (orientation: portrait) {
+    .city-towers {
+        display: none;
     }
 }
 
@@ -359,18 +398,14 @@
     }
 
     .work-city {
-        width: 220vw;
         margin-top: 1rem;
-        margin-left: -57vw;
     }
 
-    .pier {
-        width: 195vw;
+    .waterfront {
         margin-top: 0;
-        margin-left: calc(-95vw - var(--gutter) - 0.4rem); /* the pavilion at the end of the pier */
     }
 
-    .pier-words {
+    .waterfront-words {
         grid-template-columns: 1fr;
     }
 }
@@ -382,7 +417,7 @@
     .cutup .paper,
     .cutup .television,
     .cutup .reticle,
-    .pier-laid .paper {
+    .waterfront-laid .paper {
         animation: lay 0.36s steps(1, end) var(--wait, 0s) both;
     }
 
@@ -437,31 +472,31 @@
         --wait: 1.98s;
     }
 
-    .pier-waiting .paper {
+    .waterfront-waiting .paper {
         transform: translateY(-300vh);
     }
 
-    .pier-1 {
+    .water-1 {
         --from-x: -40px;
         --from-y: -20px;
         --from-turn: -3deg;
     }
 
-    .pier-2 {
+    .water-2 {
         --wait: 0.18s;
         --from-x: 10px;
         --from-y: -44px;
         --from-turn: 4deg;
     }
 
-    .pier-3 {
+    .water-3 {
         --wait: 0.36s;
         --from-x: 26px;
         --from-y: -26px;
         --from-turn: -3deg;
     }
 
-    .pier-4 {
+    .water-4 {
         --wait: 0.54s;
         --from-x: 48px;
         --from-y: -36px;

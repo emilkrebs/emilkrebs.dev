@@ -39,9 +39,9 @@
     "thinking": "思考中...",
     "television": {
         "dial": ["电视机，正在播放：", "。转动旋钮换台。"],
-        "channels": { "portrait": "Emil Krebs", "dusk": "黄昏的青岛", "vailnote": "VailNote" }
+        "channels": { "portrait": "Emil Krebs", "city": "黄昏的青岛", "vailnote": "VailNote" }
     },
-    "pierAlt": "青岛栈桥夜景，一张照片剪成四块",
+    "waterfrontAlt": "青岛栈桥夜景，一张照片剪成四块",
     "strengthsHeading": "我的专长",
     "strengths": [
         {
