@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc && vite build",
     "build-lang": "node scripts/build-lang-bundle.mjs",
     "curated-bundles": "node scripts/generate-curated-bundles.mjs",
     "sync-dsl": "bash sync-dsl.sh"

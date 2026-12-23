@@ -1,5 +1,5 @@
 /* The site's one dark world (src/app/globals.css), for the app that ships beside it.
-   The page is black and paper white; the three inks in the editor theme (main.ts) are its only colour. */
+   The page is black and paper white; the three inks in the editor theme (theme.ts) are its only colour. */
 
 /* The site's two faces, self-hosted: the playground makes no third-party requests. Licence: fonts/OFL.txt. */
 @font-face {

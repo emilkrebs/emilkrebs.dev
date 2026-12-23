@@ -1,12 +1,14 @@
 import type { LangiumDocument } from 'langium';
 import { EmptyFileSystem, isMultiReference } from 'langium';
 import { URI } from 'vscode-uri';
-import type { CompletionItem, CompletionList, LocationLink, Range } from 'vscode-languageserver';
+import type { CompletionItem, CompletionList, Hover, LocationLink, Range } from 'vscode-languageserver';
 import { createBiohackingServices } from './lang/index.js';
 import { parseBioWithImports, type BioImportParseResult } from './lang/index.js';
 import { SAMPLES } from './samples';
 
-const ENTRY_URI = 'file:///protocol.bio';
+export const LANGUAGE_ID = 'biohacking';
+/** The document in the editor. */
+export const ENTRY_URI = 'file:///protocol.bio';
 
 const SAMPLE_BY_FILE = new Map(SAMPLES.map((s) => [s.file, s.content]));
 
@@ -26,7 +28,7 @@ export interface LanguageServer {
   parse(text: string): Promise<BioImportParseResult>;
   /** Reads the text itself: completions are asked for while the last parsed document is already out of date. */
   completion(text: string, line: number, character: number): Promise<CompletionList | undefined>;
-  hover(doc: LangiumDocument, line: number, character: number): Promise<unknown>;
+  hover(doc: LangiumDocument, line: number, character: number): Promise<Hover | undefined>;
   definition(doc: LangiumDocument, line: number, character: number): Promise<LocationLink[] | undefined>;
   links(doc: LangiumDocument): Promise<LinkInfo[]>;
   document(uri: string): LangiumDocument | undefined;
@@ -89,15 +91,16 @@ export function createLanguageServer(): LanguageServer {
         lines[line] = before.slice(0, -begun.length) + after.slice(closed ? 1 : 0);
       }
       const { entryDocument } = await read(lines.join('\n'), false);
-      const list = (await biohacking.lsp.CompletionProvider.getCompletion(entryDocument, {
+      const list = await biohacking.lsp.CompletionProvider.getCompletion(entryDocument, {
         textDocument: { uri: ENTRY_URI },
         position: { line, character: character - begun.length },
-      })) as CompletionList | undefined;
+      });
       return list && { ...list, items: list.items.map((item) => nameEdit(item, begun, closed)) };
     },
 
     async hover(doc: LangiumDocument, line: number, character: number) {
       return biohacking.lsp.HoverProvider.getHoverContent(doc, {
+        textDocument: { uri: doc.uri.toString() },
         position: { line, character },
       });
     },
