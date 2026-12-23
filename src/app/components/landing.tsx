@@ -4,12 +4,13 @@ import { Analytics } from "./analytics";
 import { CutUp } from "./cut-up";
 import { FoldedRoom } from "./folded-room";
 import { JsonLd } from "./json-ld";
-import { Pier } from "./pier";
 import { ProjectCard } from "./project-card";
 import { RouteLocaleSwitcher } from "./route-locale-switcher";
 import { SmartLink } from "./smart-link";
 import { TagLine } from "./tag";
+import { Waterfront } from "./waterfront";
 import { WeChatLink } from "./wechat-link";
+import { CITY } from "../lib/city";
 import { EMAIL_ADDRESS, GITHUB_URL, LINKEDIN_URL, PLAYGROUND_PATH } from "../lib/constants";
 import { copy, type LandingCopy, type Locale, type ProjectCopy } from "../lib/i18n";
 import { routePath, type RouteKey } from "../lib/routes";
@@ -131,9 +132,9 @@ function Nav({ t, locale }: { t: LandingCopy; locale: Locale }) {
     );
 }
 
-function Hero({ t }: { t: LandingCopy }) {
+function Hero({ t, locale }: { t: LandingCopy; locale: Locale }) {
     return (
-        <CutUp name="Emil Krebs" portraitAlt={t.portraitAlt} thinking={t.thinking} television={t.television}>
+        <CutUp name="Emil Krebs" city={CITY[locale]} portraitAlt={t.portraitAlt} thinking={t.thinking} television={t.television}>
             <p className="cutup-claim">{t.heroTagline}</p>
             <div className="cutup-links">
                 <SmartLink href={GITHUB_URL} className="link">
@@ -172,8 +173,8 @@ function WhatIDo({ t }: { t: LandingCopy }) {
     return (
         <section className="relative overflow-clip pt-28 pb-24 md:pt-36 md:pb-36 px-(--gutter)">
             <h2 className={`${H2} max-md:mb-8 md:absolute md:z-1`}>{t.strengthsHeading}</h2>
-            <Pier label={t.pierAlt} />
-            <ul className="pier-words mt-7 gap-y-9 md:mt-5">
+            <Waterfront label={t.waterfrontAlt} />
+            <ul className="waterfront-words mt-7 gap-y-9 md:mt-5">
                 {t.strengths.map((strength) => (
                     <li key={strength.title} className="md:pr-5">
                         <h3 className="text-2xl leading-tight font-bold lg:text-[clamp(1.2rem,1.66vw,1.75rem)]">{strength.title}</h3>
@@ -326,7 +327,7 @@ export function Landing({ locale }: { locale: Locale }) {
             <Analytics />
             <JsonLd data={profilePageSchema(locale)} />
             <Nav t={t} locale={locale} />
-            <Hero t={t} />
+            <Hero t={t} locale={locale} />
             <WhatIDo t={t} />
             <Work t={t} />
             <Projects t={t} locale={locale} />

@@ -1,8 +1,10 @@
 import "../globals.css";
 import { Footer } from "./footer";
+import { CITY } from "../lib/city";
 import { fontVariables } from "../lib/fonts";
 import { copy, htmlLang, type Locale } from "../lib/i18n";
 import { routePath } from "../lib/routes";
+
 /**
  * Runs before first paint on English pages. It does two things, based only
  * on the browser's current primary language — nothing is stored, so a fresh
@@ -47,6 +49,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         // data-scroll-behavior: lets Next.js suspend globals.css's smooth scrolling during route changes.
         <html
             lang={htmlLang[locale]}
+            data-city={CITY[locale]}
             className={fontVariables}
             data-scroll-behavior="smooth"
             suppressHydrationWarning

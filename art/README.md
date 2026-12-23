@@ -1,14 +1,15 @@
 # Art sources
 
 - `collage.mjs`: the photocopier. Prints the photographs in `art/source` in
-  hard black and white and writes them to `src/app/city` (the sheets, used as
-  CSS backgrounds) and `public/pictures/collage` (the hand, the television
-  and its Qingdao channel). The portrait (`public/pictures/portrait.webp`) is
-  cut the same way but keeps its colours.
-- `cuts.mjs`: the scissors. Every piece of paper as a list of points; writes
+  hard black and white and writes them to `src/app/city/<city>` (the sheets,
+  used as CSS backgrounds) and `public/pictures/collage` (the hand, the
+  television and each city's channel on it). The portrait
+  (`public/pictures/portrait.webp`) is cut the same way but keeps its colours.
+- `cuts.mjs`: the scissors. Writes every piece of paper, a list of points, to
   `src/app/city/cuts.css`.
-- `photographs.mjs`: where each sheet is cropped from its photograph. The two
-  scripts above share it; after changing a crop, run both.
+- `cities`: what the two tools above work on, one file per city: the crops,
+  how each is printed, and the corners of every piece. After changing a crop,
+  run both.
 - `cutout.swift`: lifts a subject off its background with macOS Vision
   (below).
 - `favicon.mjs`: draws the favicon and the touch icon.
@@ -23,14 +24,15 @@ The city is Qingdao in Emil's own photographs, taken with a phone in 2026.
 the time, the place and the device they were taken with. The scripts drop all
 of it, so only the printed results are published, and a build never needs the
 sources. To run `collage.mjs` again, copy the photographs to `art/source`
-under these names and lift the two found ones off their backgrounds:
+under the names below and lift the two found ones off their backgrounds:
 
 ```sh
 swift art/cutout.swift art/source/hand.jpg art/source/hand.png
 swift art/cutout.swift art/source/tv.jpg art/source/tv.png
 ```
 
-`node art/collage.mjs pier towers` prints only those photographs.
+`node art/collage.mjs qingdao/pier qingdao/towers` prints only those
+photographs.
 
 The credits are on the site at `/imprint/#photo-credits`; a new photograph
 needs an entry there and here, and a found one needs a licence that allows
@@ -38,12 +40,12 @@ commercial use and changes.
 
 | File | Photograph | Rights |
 | --- | --- | --- |
-| `city.jpg` | The city under the Laoshan mountains | © Emil Krebs |
-| `metro.jpg` | Stairs into the metro | © Emil Krebs |
-| `towers.jpg` | Towers behind the beach at dusk | © Emil Krebs |
-| `skyline.jpg` | The skyline from the water | © Emil Krebs |
-| `shore.jpg` | The walkway on the shore | © Emil Krebs |
-| `pier.jpg` | Zhanqiao pier at night | © Emil Krebs |
+| `qingdao/city.jpg` | The city under the Laoshan mountains | © Emil Krebs |
+| `qingdao/metro.jpg` | Stairs into the metro | © Emil Krebs |
+| `qingdao/towers.jpg` | Towers behind the beach at dusk | © Emil Krebs |
+| `qingdao/skyline.jpg` | The skyline from the water | © Emil Krebs |
+| `qingdao/shore.jpg` | The walkway on the shore | © Emil Krebs |
+| `qingdao/pier.jpg` | Zhanqiao pier at night | © Emil Krebs |
 | `portrait.png` | Emil, lifted with `cutout.swift`, the chair's armrest removed | © Emil Krebs |
 | `hand.jpg` | [La main de Madame Hugo](https://commons.wikimedia.org/wiki/File:Auguste_Vacquerie_-_La_main_de_Madame_Hugo_-_Google_Art_Project.jpg), Auguste Vacquerie, about 1853 | public domain |
 | `tv.jpg` | [Vintage television](https://www.rawpixel.com/image/5904973/vintage-television-free-public-domain-cc0-photo), rawpixel | CC0 |

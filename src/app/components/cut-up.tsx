@@ -3,16 +3,13 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Television } from "./television";
+import type { City } from "../lib/city";
 import type { TelevisionCopy } from "../lib/i18n";
 
 type Channel = keyof TelevisionCopy["channels"];
 
-/** What the dial turns through after the portrait. */
-const PICTURES: { id: Channel; src: string; width: number; height: number }[] = [
-    { id: "dusk", src: "/pictures/collage/qingdao-dusk.webp", width: 1170, height: 915 },
-    { id: "vailnote", src: "/pictures/vailnote.webp", width: 1600, height: 1000 },
-];
-const CHANNELS: Channel[] = ["portrait", ...PICTURES.map(({ id }) => id)];
+/** What the dial turns through. */
+const CHANNELS: Channel[] = ["portrait", "city", "vailnote"];
 
 /** How far the sheets may shift against each other, in pixels from edge to edge. */
 const REACH = { x: 22, y: 14 };
@@ -21,6 +18,7 @@ const FRAME_MS = 84;
 
 interface CutUpProps {
     name: string;
+    city: City;
     portraitAlt: string;
     thinking: string;
     television: TelevisionCopy;
@@ -34,7 +32,7 @@ interface CutUpProps {
  * CSS (city/landing.css) and the markup is the finished picture without this
  * script, which only turns the dial and shifts the sheets to the pointer.
  */
-export function CutUp({ name, portraitAlt, thinking, television, children }: CutUpProps) {
+export function CutUp({ name, city, portraitAlt, thinking, television, children }: CutUpProps) {
     const rootRef = useRef<HTMLElement>(null);
     const handRef = useRef<HTMLImageElement>(null);
     const [channel, setChannel] = useState<Channel>("portrait");
@@ -94,6 +92,11 @@ export function CutUp({ name, portraitAlt, thinking, television, children }: Cut
         className: `portrait ${channel === "portrait" ? "" : "invisible"}`,
     };
 
+    const pictures: { id: Channel; src: string; width: number; height: number }[] = [
+        { id: "city", src: `/pictures/collage/${city}.webp`, width: 1170, height: 915 },
+        { id: "vailnote", src: "/pictures/vailnote.webp", width: 1600, height: 1000 },
+    ];
+
     return (
         <section ref={rootRef} id="top" className="cutup">
             <div className="cutup-scene" aria-hidden="true">
@@ -133,7 +136,7 @@ export function CutUp({ name, portraitAlt, thinking, television, children }: Cut
                     }
                 >
                     <Image {...portrait} alt={portraitAlt} />
-                    {warm && PICTURES.map(({ id, ...image }) => (
+                    {warm && pictures.map(({ id, ...image }) => (
                         <Image
                             key={id}
                             {...image}

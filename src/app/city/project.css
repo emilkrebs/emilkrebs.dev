@@ -67,7 +67,7 @@
 }
 
 .scene-healthstack .scene-city {
-    aspect-ratio: var(--box-clock-tower);
+    aspect-ratio: var(--box-tower);
 }
 
 .scene-healthstack .scene-mark {
@@ -84,7 +84,7 @@
 .scene-med-research .scene-city {
     width: 80%;
     margin-left: auto;
-    aspect-ratio: var(--box-ceiling);
+    aspect-ratio: var(--box-lines);
 }
 
 .scene-med-research .scene-mark {

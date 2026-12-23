@@ -29,9 +29,9 @@
     "thinking": "Thinking...",
     "television": {
         "dial": ["Television, showing ", ". Turn the dial."],
-        "channels": { "portrait": "Emil Krebs", "dusk": "Qingdao at dusk", "vailnote": "VailNote" }
+        "channels": { "portrait": "Emil Krebs", "city": "Qingdao at dusk", "vailnote": "VailNote" }
     },
-    "pierAlt": "Zhanqiao pier in Qingdao at night, one photograph cut into four",
+    "waterfrontAlt": "Zhanqiao pier in Qingdao at night, one photograph cut into four",
     "strengthsHeading": "What I do",
     "strengths": [
         {

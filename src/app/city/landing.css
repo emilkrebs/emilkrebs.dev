@@ -1,15 +1,5 @@
-/* The landing page (components/landing.tsx): the first screen, the pier under
+/* The landing page (components/landing.tsx): the first screen, the waterfront under
    "What I do" and the skyline under Work. The closing room is in room.css. */
-
-:root {
-    --city-print: url("./city.avif");
-}
-
-@media (width < 48rem) {
-    :root {
-        --city-print: url("./city-small.avif");
-    }
-}
 
 /* ---------- The first screen ---------- */
 
@@ -216,25 +206,25 @@
 
 /* ---------- What I do: one photograph cut into four, each piece standing on its words ---------- */
 
-.pier {
+.waterfront {
     position: relative;
     margin-top: clamp(3rem, 6.4vw, 7.6rem); /* clear of the heading */
-    aspect-ratio: var(--box-pier);
+    aspect-ratio: var(--box-water);
 }
 
-.pier-2 {
+.water-2 {
     --at: translateY(-1.2%) rotate(-0.7deg);
 }
 
-.pier-3 {
+.water-3 {
     --at: translateY(0.4%) rotate(0.5deg);
 }
 
-.pier-4 {
+.water-4 {
     --at: translateY(-0.8%) rotate(-0.4deg);
 }
 
-.pier-words {
+.waterfront-words {
     display: grid;
     grid-template-columns: 23% 27% 24.6% 1fr;
 }
@@ -275,7 +265,7 @@
 
 /* Below this the narrowest piece is no longer wide enough to read under. */
 @media (width < 84rem) {
-    .pier-words {
+    .waterfront-words {
         grid-template-columns: 1fr 1fr;
     }
 }
@@ -364,13 +354,13 @@
         margin-left: -57vw;
     }
 
-    .pier {
+    .waterfront {
         width: 195vw;
         margin-top: 0;
         margin-left: calc(-95vw - var(--gutter) - 0.4rem); /* the pavilion at the end of the pier */
     }
 
-    .pier-words {
+    .waterfront-words {
         grid-template-columns: 1fr;
     }
 }
@@ -382,7 +372,7 @@
     .cutup .paper,
     .cutup .television,
     .cutup .reticle,
-    .pier-laid .paper {
+    .waterfront-laid .paper {
         animation: lay 0.36s steps(1, end) var(--wait, 0s) both;
     }
 
@@ -437,31 +427,31 @@
         --wait: 1.98s;
     }
 
-    .pier-waiting .paper {
+    .waterfront-waiting .paper {
         transform: translateY(-300vh);
     }
 
-    .pier-1 {
+    .water-1 {
         --from-x: -40px;
         --from-y: -20px;
         --from-turn: -3deg;
     }
 
-    .pier-2 {
+    .water-2 {
         --wait: 0.18s;
         --from-x: 10px;
         --from-y: -44px;
         --from-turn: 4deg;
     }
 
-    .pier-3 {
+    .water-3 {
         --wait: 0.36s;
         --from-x: 26px;
         --from-y: -26px;
         --from-turn: -3deg;
     }
 
-    .pier-4 {
+    .water-4 {
         --wait: 0.54s;
         --from-x: 48px;
         --from-y: -36px;

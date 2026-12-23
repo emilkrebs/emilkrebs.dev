@@ -1,11 +1,17 @@
-/* The closing room (components/folded-room.tsx): one photograph of Qingdao
-   creased into five planes. The photograph is a stairway into the metro, and its
-   lines meet behind the back wall. The plates are made by art/collage.mjs; the idea
-   is in DESIGN.md > The room. */
+/* The closing room (components/folded-room.tsx): one photograph of the city
+   creased into five planes. Its lines meet behind the back wall. The prints are
+   made by art/collage.mjs; the idea is in DESIGN.md > The room. */
+
+/* The stairs into the metro: lamps on the ceiling, steel on the walls, steps on the floor. */
+[data-city="qingdao"] {
+    --room-print: url("./qingdao/metro.avif");
+    --room-print-small: url("./qingdao/metro-small.avif");
+    --room-ratio: 1.263; /* height by width */
+}
 
 .room-stage {
-    --metro: url("./metro.avif");
-    --photo: none; /* --metro, once it is fetched */
+    --print: var(--room-print);
+    --photo: none; /* --print, once it is fetched */
     /* The back wall is the only free size. Everything else is folded from it. */
     --wall: min(62vw, 90svh);
     --h: calc(var(--wall) * 0.615);
@@ -13,10 +19,10 @@
     --d: calc(var(--p) * 0.6); /* depth of the four flaps */
     --sw: calc(var(--wall) + 2 * var(--d));
     --sh: calc(var(--h) + 2 * var(--d));
-    /* The photograph lies centred on the sheet: lamps on the ceiling, steel on the walls, stairs on the floor. */
+    /* The photograph lies centred on the sheet. */
     --iw: var(--sw);
     --ix: 0px;
-    --iy: calc((var(--sh) - var(--iw) * 1.263) / 2);
+    --iy: calc((var(--sh) - var(--iw) * var(--room-ratio)) / 2);
     --fold: 1; /* 1 is a room, 0 a flat sheet: written by the scroll position */
     --rx: 0deg; /* written by the pointer */
     --ry: 0deg;
@@ -32,12 +38,12 @@
 
 /* The photograph is fetched when the room is about to come into view. */
 .room-near {
-    --photo: var(--metro);
+    --photo: var(--print);
 }
 
 @media (scripting: none) {
     .room-stage {
-        --photo: var(--metro);
+        --photo: var(--print);
     }
 }
 
@@ -53,7 +59,7 @@
     transform: rotateX(var(--rx)) rotateY(var(--ry));
 }
 
-/* Four flaps of one sheet: each shows its own part of the same photograph, so the steps and lamps run on across the folds. */
+/* Four flaps of one sheet: each shows its own part of the same photograph, so its lines run on across the folds. */
 .flap {
     position: absolute;
     background: var(--color-ground) var(--photo) no-repeat;
@@ -157,7 +163,7 @@
 
 @media (width < 48rem) {
     .room-stage {
-        --metro: url("./metro-small.avif");
+        --print: var(--room-print-small);
         --wall: 86vw;
         --h: 27rem;
         --p: calc(var(--wall) * 1.7);

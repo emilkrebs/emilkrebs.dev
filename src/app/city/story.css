@@ -5,7 +5,7 @@
 
 .story {
     --u: min(1vw, 17px);
-    /* Where the road leaves its picture: the last corner of story-road in art/cuts.mjs, in hundredths of its box. */
+    /* Where the road leaves its picture: the last corner of story-road in art/cities, in hundredths of its box. */
     --strip: calc(18 * var(--u));
     --road-end: calc(76.4 * var(--u));
     --text: calc(33.34 * var(--u));
