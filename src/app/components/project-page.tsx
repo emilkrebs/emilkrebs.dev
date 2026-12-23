@@ -4,7 +4,7 @@ import { ProjectDemo } from "./project-demo";
 import { DocHeading, HeadLink, HeadMeta, JumpRow, PageSection, PROSE, PROSE_MEASURE, ProjectHero, ProjectShell, type HeadExit } from "./project-layout";
 import { parseSkill, parseContents, Readme, SkillBody } from "./readme";
 import { copy, type Locale, type ProjectPageCopy } from "../lib/i18n";
-import type { OgImage } from "../lib/metadata";
+import { SHARE_SIZE, type OgImage } from "../lib/metadata";
 import meta from "../content/med-research-mcp/meta.json";
 
 /**
@@ -71,7 +71,7 @@ const OG_IMAGE: Record<Locale, string> = {
 };
 
 export function projectOgImage(locale: Locale): OgImage {
-    return { url: OG_IMAGE[locale], width: 1200, height: 630, alt: projectLead(locale) };
+    return { url: OG_IMAGE[locale], ...SHARE_SIZE, alt: projectLead(locale) };
 }
 
 /** Upstream byte size of a vendored SKILL.md (the provenance line is ours). */
