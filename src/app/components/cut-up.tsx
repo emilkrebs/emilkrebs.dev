@@ -1,0 +1,154 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Television } from "./television";
+import type { TelevisionCopy } from "../lib/i18n";
+
+/** What the dial turns through after the portrait. */
+const CHANNELS = [
+    { src: "/pictures/collage/fushan-bay.webp", width: 1280, height: 853 },
+    { src: "/pictures/vailnote.webp", width: 1600, height: 1000 },
+];
+
+/** How far the sheets may shift against each other, in pixels from edge to edge. */
+const REACH = { x: 22, y: 14 };
+/** Twelve held frames a second: paper is moved, it does not glide. */
+const FRAME_MS = 84;
+
+interface CutUpProps {
+    name: string;
+    portraitAlt: string;
+    thinking: string;
+    television: TelevisionCopy;
+    /** The claim and the links under the name. */
+    children: ReactNode;
+}
+
+/**
+ * The first screen, DESIGN.md > The cut-up: the city in three sheets, the
+ * television standing on the name, and a hand on its dial. The laying-down is
+ * CSS (city/cutup.css) and the markup is the finished picture without this
+ * script, which only turns the dial and shifts the sheets to the pointer.
+ */
+export function CutUp({ name, portraitAlt, thinking, television, children }: CutUpProps) {
+    const rootRef = useRef<HTMLElement>(null);
+    const handRef = useRef<HTMLImageElement>(null);
+    const [channel, setChannel] = useState(0);
+    // The other channels are fetched once a visitor goes near the dial.
+    const [warm, setWarm] = useState(false);
+
+    useEffect(() => {
+        const root = rootRef.current;
+        if (!root || !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
+        const target = { x: 0, y: 0 };
+        const current = { x: 0, y: 0 };
+        let timer = 0;
+        const step = () => {
+            current.x += (target.x - current.x) * 0.5;
+            current.y += (target.y - current.y) * 0.5;
+            if (Math.abs(target.x - current.x) < 0.3 && Math.abs(target.y - current.y) < 0.3) {
+                Object.assign(current, target);
+                window.clearInterval(timer);
+                timer = 0;
+            }
+            root.style.setProperty("--px", current.x.toFixed(1));
+            root.style.setProperty("--py", current.y.toFixed(1));
+        };
+        const aim = (x: number, y: number) => {
+            target.x = x;
+            target.y = y;
+            timer ||= window.setInterval(step, FRAME_MS);
+        };
+        const onMove = (event: PointerEvent) =>
+            aim((event.clientX / window.innerWidth - 0.5) * REACH.x, (event.clientY / window.innerHeight - 0.5) * REACH.y);
+        const onLeave = () => aim(0, 0);
+        root.addEventListener("pointermove", onMove, { passive: true });
+        root.addEventListener("pointerleave", onLeave);
+        return () => {
+            window.clearInterval(timer);
+            root.removeEventListener("pointermove", onMove);
+            root.removeEventListener("pointerleave", onLeave);
+        };
+    }, []);
+
+    const turnDial = () => {
+        setWarm(true);
+        setChannel((current) => (current + 1) % (CHANNELS.length + 1));
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        handRef.current?.animate(
+            ["-3deg", "2.5deg", "1deg", "0deg"].map((rotate) => ({ rotate, easing: "step-end" })),
+            { duration: 360 },
+        );
+    };
+
+    return (
+        <section ref={rootRef} id="top" className="cutup">
+            <div className="cutup-scene" aria-hidden="true">
+                <div className="cutup-city paper-box">
+                    <div className="paper city-back" />
+                    <div className="paper city-road" />
+                    <div className="paper city-towers" />
+                </div>
+            </div>
+            <div className="cutup-name">
+                <h1 lang="en">{name}</h1>
+                <Television
+                    sizes="(min-width: 48rem) 44vw, 98vw"
+                    preload
+                    over={
+                        <>
+                            {channel === 0 && (
+                                <div className="television-over">
+                                    <div className="reticle">
+                                        <p className="reticle-chip">{thinking}</p>
+                                    </div>
+                                </div>
+                            )}
+                            <button
+                                type="button"
+                                className="television-dial"
+                                aria-label={television.dial.replace("{channel}", television.channels[channel])}
+                                onClick={turnDial}
+                                onPointerEnter={() => setWarm(true)}
+                                onFocus={() => setWarm(true)}
+                            />
+                        </>
+                    }
+                >
+                    <Image
+                        src="/pictures/portrait.webp"
+                        alt={portraitAlt}
+                        width={512}
+                        height={512}
+                        sizes="(min-width: 48rem) 22vw, 48vw"
+                        preload
+                        className={`portrait ${channel === 0 ? "" : "invisible"}`}
+                    />
+                    {warm && CHANNELS.map((image, index) => (
+                        <Image
+                            key={image.src}
+                            {...image}
+                            alt=""
+                            sizes="(min-width: 48rem) 40vw, 90vw"
+                            loading="eager"
+                            className={channel === index + 1 ? "" : "invisible"}
+                        />
+                    ))}
+                </Television>
+                <div className="cutup-hand" aria-hidden="true">
+                    <Image
+                        ref={handRef}
+                        src="/pictures/collage/hand.webp"
+                        alt=""
+                        width={1360}
+                        height={1186}
+                        sizes="(min-width: 48rem) 74vw, 140vw"
+                        preload
+                    />
+                </div>
+            </div>
+            <div className="cutup-foot">{children}</div>
+        </section>
+    );
+}

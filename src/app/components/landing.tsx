@@ -1,16 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Analytics } from "./analytics";
-import { Fjord } from "./fjord";
+import { CutUp } from "./cut-up";
+import { FoldedRoom } from "./folded-room";
 import { JsonLd } from "./json-ld";
 import { ProjectCard } from "./project-card";
 import { RouteLocaleSwitcher } from "./route-locale-switcher";
+import { Skyline } from "./skyline";
 import { SmartLink } from "./smart-link";
 import { TagLine } from "./tag";
 import { WeChatLink } from "./wechat-link";
 import { EMAIL_ADDRESS, GITHUB_URL, LINKEDIN_URL, PLAYGROUND_PATH } from "../lib/constants";
 import { copy, type LandingCopy, type Locale, type ProjectCopy } from "../lib/i18n";
-import { FLAGSHIP_SIZES, PROJECT_SIZES } from "../lib/image-sizes";
+import { FLAGSHIP_SIZES, PROJECT_SIZES, PROJECT_WIDE_SIZES } from "../lib/image-sizes";
 import { routePath, type RouteKey } from "../lib/routes";
 import { profilePageSchema } from "../lib/structured-data";
 
@@ -99,17 +101,19 @@ function mergeProjects(base: ProjectBase[], copies: ProjectCopy[]): Project[] {
     });
 }
 
-const CONTAINER = "mx-auto w-full max-w-[76rem] px-5 md:px-8";
+/** The landing page runs from edge to edge on one margin; city/cutup.css holds the same value as --gutter. */
+const EDGE = "px-4 md:px-6";
+const H2 = "display text-[15vw] leading-[0.8] md:text-[clamp(3.5rem,7.4vw,9rem)]";
 
 function Nav({ t, locale }: { t: LandingCopy; locale: Locale }) {
-    const linkClass = "py-3 text-ink-soft hover:text-ink transition-colors duration-150";
+    const linkClass = "py-2 hover:underline hover:decoration-2 hover:underline-offset-[0.3em]";
     return (
-        <nav aria-label={t.navAria} className="sticky top-0 z-50 bg-sky">
-            <div className={`flex h-16 items-center justify-between ${CONTAINER}`}>
-                <a href="#top" className="display py-2 text-3xl">
+        <nav aria-label={t.navAria} className="nav-sky sticky top-0 z-50">
+            <div className={`flex h-16 items-center gap-3 max-md:justify-between md:gap-11 ${EDGE}`}>
+                <a href="#top" className="py-2 font-bold" lang="en">
                     emil.krebs
                 </a>
-                <div className="flex items-center gap-4 text-base sm:gap-6 md:gap-8">
+                <div className="flex items-center gap-4 max-sm:text-base md:gap-7">
                     <Link href={routePath("story", locale)} className={linkClass}>
                         {t.nav.story}
                     </Link>
@@ -119,8 +123,8 @@ function Nav({ t, locale }: { t: LandingCopy; locale: Locale }) {
                     <a href="#projects" className={linkClass}>
                         {t.nav.projects}
                     </a>
-                    {/* Phones skip it: the hero's Email link and the closing section already cover contact. */}
-                    <a href="#contact" className={`${linkClass} max-sm:hidden`}>
+                    {/* Narrow phones skip it: the first screen's Email button and the closing section already cover contact. */}
+                    <a href="#contact" className={`${linkClass} max-[23rem]:hidden`}>
                         {t.nav.contact}
                     </a>
                     <RouteLocaleSwitcher route="home" locale={locale} />
@@ -130,82 +134,23 @@ function Nav({ t, locale }: { t: LandingCopy; locale: Locale }) {
     );
 }
 
-/** The portrait, a sign standing on the horizon beside the name. Its chip and reticle are identity: DESIGN.md > Portrait. */
-function Portrait({ t }: { t: LandingCopy }) {
-    return (
-        <figure className="portrait relative w-fit shrink-0 pb-3 max-sm:mb-[calc(0.72*5.3125rem)] max-sm:ml-auto max-sm:min-[24rem]:mb-[calc(0.72*6.375rem)]">
-            <div className="relative size-32 overflow-hidden border-[3px] border-ink bg-shoal sm:size-36 lg:size-48">
-                <Image
-                    src="/pictures/portrait.webp"
-                    alt={t.portraitAlt}
-                    width={224}
-                    height={224}
-                    preload
-                    data-fjord-image
-                    className="absolute inset-0 size-full object-cover"
-                />
-                <div className="portrait-light pointer-events-none absolute inset-0" aria-hidden="true" />
-                <div
-                    className="absolute top-[36%] left-1/2 h-1/2 w-[43%] -translate-x-1/2 -translate-y-1/2 border-2 border-reticle/80 transition-colors hover:border-reticle/5"
-                    aria-hidden="true"
-                />
-            </div>
-            <p className="absolute -top-4 -right-3 z-20 border-2 border-reticle/70 bg-sky px-2 text-base leading-7">{t.thinking}</p>
-            {/* The posts it stands on. */}
-            <span className="absolute bottom-0 left-6 h-3 w-1.5 bg-ink" aria-hidden="true" />
-            <span className="absolute right-6 bottom-0 h-3 w-1.5 bg-ink" aria-hidden="true" />
-        </figure>
-    );
-}
-
 function Hero({ t }: { t: LandingCopy }) {
     return (
-        <Fjord className="flex min-h-[max(calc(100svh-4rem),44rem)] flex-col">
-            <div className="fjord-sky" data-fjord-horizon>
-                <div className={`relative flex h-full items-end justify-between max-sm:flex-col max-sm:justify-end ${CONTAINER}`}>
-                    <h1
-                        data-fjord-text
-                        className="display-name text-[5.3125rem] max-sm:absolute max-sm:bottom-0 max-sm:left-5 min-[24rem]:text-[6.375rem] sm:text-[8.5rem] lg:text-[12.75rem] min-[83.75rem]:text-[15.9375rem]"
-                    >
-                        Emil Krebs
-                    </h1>
-                    <Portrait t={t} />
-                </div>
+        <CutUp name="Emil Krebs" portraitAlt={t.portraitAlt} thinking={t.thinking} television={t.television}>
+            <p className="cutup-claim">{t.heroTagline}</p>
+            <div className="cutup-links">
+                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="link">
+                    {t.ctas.github}
+                </a>
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link">
+                    {t.ctas.linkedin}
+                </a>
+                {t.wechat && <WeChatLink copy={t.wechat} className="link cursor-pointer" />}
+                <a href={`mailto:${EMAIL_ADDRESS}`} className="button">
+                    {t.ctas.email}
+                </a>
             </div>
-            <div className={`flex flex-1 flex-col justify-end pt-44 pb-20 md:pt-40 md:pb-24 ${CONTAINER}`}>
-                <div data-fjord-calm className="w-fit">
-                    <p className="max-w-[34ch] text-xl leading-snug md:text-2xl md:leading-snug">{t.heroTagline}</p>
-                    <div className="mt-5 flex flex-wrap items-baseline gap-x-7 gap-y-2 font-bold">
-                        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="squiggle">
-                            {t.ctas.github}
-                        </a>
-                        <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="squiggle">
-                            {t.ctas.linkedin}
-                        </a>
-                        <a href={`mailto:${EMAIL_ADDRESS}`} className="squiggle">
-                            {t.ctas.email}
-                        </a>
-                        {t.wechat && <WeChatLink copy={t.wechat} className="squiggle" />}
-                    </div>
-                </div>
-            </div>
-        </Fjord>
-    );
-}
-
-interface SectionProps {
-    id?: string;
-    heading: string;
-    children: React.ReactNode;
-}
-
-/** A section with its heading in the margin column and its content in the wide one. */
-function Section({ id, heading, children }: SectionProps) {
-    return (
-        <section id={id} className={`grid gap-x-10 gap-y-8 py-16 md:grid-cols-12 md:py-24 ${CONTAINER}`}>
-            <h2 className="display text-5xl md:col-span-4 md:text-6xl">{heading}</h2>
-            <div className="md:col-span-8">{children}</div>
-        </section>
+        </CutUp>
     );
 }
 
@@ -218,7 +163,7 @@ function Proof({ text }: { text: string }) {
     return (
         <>
             {parts[0]}
-            <SmartLink href={parts[2]} className="squiggle">
+            <SmartLink href={parts[2]} className="link">
                 {parts[1]}
             </SmartLink>
             {parts[3]}
@@ -228,50 +173,62 @@ function Proof({ text }: { text: string }) {
 
 function WhatIDo({ t }: { t: LandingCopy }) {
     return (
-        <Section heading={t.strengthsHeading}>
-            <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+        <section className={`relative overflow-clip pt-28 pb-24 md:pt-36 md:pb-36 ${EDGE}`}>
+            <h2 className={`${H2} max-md:mb-8 md:absolute md:z-1`}>{t.strengthsHeading}</h2>
+            <Skyline label={t.skylineAlt} />
+            <ul className="bay-words mt-7 gap-y-9 md:mt-5">
                 {t.strengths.map((strength) => (
-                    <div key={strength.title}>
-                        <h3 className="text-2xl font-bold">{strength.title}</h3>
-                        <p className="mt-2">
+                    <li key={strength.title} className="md:pr-7">
+                        <h3 className="text-2xl leading-tight font-bold lg:text-[clamp(1.2rem,1.66vw,1.75rem)]">{strength.title}</h3>
+                        <p className="mt-2 max-w-[34ch] text-pretty md:text-base">
                             <Proof text={strength.proof} />
                         </p>
-                    </div>
+                    </li>
                 ))}
-            </div>
-        </Section>
+            </ul>
+        </section>
     );
 }
 
 const WORK_TAGS = ["TypeScript", "LSP", "React", "Next.js", "Langium", "Theia", "Node.js"];
 
+/** The white side of the paper: here the page itself is the sky over the old town. */
 function Work({ t }: { t: LandingCopy }) {
     return (
-        <Section id="work" heading={t.workHeading}>
-            <h3>
-                <Image
-                    src="/pictures/typefox-logo.svg"
-                    alt="TypeFox GmbH"
-                    width={11813}
-                    height={2600}
-                    unoptimized
-                    className="typefox-logo"
-                />
-            </h3>
-            <p className="mt-5 max-w-[58ch] text-xl leading-relaxed">{t.workBlurb}</p>
-            <TagLine tags={WORK_TAGS} className="mt-4" />
-        </Section>
+        <section id="work" className="on-paper relative overflow-clip">
+            <div className={`relative z-1 grid gap-x-6 gap-y-10 pt-24 md:grid-cols-12 md:pt-32 ${EDGE}`}>
+                <h2 className={`${H2} md:col-span-6`}>{t.workHeading}</h2>
+                <div className="md:col-span-6 lg:col-span-5 lg:col-start-8 xl:pl-6">
+                    <h3>
+                        <Image
+                            src="/pictures/typefox-logo.svg"
+                            alt="TypeFox GmbH"
+                            width={11813}
+                            height={2600}
+                            unoptimized
+                            className="h-auto w-52 brightness-0"
+                        />
+                    </h3>
+                    <p className="mt-6 max-w-[46ch] text-xl leading-normal text-pretty">{t.workBlurb}</p>
+                    <TagLine tags={WORK_TAGS} className="mt-4" />
+                </div>
+            </div>
+            <div className="work-city paper-box" aria-hidden="true">
+                <div className="paper town" />
+            </div>
+        </section>
     );
 }
 
 interface ProjectEntryProps {
     project: Project;
     locale: Locale;
+    sizes: string;
     flagship?: boolean;
     mirrored?: boolean;
 }
 
-function ProjectEntry({ project, locale, flagship, mirrored }: ProjectEntryProps) {
+function ProjectEntry({ project, locale, sizes, flagship, mirrored }: ProjectEntryProps) {
     const href = project.route ? routePath(project.route, locale) : project.href;
     return (
         <ProjectCard
@@ -292,46 +249,51 @@ function ProjectEntry({ project, locale, flagship, mirrored }: ProjectEntryProps
             }
             variant={flagship ? "flagship" : undefined}
             mirrored={mirrored}
-            sizes={flagship ? FLAGSHIP_SIZES : PROJECT_SIZES}
+            sizes={sizes}
             locale={locale}
         />
     );
 }
 
-/** Where each smaller project hangs in the water: loose pairs, never on one line. */
-const DRIFT = [
-    "md:col-span-5 md:col-start-1",
-    "md:col-span-5 md:col-start-8 md:mt-28",
-    "md:col-span-5 md:col-start-2 md:mt-4",
-    "md:col-span-5 md:col-start-7 md:mt-32",
-    "md:col-span-5 md:col-start-1",
-    "md:col-span-5 md:col-start-8 md:mt-20",
-];
+/** The smaller projects run in pairs, the wider plate changing sides. */
+const WIDE = { column: "md:col-span-7", sizes: PROJECT_WIDE_SIZES };
+const NARROW = { column: "md:col-span-5", sizes: PROJECT_SIZES };
+const PAIRS = [WIDE, NARROW, NARROW, WIDE];
 
 function Projects({ t, locale }: { t: LandingCopy; locale: Locale }) {
     const flagships = mergeProjects(FLAGSHIP_BASE, t.flagships);
     const projects = mergeProjects(PROJECT_BASE, t.projects);
     return (
-        <section id="projects" className={`py-16 md:py-24 ${CONTAINER}`}>
-            <h2 className="display text-5xl md:text-6xl">{t.projectsHeading}</h2>
+        <section id="projects" className={`pt-24 pb-28 md:pt-36 md:pb-40 ${EDGE}`}>
+            <h2 className={H2}>{t.projectsHeading}</h2>
 
-            <div className="mt-10 grid gap-y-16 md:mt-14 md:gap-y-20">
+            <div className="mt-12 grid gap-y-20 md:mt-20 md:gap-y-28">
                 {flagships.map((project, index) => (
-                    <ProjectEntry key={project.id} project={project} locale={locale} flagship mirrored={index % 2 === 1} />
+                    <ProjectEntry
+                        key={project.id}
+                        project={project}
+                        locale={locale}
+                        sizes={FLAGSHIP_SIZES}
+                        flagship
+                        mirrored={index % 2 === 1}
+                    />
                 ))}
             </div>
 
-            <div className="mt-16 grid gap-x-10 gap-y-16 md:mt-28 md:grid-cols-12 md:gap-y-12">
-                {projects.map((project, index) => (
-                    <div key={project.id} className={DRIFT[index % DRIFT.length]}>
-                        <ProjectEntry project={project} locale={locale} />
-                    </div>
-                ))}
+            <div className="mt-20 grid gap-x-6 gap-y-20 md:mt-32 md:grid-cols-12 md:gap-y-24">
+                {projects.map((project, index) => {
+                    const { column, sizes } = PAIRS[index % PAIRS.length];
+                    return (
+                        <div key={project.id} className={column}>
+                            <ProjectEntry project={project} locale={locale} sizes={sizes} />
+                        </div>
+                    );
+                })}
             </div>
 
             {/* The project list continues on /story, back to the beginning. */}
-            <p className="mt-20 text-xl">
-                <Link href={routePath("story", locale)} className="squiggle">
+            <p className="mt-24 text-2xl md:mt-32">
+                <Link href={routePath("story", locale)} className="link">
                     {t.storyLink}
                 </Link>
             </p>
@@ -341,16 +303,19 @@ function Projects({ t, locale }: { t: LandingCopy; locale: Locale }) {
 
 function Contact({ t }: { t: LandingCopy }) {
     return (
-        <section id="contact" className={`pt-16 pb-40 md:pt-24 md:pb-56 ${CONTAINER}`}>
-            <h2 className="display text-5xl md:text-6xl">{t.contact.heading}</h2>
-            <p className="mt-5 max-w-[46ch] text-xl leading-relaxed">{t.contact.lead}</p>
+        <FoldedRoom id="contact">
+            <div>
+                <h2 className="display text-[length:calc(var(--w)*0.15)] leading-[0.8]">{t.contact.heading}</h2>
+                <p className="mt-[calc(var(--w)*0.05)] max-w-[34ch] text-lg leading-snug md:text-2xl md:leading-snug">{t.contact.lead}</p>
+            </div>
             <a
                 href={`mailto:${EMAIL_ADDRESS}`}
-                className="squiggle squiggle-lg display mt-8 inline-block text-[clamp(2.25rem,8.5vw,6rem)]"
+                className="link link-lg display w-fit text-[length:calc(var(--w)*0.071)] leading-[1.2]"
+                lang="en"
             >
                 {EMAIL_ADDRESS}
             </a>
-        </section>
+        </FoldedRoom>
     );
 }
 

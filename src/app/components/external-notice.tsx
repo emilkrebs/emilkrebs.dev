@@ -29,7 +29,7 @@ export function ExternalNotice({ href, title, copy, label }: ExternalNoticeProps
             <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="squiggle squiggle-lead cursor-pointer font-bold"
+                className="link link-lead cursor-pointer font-bold"
             >
                 {label ?? copy.open}
                 <span className="sr-only">: {title}</span>
@@ -47,34 +47,34 @@ export function ExternalNotice({ href, title, copy, label }: ExternalNoticeProps
                         type="button"
                         aria-label={copy.closeNoticeAria}
                         onClick={() => setOpen(false)}
-                        className="absolute inset-0 bg-deep"
+                        className="absolute inset-0 bg-ground/90"
                     />
                     <div
                         ref={dialogRef}
                         tabIndex={-1}
-                        className="relative w-full max-w-lg bg-water border-[3px] border-ink p-8 md:p-10 focus:outline-none"
+                        className="sheet dialog on-paper relative max-h-full w-full max-w-xl overflow-y-auto p-7 focus:outline-none md:p-10"
                     >
                         <div className="flex items-start justify-between gap-4">
                             <h2
                                 id="external-notice-title"
-                                className="text-base text-ink-soft"
+                                className="font-bold"
                             >
                                 {copy.heading}
                             </h2>
                             <button
                                 type="button"
                                 onClick={() => setOpen(false)}
-                                className="squiggle cursor-pointer text-base"
+                                className="link cursor-pointer"
                             >
                                 {copy.close}
                             </button>
                         </div>
 
-                        <h3 className="display mt-3 text-4xl md:text-5xl">
+                        <h3 className="display mt-8 text-[2rem] md:text-[2.625rem]">
                             {copy.prototype[0]}{title}{copy.prototype[1]}
                         </h3>
 
-                        <div className="mt-4 space-y-3 text-base">
+                        <div className="mt-6 space-y-3">
                             <p>
                                 {copy.testing[0]}{title}{copy.testing[1]}
                             </p>
@@ -83,19 +83,19 @@ export function ExternalNotice({ href, title, copy, label }: ExternalNoticeProps
                             </p>
                         </div>
 
-                        <div className="mt-8 flex flex-wrap items-center gap-4">
+                        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                             <a
                                 href={href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="button pixel-corners inline-block text-base"
+                                className="button"
                             >
                                 {copy.accept}
                             </a>
                             <button
                                 type="button"
                                 onClick={() => setOpen(false)}
-                                className="squiggle cursor-pointer text-base"
+                                className="link cursor-pointer"
                             >
                                 {copy.back}
                             </button>

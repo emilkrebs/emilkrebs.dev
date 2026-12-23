@@ -27,7 +27,7 @@ export interface ProjectCardProps {
     linkOverride?: string;
     /** A second link beside the main one. A plain anchor: it may leave the Next app (e.g. /playground/). */
     extraLink?: { href: string; label: string };
-    /** NDA work: a plate of fog, no media, no details. */
+    /** NDA work: a blank plate, no media, no details. */
     confidential?: boolean;
     /** flagship: large plate with the text beside it. compact: square media, smaller type. */
     variant?: "flagship" | "compact";
@@ -64,14 +64,14 @@ export function ProjectCard({
     const link = linkOverride ?? href;
 
     return (
-        <article className={`group ${flagship ? "grid items-end gap-x-10 gap-y-6 md:grid-cols-12" : "flex flex-col gap-5"}`}>
+        <article className={`group ${flagship ? "grid items-end gap-x-6 gap-y-6 md:grid-cols-12" : "flex flex-col gap-5"}`}>
             {(preview || image || placeholder || confidential) && (
                 <div
-                    className={`pixel-corners relative overflow-hidden ${compact ? "aspect-square" : "aspect-16/10"} ${confidential ? "fog" : "bg-shoal"} ${flagship ? `md:col-span-7 ${mirrored ? "md:order-last" : ""}` : ""}`}
+                    className={`relative overflow-hidden ${compact ? "aspect-square" : "aspect-16/10"} ${confidential ? "redacted" : "bg-panel"} ${flagship ? `md:col-span-8 ${mirrored ? "md:order-last" : ""}` : ""}`}
                 >
                     {confidential ? (
                         <div className="absolute inset-0 grid place-items-center p-6">
-                            <p className="bg-water px-3 py-2 text-center text-base">{storyCopy[locale].confidentialNotice}</p>
+                            <p className="bg-ground px-3 py-2 text-center text-base">{storyCopy[locale].confidentialNotice}</p>
                         </div>
                     ) : preview ? (
                         <PreviewConsent
@@ -97,9 +97,9 @@ export function ProjectCard({
                     )}
                 </div>
             )}
-            <div className={flagship ? "md:col-span-5" : ""}>
+            <div className={flagship ? "md:col-span-4" : ""}>
                 <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                    <h3 className={`display ${flagship ? "text-5xl md:text-6xl" : compact ? "text-3xl" : "text-4xl"}`}>{name}</h3>
+                    <h3 className={`display ${flagship ? "text-4xl lg:text-5xl xl:text-[3.5rem]" : compact ? "text-2xl" : "text-[1.75rem] md:text-3xl"}`}>{name}</h3>
                     {status && <StatusLabel>{status}</StatusLabel>}
                 </div>
                 <p className={`mt-3 max-w-[46ch] ${compact ? "text-base" : ""}`}>{description}</p>
@@ -109,7 +109,7 @@ export function ProjectCard({
                         notice ? (
                             <ExternalNotice href={link} title={name} copy={t.externalNotice} label={label} />
                         ) : (
-                            <SmartLink href={link} className="squiggle squiggle-lead font-bold">
+                            <SmartLink href={link} className="link link-lead font-bold">
                                 {label}
                                 <span className="sr-only">: {name}</span>
                             </SmartLink>
@@ -118,7 +118,7 @@ export function ProjectCard({
                         <span className="text-ink-soft">{t.privateLabel}</span>
                     )}
                     {extraLink && (
-                        <a href={extraLink.href} className="squiggle font-bold">
+                        <a href={extraLink.href} className="link font-bold">
                             {extraLink.label}
                             <span className="sr-only">: {name}</span>
                         </a>

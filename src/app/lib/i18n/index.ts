@@ -20,6 +20,7 @@ export type {
     ProjectCopy,
     ProjectPageCopy,
     StoryCopy,
+    TelevisionCopy,
     WeChatCopy,
 } from "./types";
 

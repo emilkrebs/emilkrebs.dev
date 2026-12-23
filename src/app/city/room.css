@@ -1,0 +1,160 @@
+/* The closing room (components/folded-room.tsx): one photograph of Qingdao
+   creased into five planes. The plates are made by art/collage.mjs; the idea
+   is in DESIGN.md > The room. */
+
+.room-stage {
+    --sheet: none;
+    /* The back wall is the only free size. Everything else is folded from it. */
+    --w: min(62vw, 90svh);
+    --h: calc(var(--w) * 0.615);
+    --p: var(--w); /* the eye's distance: nearer squeezes the city more */
+    --d: calc(var(--p) * 0.6); /* depth of the four flaps */
+    --sw: calc(var(--w) + 2 * var(--d));
+    --sh: calc(var(--h) + 2 * var(--d));
+    /* Where the photograph lies on the sheet: towers on the side walls, road and rails on the floor. */
+    --iw: calc(var(--sw) * 1.1);
+    --ix: calc(var(--sw) * -0.05);
+    --iy: 0px;
+    --fold: 1; /* 1 is a room, 0 a flat sheet: written by the scroll position */
+    --rx: 0deg; /* written by the pointer */
+    --ry: 0deg;
+
+    position: relative;
+    overflow: hidden;
+    /* With the nav above it and the footer below, the whole room fits the last screen. */
+    height: calc(100svh - 13.2rem);
+    min-height: 36rem;
+    perspective: var(--p);
+    perspective-origin: 50% 50%;
+}
+
+/* The photograph is fetched when the room is about to come into view. */
+.room-near {
+    --sheet: url("./viaduct.avif");
+}
+
+@media (scripting: none) {
+    .room-stage {
+        --sheet: url("./viaduct.avif");
+    }
+}
+
+.room {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--w);
+    height: var(--h);
+    margin-top: calc(var(--h) / -2);
+    margin-left: calc(var(--w) / -2);
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+}
+
+/* Four flaps of one sheet: each shows its own part of the same photograph, so streets run on across the folds. */
+.flap {
+    position: absolute;
+    background: var(--color-ground) var(--sheet) no-repeat;
+    background-origin: border-box;
+    background-size: var(--iw) auto;
+    background-position: calc(var(--ix) - var(--x)) calc(var(--iy) - var(--y));
+}
+
+.flap-ceiling,
+.flap-floor {
+    --x: 0px;
+
+    left: calc(var(--d) * -1);
+    width: var(--sw);
+    height: var(--d);
+}
+
+.flap-ceiling {
+    --y: 0px;
+
+    bottom: 100%;
+    transform-origin: 50% 100%;
+    transform: rotateX(calc(var(--fold) * -90deg));
+}
+
+.flap-floor {
+    --y: calc(var(--d) + var(--h));
+
+    top: 100%;
+    transform-origin: 50% 0;
+    transform: rotateX(calc(var(--fold) * 90deg));
+}
+
+/* The side walls are cut free along two edges, where the white of the paper shows. */
+.flap-left,
+.flap-right {
+    --y: var(--d);
+
+    top: 0;
+    width: var(--d);
+    height: var(--h);
+    border: solid var(--color-paper);
+    border-width: 4px 0;
+}
+
+.flap-left {
+    --x: 0px;
+
+    right: 100%;
+    transform-origin: 100% 50%;
+    transform: rotateY(calc(var(--fold) * 90deg));
+}
+
+.flap-right {
+    --x: calc(var(--d) + var(--w));
+
+    left: 100%;
+    transform-origin: 0 50%;
+    transform: rotateY(calc(var(--fold) * -90deg));
+}
+
+/* The back wall is the page itself: its words stay at their natural size and sharp. */
+.room-wall {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: calc(var(--w) * 0.045);
+    background: var(--color-ground);
+}
+
+/* Upright tablets, then short desktop windows. */
+@media (width >= 44rem) and (aspect-ratio <= 1) {
+    .room-stage {
+        --w: 80vw;
+        --h: calc(var(--w) * 0.68);
+    }
+}
+
+@media (width >= 44rem) and (height <= 47.5rem) {
+    .room-stage {
+        --h: calc(var(--w) * 0.655);
+    }
+}
+
+@media (width < 44rem) {
+    .room-stage {
+        --w: 86vw;
+        --h: 27rem;
+        --p: calc(var(--w) * 1.7);
+        --iw: calc(var(--sh) * 1.334);
+        --ix: calc(var(--w) * -0.314);
+
+        height: 46rem;
+    }
+
+    .room-near {
+        --sheet: url("./viaduct-small.avif");
+    }
+
+    .room-wall {
+        padding: 1.25rem;
+    }
+}

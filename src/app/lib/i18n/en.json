@@ -27,6 +27,8 @@
     "ctas": { "github": "GitHub", "linkedin": "LinkedIn", "email": "Email" },
     "portraitAlt": "Emil Krebs, Software engineer",
     "thinking": "Thinking...",
+    "television": { "dial": "Television, showing {channel}. Turn the dial.", "channels": ["Emil Krebs", "Qingdao at night", "VailNote"] },
+    "skylineAlt": "Fushan Bay in Qingdao at night, one photograph cut into four",
     "strengthsHeading": "What I do",
     "strengths": [
         {
@@ -105,7 +107,7 @@
         {
             "id": "this-site",
             "name": "This site",
-            "description": "emilkrebs.dev is a statically exported site with no server or database. The fjord on the first screen is drawn live in your browser.",
+            "description": "emilkrebs.dev is a statically exported site with no server or database. The city on its pages is Qingdao, cut from real photographs and folded in CSS.",
             "linkLabel": "Source on GitHub"
         }
     ],
@@ -141,7 +143,7 @@
         "location": "Emil Krebs - Kiel, Germany",
         "copyright": "Emil Krebs. All rights reserved.",
         "resume": "Resume (PDF)",
-        "links": { "story": "Story", "healthstack": "Healthstack", "medResearch": "Med Research MCP", "imprint": "Imprint", "privacy": "Privacy" }
+        "links": { "story": "Story", "healthstack": "Healthstack", "medResearch": "Med Research MCP", "imprint": "Imprint", "privacy": "Privacy", "photos": "Photo credits" }
     },
     "backHeader": {
         "label": "Back to home"

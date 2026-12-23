@@ -37,6 +37,8 @@
     },
     "portraitAlt": "Emil Krebs，软件工程师",
     "thinking": "思考中...",
+    "television": { "dial": "电视机，正在播放：{channel}。转动旋钮换台。", "channels": ["Emil Krebs", "青岛夜景", "VailNote"] },
+    "skylineAlt": "青岛浮山湾夜景，一张照片剪成四块",
     "strengthsHeading": "我的专长",
     "strengths": [
         {
@@ -115,7 +117,7 @@
         {
             "id": "this-site",
             "name": "本站",
-            "description": "emilkrebs.dev 是一个静态导出的网站，无服务器，无数据库。首屏的峡湾由你的浏览器实时绘制。",
+            "description": "emilkrebs.dev 是一个静态导出的网站，无服务器，无数据库。页面上的城市是青岛，由真实照片剪裁，用 CSS 折叠而成。",
             "linkLabel": "在 GitHub 查看源代码"
         }
     ],
@@ -151,7 +153,7 @@
         "location": "Emil Krebs - 基尔，德国",
         "copyright": "Emil Krebs。保留所有权利。",
         "resume": "简历 (PDF)",
-        "links": { "story": "故事", "healthstack": "Healthstack", "medResearch": "Med Research MCP", "imprint": "法律声明", "privacy": "隐私政策" }
+        "links": { "story": "故事", "healthstack": "Healthstack", "medResearch": "Med Research MCP", "imprint": "法律声明", "privacy": "隐私政策", "photos": "图片来源" }
     },
     "backHeader": {
         "label": "返回首页"

@@ -31,11 +31,18 @@ export interface WeChatCopy {
     closeAria: string;
 }
 
+export interface TelevisionCopy {
+    /** The dial's accessible name; `{channel}` is what is on. */
+    dial: string;
+    /** The portrait, the bay, VailNote: the order components/cut-up.tsx shows them in. */
+    channels: string[];
+}
+
 export interface FooterCopy {
     location: string;
     copyright: string;
     resume: string;
-    links: { story: string; healthstack: string; medResearch: string; imprint: string; privacy: string };
+    links: { story: string; healthstack: string; medResearch: string; imprint: string; privacy: string; photos: string };
 }
 
 export interface BackHeaderCopy {
@@ -97,6 +104,9 @@ export interface LandingCopy {
     wechat?: WeChatCopy;
     portraitAlt: string;
     thinking: string;
+    television: TelevisionCopy;
+    /** Describes the photograph the strengths stand under. */
+    skylineAlt: string;
     strengthsHeading: string;
     strengths: { title: string; proof: string }[];
     workHeading: string;

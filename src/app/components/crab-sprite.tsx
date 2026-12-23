@@ -4,13 +4,13 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 
 /**
  * The footer's one gated easter egg: a simple pixel-art crab (Krebs = crab)
- * living on the seabed — a low, wide, symmetric 32x40 sprite with
+ * living on the edge of the footer's paper: a low, wide, symmetric 32x40 sprite with
  * a 1px black outline (black in both schemes), flat red shell and two open side
  * pincers, redrawn from Emil's 8-bit crab references. All eight poses live in
  * one 256x40 sprite sheet shared by both color schemes, so the whole egg costs
  * a single image request and the pose is a background-position offset, not a
  * URL swap. Inert on load; hovering blinks once, a click holds the whole
- * pincers up in a wave, then the arrow keys scuttle it sideways along the sand.
+ * pincers up in a wave, then the arrow keys scuttle it sideways along the edge.
  * Escape or 20s of inactivity settles it back down. Decorative only
  * (aria-hidden, never focusable) and fully static under reduced motion.
  * See DESIGN.md > Motion.
@@ -38,10 +38,10 @@ const BLINK: Partial<Record<number, number>> = {
 };
 const BLINK_MS = 160;
 
-const SCALE = 3; // the scene's pixel size: one crab pixel is one seabed pixel
-const WIDTH = 32 * SCALE; // 96px
-const HEIGHT = 40 * SCALE; // 120px
-const SHEET_WIDTH = 256 * SCALE; // 8 frames of 32px, at 3x
+const SCALE = 2; // whole pixels only; small, because it is a secret
+const WIDTH = 32 * SCALE; // 64px
+const HEIGHT = 40 * SCALE; // 80px
+const SHEET_WIDTH = 256 * SCALE; // 8 frames of 32px, at 2x
 const WAVE_FRAME_MS = 180;
 // wave-2 (set on click) -> wave-1 -> wave-2 held an extra beat -> stand, one
 // step per WAVE_FRAME_MS, so the stand lands at 720ms after two visible raises.
@@ -93,7 +93,7 @@ export function CrabSprite() {
         blinkTimer.current = window.setTimeout(() => setBlink(false), BLINK_MS);
     };
 
-    // Measure the column's content span (the sand it may walk on), clamp x into it and
+    // Measure the column's content span (the edge it may walk along), clamp x into it and
     // place the sprite. One implementation shared by the resize watcher and the
     // walk loop; bounds live in a ref so ticks read fresh values after a resize.
     const measure = useCallback(() => {
@@ -249,7 +249,7 @@ export function CrabSprite() {
             onClick={activate}
             onMouseEnter={onHover}
             onMouseDown={(event) => event.preventDefault()}
-            className="absolute -top-[90px] left-5 z-10 cursor-pointer select-none"
+            className="absolute -top-[60px] left-4 z-10 cursor-pointer select-none"
             style={{
                 width: WIDTH,
                 height: HEIGHT,
