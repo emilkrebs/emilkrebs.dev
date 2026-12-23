@@ -15,11 +15,11 @@ typography:
   display:
     fontFamily: "Special Gothic Expanded One"
     fontWeight: 400
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.04em"
   body:
     fontFamily: "Special Gothic, 400 to 700"
     fontSize: "1.125rem"
-    lineHeight: 1.6
+    lineHeight: 1.5
   code:
     fontFamily: "the system monospace"
     fontSize: "0.85em"
@@ -66,10 +66,10 @@ Rules: sentence case everywhere, no letterspaced capitals, no small label above 
 
 ## The cut-up
 
-`src/app/components/cut-up.tsx`, `television.tsx` and `skyline.tsx`, styled in `src/app/city/cutup.css`.
+`src/app/components/cut-up.tsx`, `television.tsx` and `pier.tsx`. `src/app/city/paper.css` styles the paper, the way it is put down, the television and the sheets; `landing.css` lays the landing page out of them.
 
 - **The photocopier** (`art/collage.mjs`) prints the photographs: greyscale, hard contrast, a little grain. The city is printed the right way round: sunlit walls turn white, shade turns black, and the black page is its sky. So a bright afternoon turns into a night that never happened. That is the surreal part, and it is made from true pictures.
-- **The scissors** (`art/cuts.mjs`) hold every piece as a list of points and write `src/app/city/cuts.css`: a white sheet with a slightly smaller print on it, so every piece has an uneven white edge. Cuts are straight facets, the way scissors cut. To add a piece, add it there and run the script.
+- **The scissors** (`art/cuts.mjs`) hold every piece as a list of points and write `src/app/city/cuts.css`: a white sheet with a slightly smaller print on it, so every piece has an uneven white edge. Cuts are straight facets, the way scissors cut. To add a piece, add it there and run the script. The crops both tools work on are in `art/photographs.mjs`.
 - **Everything lies flat.** No shadows, no torn edges, no tape, no paper texture. Depth is only which sheet is on top.
 - **The first screen:** three sheets, the city under the Laoshan mountains, the walkway on the shore and the towers at dusk, the television standing on the letters of the name, and a hand on its dial. The name runs from margin to margin. The hand is a photograph from about 1853.
 - **The dial is a real button.** It turns the television from Emil to Qingdao at dusk to VailNote and back. It says what is on in its accessible name. The other channels are fetched when a visitor goes near it.
@@ -89,7 +89,7 @@ He is cut out like the hand, with an uneven white paper edge, and printed in bla
 
 ## Layout
 
-Pictures of the city run to the edges of the window; everything that is read, and every product, keeps one generous margin: `--gutter` in `src/app/city/cutup.css`, 7% of the window, never under 1.5rem, and growing on wide windows so the content stays within 100rem. It was 1.5rem at first, and text that close to the edge was hard to read (owner, 2026-12-23): do not shrink it. Every page uses the variable, the playground repeats its value. Twelve columns, everything left aligned; running prose keeps a reading measure.
+Pictures of the city run to the edges of the window; everything that is read, and every product, keeps one generous margin: `--gutter` in `src/app/globals.css`, 7% of the window, never under 1.5rem, and growing on wide windows so the content stays within 100rem. It was 1.5rem at first, and text that close to the edge was hard to read (owner, 2026-12-23): do not shrink it. Every page uses the variable, the playground repeats its value. Twelve columns, everything left aligned; running prose keeps a reading measure.
 
 - **Hero:** the picture, the name, then the claim on the left and the plain links with one button (Email) on the right. Fits the first viewport. No scroll cue.
 - **What I do / Work:** see The cut-up. Four strengths, each naming concrete artifacts, no links except the Eclipse Langium Committer phrase, which links to its public election record (owner decision, 2026-12-15).
@@ -99,7 +99,7 @@ Pictures of the city run to the edges of the window; everything that is read, an
 
 ## Pages
 
-The site is one page plus the subpages it needs; nothing else gets a page without a reason. They are for reading: calm, generous, on the landing page's margin (`src/app/city/pages.css`). One rule for all of them: **what lies on paper is a date or a document, what is told stands on black, and only a product has colour.** Each gets one collage moment, at its head; the legal pages get none.
+The site is one page plus the subpages it needs; nothing else gets a page without a reason. They are for reading: calm, generous, on the landing page's margin (`src/app/city/story.css` and `project.css`, which also has the legal pages). One rule for all of them: **what lies on paper is a date or a document, what is told stands on black, and only a product has colour.** Each gets one collage moment, at its head; the legal pages get none.
 
 - **Imprint / Privacy:** markdown-rendered legal pages. "Back to home" on top, every heading beside its text. No collage, on purpose. The imprint ends with the photo credits.
 - **/story (personal story):** a timeline page: H1, lead, thesis, a two-column contents list, then one era per chapter. The H1 stands on Qingdao's horizon and the path along the shore hangs down the left edge; where its print ends the paper runs on as a blank strip, cut once per era, with the period written on it (it stays in view while the era is read). An era's events lie on a tab of the same strip. On phones the strip is off the page and only its tabs reach in, and the small early projects become a list. Project cards per era (see project-card / confidential-card below), a closing pull quote in plain large type. Compact card grids (3-across square plates) group relic-era projects; full cards carry 16:10 plates. Era placement rule: origin era + status badge ("Active"/"Preview"/"Concept") + the Today roll-call names everything alive. Customer work under NDA renders as confidential-card placeholders — never invented clients, never implied claims. Events render as an event-list (see below) inside the era they happened in, not as their own chapter, so a recurring event (Waterkant, every June since 2022) threads through the eras one edition at a time. The role tag uses conference-badge words and says exactly what happened: "Attendee" / "参会者" for attendance, never dressed up as participation, "Speaker" / "演讲者" only for a talk actually given. Rows carry no photo. An event earns its own detail page only once there is substance to put on it (a talk, a pitch, a concrete outcome).
@@ -109,7 +109,7 @@ The site is one page plus the subpages it needs; nothing else gets a page withou
 
 ## Localization
 
-English is the default and fallback language at `/`. zh-CN variants of the landing page, the story and the med-research-mcp project page live at `/zh/`, `/zh/story/` and `/zh/med-research-mcp/`; all other pages remain English, and links from the Chinese pages to them fall back to the English pages (the footer keeps its English labels for the same reason, but its Story link follows the locale). Chinese text keeps the same type roles and layout; no Latin webfont carries Chinese, so zh renders through system CJK fallbacks (PingFang SC, Hiragino Sans GB, Noto Sans SC / CJK SC, Microsoft YaHei) listed right after the Latin webfont in the font stacks. A zh-scoped block in `globals.css` (`html:lang(zh)`) adjusts two things: line height opens to 1.8 for body and 1.25 for headlines, and body tracking to 0.02em. The palette and the collage are the same in both locales. The poster face has no CJK glyphs, so Chinese headings render bold in the system face; the name stays Latin and stays in the poster face. Status labels are translated per locale ("Preview" / "预览", "Concept" / "概念"), while origins, product names, stack tags, and URLs stay verbatim in both locales. Type scale and spacing are otherwise unchanged for zh.
+English is the default and fallback language at `/`. zh-CN variants of the landing page, the story and the med-research-mcp project page live at `/zh/`, `/zh/story/` and `/zh/med-research-mcp/`; all other pages remain English, and links from the Chinese pages to them fall back to the English pages (the footer keeps its English labels for the same reason, but its Story link follows the locale). Chinese text keeps the same type roles and layout; no Latin webfont carries Chinese, so zh renders through system CJK fallbacks (PingFang SC, Hiragino Sans GB, Noto Sans SC / CJK SC, Microsoft YaHei) listed right after the Latin webfont in the font stacks. A zh-scoped block in `globals.css` (`html:lang(zh)`) opens the line height to 1.75 for body and 1.2 for headlines, and sets headlines at weight 800 without tracking. The palette and the collage are the same in both locales. The poster face has no CJK glyphs, so Chinese headings render bold in the system face; the name stays Latin and stays in the poster face. Status labels are translated per locale ("Preview" / "预览", "Concept" / "概念"), while origins, product names, stack tags, and URLs stay verbatim in both locales. Type scale and spacing are otherwise unchanged for zh.
 
 **Copy storage:** all localized UI copy (nav, hero, strengths, story link, projects, consent and external notices, JSON-LD strings, footer, back header, story chrome) lives in `src/app/lib/i18n/{en,zh}.json` and is loaded through `src/app/lib/i18n`, which re-exports the typed bundles; English remains the reference locale. The story prose itself is one MDX file per locale (`src/app/content/story.mdx`, `story.zh.mdx`); the story components in `src/app/components/story.tsx` are bound per locale (`storyComponents.zh`) and passed to the localized MDX as its `components` prop. Chinese prose keeps each paragraph on one source line (a line break between two CJK characters renders as a stray space), and emphasis is set upright and bold in zh: CJK has no true italic. The design-intent HTML comments that were once embedded in both layouts' markup (THESIS/OWN-WORLD/STORY/...) were removed from the layouts on 2026-08-25 (user decision): this document, not the shipped HTML, is the home of the design intent.
 
@@ -132,7 +132,7 @@ The generated paper, cloud, meander, crackle and stone textures were a proposal 
 - **status-label:** a small red square and a word in ink-soft, beside the name, only for a real state (Preview, Concept, Active). It never pulses.
 - **event-list:** one line per event on the story's timeline: date, name, then place and role in ink-soft. Month precision. No photos, no logos.
 - **placeholder plate:** a blank white sheet, "Screenshot pending" and the plate's name, until a real screenshot is supplied. The frame never lies.
-- **dialog:** the testing notice and the WeChat card share `use-modal.ts`: focus moves in, stays in, Escape closes, focus returns. Each is a cut sheet of white paper.
+- **dialog:** the testing notice and the WeChat card share `dialog.tsx`: focus moves in, stays in, Escape closes, focus returns. Each is a cut sheet of white paper.
 - **crab-sprite:** the easter egg (`src/app/components/crab-sprite.tsx`), because Krebs is German for crab. The only pixel art left on the site, small, at the edge of the footer's paper. Inert until touched: hover blinks, a click waves, then the arrow keys walk it sideways; Escape or 20 idle seconds sit it down. `aria-hidden`, never in the tab order. Under reduced motion a click shows one still frame. Source and sheet contract: `art/README.md`.
 
 ## Motion

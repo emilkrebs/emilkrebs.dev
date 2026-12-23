@@ -7,9 +7,10 @@
   cut the same way but keeps its colours.
 - `cuts.mjs`: the scissors. Every piece of paper as a list of points; writes
   `src/app/city/cuts.css`.
-- `cutout.swift`: lifts a subject off its background with macOS Vision. It
-  made `hand.png`, `tv.png` and `portrait.png` from the photographs, and is needed again only
-  for a new cut-out: `swift art/cutout.swift in.jpg out.png`.
+- `photographs.mjs`: where each sheet is cropped from its photograph. The two
+  scripts above share it; after changing a crop, run both.
+- `cutout.swift`: lifts a subject off its background with macOS Vision
+  (below).
 - `favicon.mjs`: draws the favicon and the touch icon.
 - `crab.aseprite`: the crab, exported by hand (below).
 
@@ -21,10 +22,19 @@ The city is Qingdao in Emil's own photographs, taken with a phone in 2026.
 `art/source` is not in the repository: the originals are his, and they carry
 the time, the place and the device they were taken with. The scripts drop all
 of it, so only the printed results are published, and a build never needs the
-sources. To run `collage.mjs` again, copy the photographs here under these
-names. Their credits are on the site at `/imprint/#photo-credits`; a new
-photograph needs an entry there and here, and a found one needs a licence that
-allows commercial use and changes.
+sources. To run `collage.mjs` again, copy the photographs to `art/source`
+under these names and lift the two found ones off their backgrounds:
+
+```sh
+swift art/cutout.swift art/source/hand.jpg art/source/hand.png
+swift art/cutout.swift art/source/tv.jpg art/source/tv.png
+```
+
+`node art/collage.mjs pier towers` prints only those photographs.
+
+The credits are on the site at `/imprint/#photo-credits`; a new photograph
+needs an entry there and here, and a found one needs a licence that allows
+commercial use and changes.
 
 | File | Photograph | Rights |
 | --- | --- | --- |
