@@ -20,7 +20,7 @@ Most developer portfolios claim broad full-stack competence. This site claims th
 
 ## Operating Context
 
-Static-exported site built with Next.js 16, TypeScript, and Tailwind CSS v4, deployed to GitHub Pages (behind Cloudflare) via GitHub Actions. Content is hand-edited source; no CMS. SimpleAnalytics for traffic. Performance is part of the identity: the site must stay a static export. Client JavaScript is the Next.js/React runtime (about 140 KB gzipped per page) plus the fjord scene (hand-written WebGL, no library, a few KB) and a handful of small client components; nothing beyond that ships without a reason.
+Static-exported site built with Next.js 16, TypeScript, and Tailwind CSS v4, deployed to GitHub Pages (behind Cloudflare) via GitHub Actions. Content is hand-edited source; no CMS. SimpleAnalytics for traffic. Performance is part of the identity: the site must stay a static export. Client JavaScript is the Next.js/React runtime (about 140 KB gzipped per page) plus a handful of small client components (the collage on the first screen and the folded room at the end are CSS, with a few lines of script for the dial and the pointer); nothing beyond that ships without a reason.
 
 ## Capabilities and Constraints
 
@@ -30,16 +30,16 @@ Static-exported site built with Next.js 16, TypeScript, and Tailwind CSS v4, dep
 - Contact surface: email, GitHub, LinkedIn. Social links stay plain and quiet.
 - WatchLock tester call (Android 11+ / WearOS 3+): currently a loud notification; redesign moves it to a sober row in Projects with a plain link to the tester signup.
 - Resume download (PDF) exists today; keep it available, restyle as a plain link.
-- Dark mode follows the system setting (`prefers-color-scheme`): the fjord at night or in morning fog.
+- One dark design for every visitor; there is no light variant (since 2026-12-23).
 
 ## Brand Commitments
 
 - Name: Emil Krebs. Domain: emilkrebs.dev. Home: Kiel, Germany. Employer: TypeFox GmbH (Software engineering, LSP, Langium).
 - Voice: dry, direct, factual, no hype, no emoji, no exclamation marks. Northern-German, engineering-first.
 - The hero identity, binding: the portrait plate keeps its "Thinking..." chip and green face-reticle (see DESIGN.md > Portrait). Owner decision, 2026-10-19: the playful touch stays because it says there is a human behind the page, which matters in the AI era. It replaces the earlier "Cooking:" line of current projects.
-- Visual direction (owner request, 2026-12-23): minimal cyberpunk, dreamcore and nature, mixed, personal and unique. How that is done: DESIGN.md.
+- Visual direction (owner request, 2026-12-23): professional and cyberpunk with an artistic human touch, in the spirit of the surreal album covers of 3025 and POST TRUTH, with Qingdao as the picture. It must not look like a video game or a research portfolio. Qingdao is only the picture: Emil lives in Kiel, and no copy may suggest otherwise. How that is done: DESIGN.md.
 - Anti-references, binding: AI-purple gradients, glassmorphism, pulsing status dots, floating profile picture, tech-icon walls, emoji CTAs, "Hi there!" greetings, three-equal-card rows, generic template hero.
-- Photography, binding: the site shows a real, unretouched photograph of Emil as a sign standing on the hero's horizon. No stock photos, no AI portraits, no decorated avatar styling. Casual-but-professional register (the same as his everyday profile pictures), head-and-shoulders, natural light.
+- Photography, binding: the site shows a real, unretouched photograph of Emil on the television in the hero. No stock photos, no AI portraits, no decorated avatar styling. Casual-but-professional register (the same as his everyday profile pictures), head-and-shoulders, natural light.
 
 ## Evidence on Hand
 
@@ -59,4 +59,4 @@ Static-exported site built with Next.js 16, TypeScript, and Tailwind CSS v4, dep
 ## Accessibility & Inclusion
 
 - Legal: German imprint (Impressum) required.
-- WCAG AA contrast in both schemes; keyboard-navigable; under prefers-reduced-motion the fjord is a still picture.
+- WCAG AA contrast; keyboard-navigable, the television's dial included; under prefers-reduced-motion and without JavaScript the collage is a finished, still picture.
