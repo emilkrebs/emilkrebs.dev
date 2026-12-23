@@ -18,7 +18,7 @@ export default function GlobalNotFound() {
     return (
         <html lang="en" className={fontVariables} data-scroll-behavior="smooth">
             <body>
-                <main id="main" className="grid min-h-svh content-center justify-items-center gap-10 px-4 py-10 md:px-6">
+                <main id="main" className="grid min-h-svh content-center justify-items-center gap-10 px-(--gutter) py-10">
                     <div className="w-[min(100%,88svh)]">
                         <Television sizes="(min-width: 48rem) 60vw, 100vw">
                             <p className="display grid size-full place-items-center text-[clamp(3.5rem,min(16vw,16svh),12rem)]" aria-hidden="true">

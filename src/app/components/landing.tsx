@@ -101,8 +101,8 @@ function mergeProjects(base: ProjectBase[], copies: ProjectCopy[]): Project[] {
     });
 }
 
-/** The landing page runs from edge to edge on one margin; city/cutup.css holds the same value as --gutter. */
-const EDGE = "px-4 md:px-6";
+/** The one margin of every page, set in city/cutup.css. */
+const EDGE = "px-(--gutter)";
 const H2 = "display text-[15vw] leading-[0.8] md:text-[clamp(3.5rem,7.4vw,9rem)]";
 
 function Nav({ t, locale }: { t: LandingCopy; locale: Locale }) {
@@ -178,9 +178,9 @@ function WhatIDo({ t }: { t: LandingCopy }) {
             <Skyline label={t.skylineAlt} />
             <ul className="bay-words mt-7 gap-y-9 md:mt-5">
                 {t.strengths.map((strength) => (
-                    <li key={strength.title} className="md:pr-7">
+                    <li key={strength.title} className="md:pr-5">
                         <h3 className="text-2xl leading-tight font-bold lg:text-[clamp(1.2rem,1.66vw,1.75rem)]">{strength.title}</h3>
-                        <p className="mt-2 max-w-[34ch] text-pretty md:text-base">
+                        <p className="mt-2 max-w-[40ch] text-pretty md:text-base">
                             <Proof text={strength.proof} />
                         </p>
                     </li>

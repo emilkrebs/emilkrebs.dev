@@ -35,13 +35,7 @@
   --orange: #ff8a1f;
   /* A warning, here and in the editor: between the signal and the yellow ink. */
   --amber: #ff9f1c;
-  --margin: 1.25rem;
-}
-
-@media (min-width: 768px) {
-  :root {
-    --margin: 1.5rem;
-  }
+  --margin: max(clamp(1.5rem, 7vw, 7rem), (100vw - 100rem) / 2);
 }
 
 * {
@@ -237,7 +231,7 @@ footer {
 
 .problems {
   min-width: 0;
-  padding: 1rem 0.9rem 1.1rem;
+  padding: 1.25rem 1.25rem 1.4rem;
   background: var(--panel);
 }
 

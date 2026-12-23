@@ -18,7 +18,7 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
     ];
     return (
         <footer className="on-paper mt-auto w-full">
-            <div className="relative px-4 pt-12 pb-10 md:px-6">
+            <div className="relative px-(--gutter) pt-12 pb-10">
                 <CrabSprite />
                 <div className="flex flex-col justify-between gap-8 text-base md:flex-row">
                     <div>

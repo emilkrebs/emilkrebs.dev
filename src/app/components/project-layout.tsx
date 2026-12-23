@@ -178,7 +178,7 @@ export const DOC_HEADING = "display doc-heading";
 /** A section on the site's full measure: margin to margin. */
 export function PageSection({ id, className = "", children }: PageSectionProps) {
     return (
-        <section id={id} className={`px-4 md:px-6 ${className}`}>
+        <section id={id} className={`px-(--gutter) ${className}`}>
             {children}
         </section>
     );

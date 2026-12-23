@@ -249,7 +249,7 @@ export function CrabSprite() {
             onClick={activate}
             onMouseEnter={onHover}
             onMouseDown={(event) => event.preventDefault()}
-            className="absolute -top-[60px] left-4 z-10 cursor-pointer select-none"
+            className="absolute -top-[60px] left-(--gutter) z-10 cursor-pointer select-none"
             style={{
                 width: WIDTH,
                 height: HEIGHT,

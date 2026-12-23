@@ -121,7 +121,7 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: calc(var(--w) * 0.045);
+    padding: calc(var(--w) * 0.06);
     background: var(--color-ground);
 }
 
@@ -155,6 +155,6 @@
     }
 
     .room-wall {
-        padding: 1.25rem;
+        padding: 1.5rem;
     }
 }

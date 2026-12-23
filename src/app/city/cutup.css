@@ -7,13 +7,13 @@
     --neon: url("./neon.webp");
     --oldtown: url("./oldtown.avif");
     --depot: url("./depot.avif");
-    --gutter: 1.5rem;
+    /* The one margin of every page. On wide windows it grows, so the content never gets wider than 100rem. */
+    --gutter: max(clamp(1.5rem, 7vw, 7rem), (100vw - 100rem) / 2);
 }
 
 @media (width < 48rem) {
     :root {
         --viaduct: url("./viaduct-small.avif");
-        --gutter: 1rem;
     }
 }
 
@@ -295,11 +295,14 @@
     mix-blend-mode: multiply;
 }
 
-@media (width < 64rem) {
+/* Below this the narrowest piece is no longer wide enough to read under. */
+@media (width < 84rem) {
     .bay-words {
         grid-template-columns: 1fr 1fr;
     }
+}
 
+@media (width < 64rem) {
     /* Here the text stands right above the clock tower. */
     .work-city {
         margin-top: 1.5rem;
