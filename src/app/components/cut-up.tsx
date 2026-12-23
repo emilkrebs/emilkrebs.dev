@@ -82,6 +82,15 @@ export function CutUp({ name, portraitAlt, thinking, television, children }: Cut
         );
     };
 
+    const portrait = {
+        src: "/pictures/portrait.webp",
+        width: 1078,
+        height: 1366,
+        sizes: "(min-width: 64rem) 22vw, (min-width: 48rem) 34vw, 52vw",
+        preload: true,
+        className: `portrait ${channel === 0 ? "" : "invisible"}`,
+    };
+
     return (
         <section ref={rootRef} id="top" className="cutup">
             <div className="cutup-scene" aria-hidden="true">
@@ -98,6 +107,10 @@ export function CutUp({ name, portraitAlt, thinking, television, children }: Cut
                     preload
                     over={
                         <>
+                            {/* The same cut-out again, in front of the set: the part of him that leans out of it. */}
+                            <div className="television-over">
+                                <Image {...portrait} alt="" />
+                            </div>
                             {channel === 0 && (
                                 <div className="television-over">
                                     <div className="reticle">
@@ -116,15 +129,7 @@ export function CutUp({ name, portraitAlt, thinking, television, children }: Cut
                         </>
                     }
                 >
-                    <Image
-                        src="/pictures/portrait.webp"
-                        alt={portraitAlt}
-                        width={512}
-                        height={512}
-                        sizes="(min-width: 48rem) 22vw, 48vw"
-                        preload
-                        className={`portrait ${channel === 0 ? "" : "invisible"}`}
-                    />
+                    <Image {...portrait} alt={portraitAlt} />
                     {warm && CHANNELS.map((image, index) => (
                         <Image
                             key={image.src}

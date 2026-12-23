@@ -164,18 +164,44 @@
     cursor: pointer;
 }
 
-/* The portrait's chip and reticle are identity: DESIGN.md > Portrait. */
-.television-screen .portrait {
-    top: -4%;
-    height: 108%;
+/* The portrait's chip and reticle are identity: DESIGN.md > Portrait. The
+   cut-out is there twice, exactly on top of itself: whole behind the glass,
+   and his head again in front of the set, so he leans out of it with his arm on
+   its lower edge. */
+.television .portrait {
+    position: absolute;
+    top: -36%;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    height: 152%;
+    translate: -50% 0;
+}
+
+.television-over .portrait {
+    clip-path: inset(0 0 70%);
+}
+
+/* Printed like the city, and in colour under the pointer or with the dial in
+   focus. Without a pointer to ask with, he is in colour from the start. */
+@media (hover: hover) {
+    .television .portrait {
+        filter: grayscale(1) brightness(1.05) contrast(1.45);
+        transition: filter 0.25s steps(3, end);
+    }
+
+    .television:hover .portrait,
+    .television:has(.television-dial:focus-visible) .portrait {
+        filter: none;
+    }
 }
 
 .reticle {
     position: absolute;
-    top: 9%;
-    left: 34%;
-    width: 31%;
-    height: 43%;
+    top: -35%;
+    left: 37.5%;
+    width: 33.5%;
+    height: 54%;
     border: 3px solid var(--color-reticle);
 }
 
@@ -183,10 +209,10 @@
     position: absolute;
     top: -3px;
     left: 100%;
-    padding: 6px 9px 8px;
+    padding: 0.375em 0.5625em 0.5em;
     background: var(--color-reticle);
     color: #04130a;
-    font-size: 1rem;
+    font-size: clamp(0.8125rem, calc(var(--tv) * 0.032), 1rem); /* small sets: clear of the hand */
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
@@ -435,7 +461,7 @@
 @media (prefers-reduced-motion: no-preference) {
     .cutup .paper,
     .cutup .television,
-    .cutup .television-screen .portrait,
+    .cutup .portrait,
     .cutup .reticle,
     .cutup .reticle-chip,
     .bay-laid .paper {
@@ -473,7 +499,7 @@
     }
 
     /* The set switches on once the hand has found the dial. */
-    .cutup .television-screen .portrait {
+    .cutup .portrait {
         --wait: 1.62s;
         --from-x: 0px;
         --from-y: 0px;

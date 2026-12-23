@@ -88,10 +88,17 @@ function facets(points, tolerance) {
     return [...facets(points.slice(0, index + 1), tolerance).slice(0, -1), ...facets(points.slice(index), tolerance)];
 }
 
+/** A photograph as it is, for the one cut-out that keeps its colours. */
+async function original(file, { width }) {
+    const image = sharp(file).autoOrient().resize({ width });
+    const { data, info } = await image.clone().removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    return { data, alpha: await image.extractChannel(3).raw().toBuffer(), w: info.width, h: info.height };
+}
+
 /** A subject lifted off its background (art/cutout.swift), photocopied, then cut out of white paper. */
-async function scissor(file, { edge = 10, tolerance = 5, hole, ...toner }) {
+async function scissor(file, { edge = 10, tolerance = 5, hole, print: develop = photocopy, ...toner }) {
     const pad = edge * 3;
-    const copy = await photocopy(file, toner);
+    const copy = await develop(file, toner);
     const w = copy.w + pad * 2;
     const h = copy.h + pad * 2;
     const grown = await sharp(copy.alpha, { raw: { width: copy.w, height: copy.h, channels: 1 } })
@@ -105,8 +112,9 @@ async function scissor(file, { edge = 10, tolerance = 5, hole, ...toner }) {
     const cuts = [...facets(points.slice(0, half), tolerance), ...facets(points.slice(half), tolerance)];
     const svg = (body) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${body}</svg>`);
     const print = Buffer.alloc(copy.w * copy.h * 4);
-    for (let i = 0; i < copy.data.length; i++) {
-        print.fill(copy.data[i], i * 4, i * 4 + 3);
+    const inks = copy.data.length / copy.alpha.length; // one, or three in colour
+    for (let i = 0; i < copy.alpha.length; i++) {
+        for (let c = 0; c < 3; c++) print[i * 4 + c] = copy.data[i * inks + (c % inks)];
         print[i * 4 + 3] = copy.alpha[i];
     }
     const layers = [{ input: print, raw: { width: copy.w, height: copy.h, channels: 4 }, left: pad, top: pad }];
@@ -158,6 +166,7 @@ const JOBS = [
     ["metro", "src/app/city/ceiling.avif", plate({ ...METRO, width: 1200, crop: area(0, 0, 2554, 1720) })],
     ["pier", "src/app/city/pier.webp", photo(area(720, 640, 3947, 1656), 1600)],
     ["towers", "public/pictures/collage/qingdao-dusk.webp", photo(area(690, 1500, 1860, 2415), 1170)],
+    ["portrait", "public/pictures/portrait.webp", cut({ print: original, width: 1000, edge: 13, tolerance: 4 })],
     ["hand", "public/pictures/collage/hand.webp", cut({ width: 1300, lo: 0.2, hi: 0.78, clahe: 4, grain: 30 })],
     ["tv", "public/pictures/collage/television.webp", cut({ width: 1200, tolerance: 4, lo: 0.1, hi: 0.8, clahe: 4, grain: 26, hole: screen })],
 ];
