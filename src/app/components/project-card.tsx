@@ -3,7 +3,7 @@ import { ExternalNotice } from "./external-notice";
 import { SmartLink } from "./smart-link";
 import { StatusLabel, TagLine } from "./tag";
 import { Watched } from "./watched";
-import { copy, storyCopy, type Locale } from "../lib/i18n";
+import { copy, type Locale } from "../lib/i18n";
 
 /** The looks a card can have. Each owns its sizes, so no page restyles a card from outside. */
 const VARIANTS = {
@@ -38,14 +38,6 @@ const VARIANTS = {
         title: "text-[clamp(1rem,4.9vw,1.5rem)]/[calc(4/3)] md:text-[clamp(1.125rem,1.8vw,1.5rem)]/[calc(4/3)]",
         description: "text-base",
     },
-    /** NDA work: a blank plate, flatter on phones, no media and no details. */
-    confidential: {
-        card: "flex flex-col gap-5",
-        plate: "aspect-[5/2] md:aspect-square",
-        words: "",
-        title: "text-2xl md:text-[clamp(1.125rem,1.8vw,1.5rem)]/[calc(4/3)]",
-        description: "text-base",
-    },
 };
 
 export interface ProjectCardProps {
@@ -59,6 +51,8 @@ export interface ProjectCardProps {
     notice?: boolean;
     status?: string;
     image?: string;
+    /** What the image shows, where it is not a screenshot. */
+    imageAlt?: string;
     /** Eyes lie on the image until a visitor points at the card. */
     watched?: boolean;
     /** Names the link's destination; falls back to the generic "Open". */
@@ -82,6 +76,7 @@ export function ProjectCard({
     notice,
     status,
     image,
+    imageAlt,
     watched,
     linkLabel,
     extraLink,
@@ -91,7 +86,6 @@ export function ProjectCard({
 }: ProjectCardProps) {
     const t = copy[locale];
     const look = VARIANTS[variant];
-    const confidential = variant === "confidential";
     const label = linkLabel ?? t.open;
     const picture = image && {
         src: image,
@@ -103,21 +97,13 @@ export function ProjectCard({
 
     return (
         <article className={`group ${look.card}`}>
-            {(image || confidential) && (
+            {picture && (
                 <div className={`relative overflow-hidden bg-panel ${look.plate} ${mirrored ? "md:order-last" : ""} ${watched ? "watched" : ""}`}>
-                    {confidential ? (
-                        <div className="absolute inset-0 grid place-items-center p-6">
-                            <p className="bg-ground px-3 py-2 text-center text-base">{storyCopy[locale].confidentialNotice}</p>
-                        </div>
-                    ) : picture && (
-                        <>
-                            <Image {...picture} alt={`${name}${t.screenshotAltSuffix}`} />
-                            {watched && (
-                                <Watched>
-                                    <Image {...picture} alt="" />
-                                </Watched>
-                            )}
-                        </>
+                    <Image {...picture} alt={imageAlt ?? `${name}${t.screenshotAltSuffix}`} />
+                    {watched && (
+                        <Watched>
+                            <Image {...picture} alt="" />
+                        </Watched>
                     )}
                 </div>
             )}

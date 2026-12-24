@@ -46,7 +46,6 @@ export interface StoryCopy {
     title: string;
     description: string;
     contents: string;
-    confidentialNotice: string;
     events: string;
     waterkant: { place: string; role: string };
 }

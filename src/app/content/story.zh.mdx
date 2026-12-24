@@ -213,7 +213,7 @@ Emil Krebs（爱米尔）是德国基尔 TypeFox 的软件工程师。
             />
         </EventList>
 
-        我目前在做的产品是 [Prami](https://prami.app)、[Healthstack](/healthstack/) 和 [VailNote](https://vailnote.com)。
+        我在 TypeFox 的客户项目受保密协议约束，因此不在此展示。我目前在做的产品是 [Prami](https://prami.app)、[Healthstack](/healthstack/) 和 [VailNote](https://vailnote.com)。
 
         <ShowcaseGrid>
             <Showcase
@@ -235,17 +235,16 @@ Emil Krebs（爱米尔）是德国基尔 TypeFox 的软件工程师。
             />
         </ShowcaseGrid>
 
-        {/* Customer projects under NDA are shown as confidential placeholders. */}
         <ShowcaseGrid compact>
-            {[0, 1, 2].map((el) => (
-                <Showcase
-                    key={el}
-                    name="客户项目"
-                    description="受保密协议约束的项目，不在此展示。"
-                    confidential
-                    tags="NDA"
-                />
-            ))}
+            <Showcase
+                name="Air Monitor"
+                description="我用树莓派自制的室内空气监测仪，在小屏幕和实时网页面板上显示二氧化碳浓度、温度和湿度。"
+                href="https://github.com/emilkrebs/air-monitor-pi"
+                tags="Rust, Raspberry Pi, Preact"
+                image="/pictures/air-monitor.webp"
+                imageAlt="Air Monitor：沿盒子小窗的毛边剪下的小屏幕，亮着，显示二氧化碳 528 ppm、18.6 °C、湿度 56.8 %"
+                compact
+            />
         </ShowcaseGrid>
     </Era>
 </Timeline>

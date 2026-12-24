@@ -247,7 +247,7 @@ I always wanted to invent something new, solve problems and build cool stuff. Ma
             />
         </EventList>
 
-        The products I am building today are [Prami](https://prami.app), [Healthstack](/healthstack/), and [VailNote](https://vailnote.com).
+        My client work at TypeFox is under NDA, so it isn't shown here. The products I am building today are [Prami](https://prami.app), [Healthstack](/healthstack/), and [VailNote](https://vailnote.com).
 
         <ShowcaseGrid>
             <Showcase
@@ -269,17 +269,16 @@ I always wanted to invent something new, solve problems and build cool stuff. Ma
             />
         </ShowcaseGrid>
 
-        {/* Customer projects under NDA are shown as confidential placeholders. */}
         <ShowcaseGrid compact>
-            {[0, 1, 2].map((el) => (
-                <Showcase
-                    key={el}
-                    name="Customer Project"
-                    description="Confidential projects under NDA, not shown here."
-                    confidential
-                    tags="Under NDA"
-                />
-            ))}
+            <Showcase
+                name="Air Monitor"
+                description="A room air monitor I built on a Raspberry Pi. It shows CO2, temperature and humidity on a small display and a live dashboard."
+                href="https://github.com/emilkrebs/air-monitor-pi"
+                tags="Rust, Raspberry Pi, Preact"
+                image="/pictures/air-monitor.webp"
+                imageAlt="Air Monitor: its small lit display, cut out along the ragged window of its box, showing 528 ppm CO2, 18.6 °C and 56.8 % humidity"
+                compact
+            />
         </ShowcaseGrid>
     </Era>
 </Timeline>
