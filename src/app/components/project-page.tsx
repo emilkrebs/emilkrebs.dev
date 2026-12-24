@@ -5,7 +5,6 @@ import { DocHeading, HeadLink, HeadMeta, JumpRow, PageSection, PROSE, PROSE_MEAS
 import { parseSkill, parseContents, Readme, SkillBody } from "./readme";
 import { copy, type Locale, type ProjectPageCopy } from "../lib/i18n";
 import { SHARE_SIZE, type OgImage } from "../lib/metadata";
-import meta from "../content/med-research-mcp/meta.json";
 
 /**
  * The record page for med-research-mcp, shared by both locales. Everything
@@ -49,6 +48,9 @@ const INSTALL_ANCHOR: Record<Locale, string> = {
     zh: "安装",
 };
 
+const meta: { version: string; license: string; sha: string } = JSON.parse(
+    readFileSync(join(CONTENT_DIR, "meta.json"), "utf8"),
+);
 const readme: Record<Locale, string> = {
     en: readFileSync(join(CONTENT_DIR, "readme.en.md"), "utf8"),
     zh: readFileSync(join(CONTENT_DIR, "readme.zh.md"), "utf8"),
