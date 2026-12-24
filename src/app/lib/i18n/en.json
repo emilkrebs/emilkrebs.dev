@@ -149,7 +149,6 @@
         "title": "My Story",
         "description": "The personal journey, background, and software engineering philosophy of Emil Krebs.",
         "contents": "Contents",
-        "confidentialNotice": "Details hidden due to active NDA restrictions.",
         "photoPending": "Photo pending",
         "events": "Events",
         "waterkant": { "place": "Kiel", "role": "Attendee" }

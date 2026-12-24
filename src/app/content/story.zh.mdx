@@ -213,7 +213,7 @@ Emil Krebs（爱米尔）是德国基尔 TypeFox 的软件工程师。
             />
         </EventList>
 
-        我目前在做的产品是 [Prami](https://prami.app)、[Healthstack](/healthstack/) 和 [VailNote](https://vailnote.com)。
+        我在 TypeFox 的客户项目受保密协议约束，因此不在此展示。我目前在做的产品是 [Prami](https://prami.app)、[Healthstack](/healthstack/) 和 [VailNote](https://vailnote.com)。
 
         <ShowcaseGrid>
             <Showcase
@@ -244,19 +244,6 @@ Emil Krebs（爱米尔）是德国基尔 TypeFox 的软件工程师。
                 photoPending
                 compact
             />
-        </ShowcaseGrid>
-
-        {/* Customer projects under NDA are shown as confidential placeholders. */}
-        <ShowcaseGrid compact>
-            {[0, 1, 2].map((el) => (
-                <Showcase
-                    key={el}
-                    name="客户项目"
-                    description="受保密协议约束的项目，不在此展示。"
-                    confidential
-                    tags="NDA"
-                />
-            ))}
         </ShowcaseGrid>
     </Era>
 </Timeline>

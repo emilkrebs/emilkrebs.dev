@@ -96,19 +96,17 @@ interface ShowcaseProps {
     photoPending?: boolean;
     /** One of the small early projects. */
     compact?: boolean;
-    /** Work under NDA. */
-    confidential?: boolean;
     locale?: Locale;
 }
 
 /** ProjectCard as written in MDX. */
-function Showcase({ tags, route, href, compact, confidential, locale = "en", ...card }: ShowcaseProps) {
+function Showcase({ tags, route, href, compact, locale = "en", ...card }: ShowcaseProps) {
     return (
         <ProjectCard
             {...card}
             tags={tags ? tags.split(",").map((tag) => tag.trim()) : []}
             href={route ? routePath(route, locale) : href}
-            variant={confidential ? "confidential" : compact ? "compact" : "story"}
+            variant={compact ? "compact" : "story"}
             sizes={compact ? COMPACT_CARD_SIZES : CARD_SIZES}
             locale={locale}
         />

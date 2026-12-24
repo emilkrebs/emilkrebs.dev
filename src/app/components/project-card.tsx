@@ -38,14 +38,6 @@ const VARIANTS = {
         title: "text-[clamp(1rem,4.9vw,1.5rem)]/[calc(4/3)] md:text-[clamp(1.125rem,1.8vw,1.5rem)]/[calc(4/3)]",
         description: "text-base",
     },
-    /** NDA work: a blank plate, flatter on phones, no media and no details. */
-    confidential: {
-        card: "flex flex-col gap-5",
-        plate: "aspect-[5/2] md:aspect-square",
-        words: "",
-        title: "text-2xl md:text-[clamp(1.125rem,1.8vw,1.5rem)]/[calc(4/3)]",
-        description: "text-base",
-    },
 };
 
 export interface ProjectCardProps {
@@ -94,7 +86,6 @@ export function ProjectCard({
 }: ProjectCardProps) {
     const t = copy[locale];
     const look = VARIANTS[variant];
-    const confidential = variant === "confidential";
     const label = linkLabel ?? t.open;
     const picture = image && {
         src: image,
@@ -106,13 +97,9 @@ export function ProjectCard({
 
     return (
         <article className={`group ${look.card}`}>
-            {(image || photoPending || confidential) && (
+            {(image || photoPending) && (
                 <div className={`relative overflow-hidden ${photoPending ? "" : "bg-panel"} ${look.plate} ${mirrored ? "md:order-last" : ""} ${watched ? "watched" : ""}`}>
-                    {confidential ? (
-                        <div className="absolute inset-0 grid place-items-center p-6">
-                            <p className="bg-ground px-3 py-2 text-center text-base">{storyCopy[locale].confidentialNotice}</p>
-                        </div>
-                    ) : photoPending ? (
+                    {photoPending ? (
                         <div className="sheet on-paper absolute inset-0 flex items-end p-3 md:p-6">
                             <p className="text-base text-ink-soft">{storyCopy[locale].photoPending}</p>
                         </div>
