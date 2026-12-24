@@ -20,7 +20,7 @@ Most developer portfolios claim broad full-stack competence. This site claims th
 
 ## Operating Context
 
-Static-exported site built with Next.js 16, TypeScript, and Tailwind CSS v4, deployed to GitHub Pages (behind Cloudflare) via GitHub Actions. Content is hand-edited source, no CMS; only the documents on /med-research-mcp are fetched from that project's repository before a build. SimpleAnalytics for traffic. Performance is part of the identity: the site must stay a static export. Client JavaScript is the Next.js/React runtime (about 140 KB gzipped per page) plus a handful of small client components (the collage on the first screen and the folded room at the end are CSS, with a few lines of script for the dial and the pointer); nothing beyond that ships without a reason.
+Static-exported site built with Next.js 16, TypeScript, and Tailwind CSS v4, deployed to GitHub Pages (behind Cloudflare) via GitHub Actions. Content is hand-edited source, no CMS; only the documents on /med-research-mcp are fetched from that project's repository during the build. SimpleAnalytics for traffic. Performance is part of the identity: the site must stay a static export. Client JavaScript is the Next.js/React runtime (about 140 KB gzipped per page) plus a handful of small client components (the collage on the first screen and the folded room at the end are CSS, with a few lines of script for the dial and the pointer); nothing beyond that ships without a reason.
 
 ## Capabilities and Constraints
 

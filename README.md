@@ -34,10 +34,11 @@ npm install
 npm run build
 ```
 
-The build needs a connection to GitHub: it first fetches the READMEs and agent
+The build needs a connection to GitHub: Next.js fetches the READMEs and agent
 skills shown on [/med-research-mcp](https://emilkrebs.dev/med-research-mcp/) from
-[their repository](https://github.com/emilkrebs/med-research-mcp). They are not
-committed here. A daily build on GitHub Actions publishes changes made there.
+[their repository](https://github.com/emilkrebs/med-research-mcp) while it
+prerenders the page. They are not committed here. A daily build on GitHub Actions
+publishes changes made there.
 
 ## For developers
 
@@ -45,12 +46,13 @@ committed here. A daily build on GitHub Actions publishes changes made there.
 npm run dev
 ```
 
-This fetches the med-research-mcp documents only when they are missing, so it
-works offline once they are there. `npm run build:docs` renews them.
+The med-research-mcp page fetches its documents when it is opened. After that it
+also opens offline, from the cache in `.next`, except on a hard refresh. GitHub
+allows 60 of these requests an hour without a token; set `GITHUB_TOKEN` if that is
+not enough.
 
 The demo recordings on that page are committed. When they change, run
-`npm run build:docs -- --media`, which takes about a minute, and commit the
-result.
+`npm run update:demo`, which takes about a minute, and commit the result.
 
 ## Generative-engine optimisation
 
