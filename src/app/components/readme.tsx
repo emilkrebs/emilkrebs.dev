@@ -6,17 +6,17 @@ import { AlertLabel, DocHeading, PROSE, PROSE_MEASURE } from "./project-layout";
 import { SmartLink } from "./smart-link";
 
 /**
- * Renders the vendored GitHub-flavoured project documents (the READMEs and
+ * Renders the fetched GitHub-flavoured project documents (the READMEs and
  * the SKILL.md files) as sections of this site: GFM tables and alerts, raw
- * HTML, GitHub heading slugs, links pinned to the vendored SHA. The transforms
+ * HTML, GitHub heading slugs, links pinned to the fetched SHA. The transforms
  * live in lib/rehype-project-doc.ts.
  *
  * rehype-raw widens what the renderer accepts. That is acceptable only because
- * the input is a vendored copy of our own repo at a pinned SHA
- * (scripts/sync-project.mjs): never point it at a URL, a PR branch or a fork.
+ * the input is the main branch of our own repo, fetched during the build at one
+ * commit (lib/med-research-docs.ts): never point it at a PR branch, a fork or
+ * someone else's repo.
  */
 
-const PROVENANCE = /^<!-- vendored from [^\n]*-->\n/;
 const FRONTMATTER = /^---\n([\s\S]*?)\n---\n/;
 const CENTERED_BLOCK = /<p align="center">([\s\S]*?)<\/p>/g;
 const ANCHOR_LINK = /<a href="(#[^"]+)">([^<]+)<\/a>/g;
@@ -29,8 +29,7 @@ const ANCHOR_LINK = /<a href="(#[^"]+)">([^<]+)<\/a>/g;
  * then keeps the line in the body as a fallback.
  */
 export function parseContents(content: string): { href: string; label: string }[] {
-    const text = content.replace(PROVENANCE, "");
-    for (const block of text.matchAll(CENTERED_BLOCK)) {
+    for (const block of content.matchAll(CENTERED_BLOCK)) {
         const inner = block[1];
         if (/<img/i.test(inner)) continue;
         const links = [...inner.matchAll(ANCHOR_LINK)].map((match) => ({
@@ -42,13 +41,12 @@ export function parseContents(content: string): { href: string; label: string }[
     return [];
 }
 
-/** The vendored SKILL.md split into its frontmatter description and body. */
+/** The fetched SKILL.md split into its frontmatter description and body. */
 export function parseSkill(content: string): { description: string; body: string } {
-    const text = content.replace(PROVENANCE, "");
-    const match = FRONTMATTER.exec(text);
-    if (!match) return { description: "", body: text };
+    const match = FRONTMATTER.exec(content);
+    if (!match) return { description: "", body: content };
     const description = /^description:[ \t]*(.*)$/m.exec(match[1])?.[1] ?? "";
-    return { description, body: text.slice(match[0].length) };
+    return { description, body: content.slice(match[0].length) };
 }
 
 /** The document link style, shared with the authored record copy on /healthstack. */
@@ -127,7 +125,7 @@ const components = {
 };
 
 interface ReadmeProps {
-    /** Vendored markdown, provenance comment included. */
+    /** The document as fetched. */
     content: string;
     sha: string;
     /** The page head carries the contents line (see parseContents). */
@@ -143,7 +141,7 @@ export function Readme({ content, sha, liftContents }: ReadmeProps) {
                 rehypePlugins={[rehypeRaw, [rehypeProjectDoc, { sha, mode: "readme", liftContents }]]}
                 components={components}
             >
-                {content.replace(PROVENANCE, "")}
+                {content}
             </Markdown>
         </div>
     );

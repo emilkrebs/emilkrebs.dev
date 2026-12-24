@@ -34,11 +34,23 @@ npm install
 npm run build
 ```
 
+The build needs a connection to GitHub: Next.js fetches the READMEs and agent
+skills shown on [/med-research-mcp](https://emilkrebs.dev/med-research-mcp/) from
+[their repository](https://github.com/emilkrebs/med-research-mcp) while it
+prerenders the page. They are not committed here. A change there goes live with
+the next deploy; to publish it right away, run the deploy workflow by hand:
+`gh workflow run static.yml`.
+
 ## For developers
 
 ```
 npm run dev
 ```
+
+The med-research-mcp page fetches its documents when it is opened. After that it
+also opens offline, from the cache in `.next`, except on a hard refresh. GitHub
+allows 60 of these requests an hour without a token; set `GITHUB_TOKEN` if that is
+not enough.
 
 ## Generative-engine optimisation
 

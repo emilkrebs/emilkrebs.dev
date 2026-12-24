@@ -172,7 +172,7 @@ interface PageSectionProps {
     children: ReactNode;
 }
 
-/** The heading of every section of a project page, authored or vendored. */
+/** The heading of every section of a project page, authored or fetched. */
 export function DocHeading({ id, children }: { id?: string; children?: ReactNode }) {
     return <h2 id={id} className="display doc-heading">{children}</h2>;
 }

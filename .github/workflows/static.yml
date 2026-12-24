@@ -5,7 +5,8 @@ on:
   push:
     branches: ["main"]
   pull_request:
-  # Allows you to run this workflow manually from the Actions tab
+  # Allows you to run this workflow manually from the Actions tab, for example to
+  # publish a change in the med-research-mcp documents, which the build fetches
   workflow_dispatch:
 
 permissions:
@@ -29,36 +30,19 @@ jobs:
       # cuts.css is generated from art/cities: fails when one was changed without the other
       - name: Check generated cuts
         run: node art/cuts.mjs && git diff --exit-code src/app/city/cuts.css
-      # next build also type-checks the project
+      # next build also type-checks the project. It fetches the med-research-mcp
+      # documents and fails when GitHub cannot be reached; the site then stays as
+      # it was. The token raises the API limit, which shared runners exhaust
+      # without one.
       - name: Build
         run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Upload artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: "./out"
-
-  # Audit only: checks the vendored med-research-mcp content against upstream.
-  # Its own job, allowed to fail, so a rate-limited or drifted upstream can
-  # never block the build or deploy. Real drift is cleared by re-running
-  # scripts/sync-project.mjs and committing; the build itself stays network-free.
-  vendored-content:
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Check vendored project content
-        run: node scripts/sync-project.mjs --check
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
 
   deploy:
     needs: build
