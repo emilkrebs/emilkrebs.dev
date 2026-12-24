@@ -16,7 +16,6 @@ export type {
     Locale,
     LocaleSwitcherCopy,
     MetaCopy,
-    PreviewConsentCopy,
     ProjectCopy,
     ProjectPageCopy,
     StoryCopy,

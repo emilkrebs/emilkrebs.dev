@@ -57,7 +57,6 @@
     "storyLink": "Earlier projects, and how it started at ten, are in the story",
     "open": "Open",
     "privateLabel": "Private",
-    "previewTitleSuffix": " preview",
     "screenshotAltSuffix": " screenshot",
     "flagships": [
         {
@@ -114,10 +113,6 @@
             "linkLabel": "Source on GitHub"
         }
     ],
-    "consent": {
-        "notice": "The preview loads a third-party site with its own scripts.",
-        "load": "Load preview"
-    },
     "externalNotice": {
         "closeNoticeAria": "Close notice",
         "heading": "Testing notice",

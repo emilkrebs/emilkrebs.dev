@@ -25,8 +25,6 @@ interface ProjectBase {
     tags: string[];
     /** One picture, or one per language where it shows this site's own page. */
     image?: string | Record<Locale, string>;
-    /** A third-party live page, loaded on click over the image. */
-    preview?: string;
     /** The one language whose page lays eyes on the image. */
     watched?: Locale;
     notice?: boolean;
@@ -86,7 +84,6 @@ const PROJECT_BASE: ProjectBase[] = [
         href: "https://langium.org/showcase/",
         tags: ["Langium", "TypeScript", "DSLs"],
         image: "/pictures/langium-minilogo.webp",
-        preview: "https://langium.org/showcase/minilogo/",
     },
     {
         id: "this-site",
@@ -246,7 +243,6 @@ function ProjectEntry({ project, locale, sizes, flagship, mirrored }: ProjectEnt
             href={href}
             notice={project.notice}
             image={image}
-            preview={project.preview}
             watched={project.watched === locale}
             linkLabel={project.linkLabel}
             extraLink={

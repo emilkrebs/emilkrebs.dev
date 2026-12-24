@@ -67,7 +67,6 @@
     "storyLink": "更早的项目，以及 10 岁时的起点，都在故事里",
     "open": "打开",
     "privateLabel": "私有",
-    "previewTitleSuffix": " 预览",
     "screenshotAltSuffix": " 截图",
     "flagships": [
         {
@@ -124,10 +123,6 @@
             "linkLabel": "在 GitHub 查看源代码"
         }
     ],
-    "consent": {
-        "notice": "预览将加载包含自身脚本的第三方网站。",
-        "load": "加载预览"
-    },
     "externalNotice": {
         "closeNoticeAria": "关闭提示",
         "heading": "测试提示",

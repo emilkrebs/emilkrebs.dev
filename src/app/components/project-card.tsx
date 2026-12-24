@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ExternalNotice } from "./external-notice";
-import { PreviewConsent } from "./preview-consent";
 import { SmartLink } from "./smart-link";
 import { StatusLabel, TagLine } from "./tag";
 import { Watched } from "./watched";
@@ -60,8 +59,6 @@ export interface ProjectCardProps {
     notice?: boolean;
     status?: string;
     image?: string;
-    /** A third-party live page, loaded only on click; the image stays visible until then. */
-    preview?: string;
     /** Eyes lie on the image until a visitor points at the card. */
     watched?: boolean;
     /** Names the link's destination; falls back to the generic "Open". */
@@ -85,7 +82,6 @@ export function ProjectCard({
     notice,
     status,
     image,
-    preview,
     watched,
     linkLabel,
     extraLink,
@@ -107,21 +103,12 @@ export function ProjectCard({
 
     return (
         <article className={`group ${look.card}`}>
-            {(preview || image || confidential) && (
+            {(image || confidential) && (
                 <div className={`relative overflow-hidden bg-panel ${look.plate} ${mirrored ? "md:order-last" : ""} ${watched ? "watched" : ""}`}>
                     {confidential ? (
                         <div className="absolute inset-0 grid place-items-center p-6">
                             <p className="bg-ground px-3 py-2 text-center text-base">{storyCopy[locale].confidentialNotice}</p>
                         </div>
-                    ) : preview ? (
-                        <PreviewConsent
-                            src={preview}
-                            title={`${name}${t.previewTitleSuffix}`}
-                            backdrop={image}
-                            backdropAlt={`${name}${t.screenshotAltSuffix}`}
-                            copy={t.consent}
-                            sizes={sizes}
-                        />
                     ) : picture && (
                         <>
                             <Image {...picture} alt={`${name}${t.screenshotAltSuffix}`} />

@@ -5,11 +5,6 @@ export interface LocaleSwitcherCopy {
     aria: string;
 }
 
-export interface PreviewConsentCopy {
-    notice: string;
-    load: string;
-}
-
 export interface ExternalNoticeCopy {
     closeNoticeAria: string;
     heading: string;
@@ -113,11 +108,9 @@ export interface LandingCopy {
     storyLink: string;
     open: string;
     privateLabel: string;
-    previewTitleSuffix: string;
     screenshotAltSuffix: string;
     flagships: ProjectCopy[];
     projects: ProjectCopy[];
-    consent: PreviewConsentCopy;
     externalNotice: ExternalNoticeCopy;
     contact: { heading: string; lead: string };
     jsonLd: {
