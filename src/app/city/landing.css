@@ -206,23 +206,11 @@
 
 /* ---------- How each city's pictures lie in What I do and Work: the rules below only read this ----------
    Work is a grid. --work-words is its first row, down to where the tall tower begins, and --work-rise the height by
-   which that tower overtops the rest. */
+   which that tower overtops the rest. Work shows Kiel in every language, so only Kiel sets these and --town-*. */
 
 [data-city="kiel"] {
     --work-words: calc(4rem + 8.6vw); /* the tower climbs in steps, so its roof may begin beside the heading */
     --work-rise: calc(20vw - 1.5rem);
-}
-
-[data-city="qingdao"] {
-    --work-words: 8rem;
-    --work-rise: calc(22.5vw - 1.5rem);
-}
-
-/* From here on the heading would reach Qingdao's tower, so the tower starts below it. */
-@media (width >= 115rem) {
-    [data-city="qingdao"] {
-        --work-words: 17.5rem;
-    }
 }
 
 /* Here the words begin in the middle of the page: Kiel's tower moves out of their way. */
@@ -244,8 +232,6 @@
     }
 
     [data-city="qingdao"] {
-        --town-width: 220vw;
-        --town-left: -57vw;
         --water-width: 195vw;
         --water-left: calc(-95vw - var(--gutter) - 0.4rem); /* the pavilion at the end of the pier */
     }

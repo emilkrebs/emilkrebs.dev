@@ -26,10 +26,10 @@ This site contains links to external websites over which we have no control. The
 
 ## Photo credits
 
-The city on the English pages is Kiel, the one on the Chinese pages is Qingdao. Emil Krebs photographed both in 2026. The hand, the television and the eyes are found pictures. All of them were cropped, cut out, or printed in black and white for this site.
+The city on the English pages is Kiel, the one on the Chinese pages is Qingdao, except for the TypeFox office, which is in Kiel. Emil Krebs photographed both in 2026. The hand, the television and the eyes are found pictures. All of them were cropped, cut out, or printed in black and white for this site.
 
 - Kiel: the tower block of Kiel University, a brick building at the science park, the quay and its railing at night and at dawn, the promenade, the harbour at night, the TypeFox office at the harbour, and the view from it to the bridge. Photographs by Emil Krebs, © 2026, all rights reserved.
-- Qingdao: the city under the Laoshan mountains, the walkway on the shore, the towers at dusk, the skyline from the water, the stairs to the metro, and Zhanqiao pier at night. Photographs by Emil Krebs, © 2026, all rights reserved.
+- Qingdao: the city under the Laoshan mountains, the walkway on the shore, the towers at dusk, the stairs to the metro, and Zhanqiao pier at night. Photographs by Emil Krebs, © 2026, all rights reserved.
 - Hand: [La main de Madame Hugo](https://commons.wikimedia.org/wiki/File:Auguste_Vacquerie_-_La_main_de_Madame_Hugo_-_Google_Art_Project.jpg) by Auguste Vacquerie, about 1853, public domain.
 - Eyes: [Scherzo di Follia](https://www.metmuseum.org/art/collection/search/285608) by Pierre-Louis Pierson, 1861-67, The Metropolitan Museum of Art, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 - Television: [Vintage television](https://www.rawpixel.com/image/5904973/vintage-television-free-public-domain-cc0-photo) from rawpixel, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).

@@ -21,8 +21,9 @@ The scripts run from the repository root with `node`.
 
 # Photographs
 
-The cities are Kiel (the English pages) and Qingdao (the Chinese ones) in
-Emil's own photographs, taken with a phone in 2026.
+The cities are Kiel (the English pages) and Qingdao (the Chinese ones, except
+for the TypeFox office in Kiel) in Emil's own photographs, taken with a phone
+in 2026.
 `art/source` is not in the repository: the originals are his, and they carry
 the time, the place and the device they were taken with. The scripts drop all
 of it, so only the printed results are published, and a build never needs the
@@ -54,7 +55,6 @@ commercial use and changes.
 | `qingdao/city.jpg` | The city under the Laoshan mountains | © Emil Krebs |
 | `qingdao/metro.jpg` | Stairs into the metro | © Emil Krebs |
 | `qingdao/towers.jpg` | Towers behind the beach at dusk | © Emil Krebs |
-| `qingdao/skyline.jpg` | The skyline from the water | © Emil Krebs |
 | `qingdao/shore.jpg` | The walkway on the shore | © Emil Krebs |
 | `qingdao/pier.jpg` | Zhanqiao pier at night | © Emil Krebs |
 | `portrait.png` | Emil, cut out by hand in Affinity, the empty margin trimmed off | © Emil Krebs |
