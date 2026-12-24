@@ -1,15 +1,14 @@
-import { readFileSync } from "fs";
-import { join } from "path";
 import { ProjectDemo } from "./project-demo";
 import { DocHeading, HeadLink, HeadMeta, JumpRow, PageSection, PROSE, PROSE_MEASURE, ProjectHero, ProjectShell, type HeadExit } from "./project-layout";
 import { parseSkill, parseContents, Readme, SkillBody } from "./readme";
 import { copy, type Locale, type ProjectPageCopy } from "../lib/i18n";
+import { getMeta, getReadme, getSkill, SKILL_SLUGS, type SkillSlug } from "../lib/med-research-docs";
 import { SHARE_SIZE, type OgImage } from "../lib/metadata";
 
 /**
  * The record page for med-research-mcp, shared by both locales. Everything
- * documentary is fetched at one commit before the build, by
- * scripts/sync-project.mjs; this shell only renders it. No third-party
+ * documentary is fetched at one commit during the build, by
+ * lib/med-research-docs.ts; this shell only renders it. No third-party
  * assets: not even the site analytics script runs here (see
  * components/analytics.tsx).
  *
@@ -27,15 +26,12 @@ import { SHARE_SIZE, type OgImage } from "../lib/metadata";
 const REPO = "emilkrebs/med-research-mcp";
 const REPO_URL = `https://github.com/${REPO}`;
 const PROJECT_NAME = "med-research-mcp";
-const CONTENT_DIR = join(process.cwd(), "src/app/content/med-research-mcp");
 
 const OUTBOUND_LINKS: HeadExit[] = [
     { label: "npm", href: "https://www.npmjs.com/package/med-research-mcp", external: true },
     { label: "GitHub", href: REPO_URL, external: true },
     { label: "ModelScope", href: "https://www.modelscope.cn/mcp/servers/emilkrebs/med-research-mcp", external: true },
 ];
-
-const SKILL_SLUGS = ["med-research", "med-research-ebm", "med-research-setup"] as const;
 
 /** The README's own "Agent skills" heading slug, per locale. */
 const SKILLS_ANCHOR: Record<Locale, string> = {
@@ -48,17 +44,6 @@ const INSTALL_ANCHOR: Record<Locale, string> = {
     en: "install",
     zh: "安装",
 };
-
-const meta: { version: string; license: string; sha: string } = JSON.parse(
-    readFileSync(join(CONTENT_DIR, "meta.json"), "utf8"),
-);
-const readme: Record<Locale, string> = {
-    en: readFileSync(join(CONTENT_DIR, "readme.en.md"), "utf8"),
-    zh: readFileSync(join(CONTENT_DIR, "readme.zh.md"), "utf8"),
-};
-const skillFiles = Object.fromEntries(
-    SKILL_SLUGS.map((slug) => [slug, readFileSync(join(CONTENT_DIR, `skill-${slug}.md`), "utf8")]),
-);
 
 /** The one-sentence lead, shared with the landing card so they cannot drift. */
 export function projectLead(locale: Locale): string {
@@ -77,21 +62,21 @@ export function projectOgImage(locale: Locale): OgImage {
     return { url: OG_IMAGE[locale], ...SHARE_SIZE, alt: projectLead(locale) };
 }
 
-/** Upstream byte size of a fetched SKILL.md (the provenance line is ours). */
 function skillKilobytes(content: string): string {
-    const bytes = Buffer.byteLength(content) - (content.indexOf("\n") + 1);
-    return (bytes / 1000).toFixed(1);
+    return (Buffer.byteLength(content) / 1000).toFixed(1);
 }
 
 interface SkillCardProps {
-    slug: (typeof SKILL_SLUGS)[number];
+    slug: SkillSlug;
+    /** The commit the skill was fetched at. */
+    sha: string;
     description: string;
     t: ProjectPageCopy;
     locale: Locale;
 }
 
-function SkillCard({ slug, description, t, locale }: SkillCardProps) {
-    const content = skillFiles[slug];
+async function SkillCard({ slug, sha, description, t, locale }: SkillCardProps) {
+    const content = await getSkill(slug);
     const frontmatter = parseSkill(content);
     return (
         <article className="sheet skill on-paper min-w-0 md:[&:has(details[open])]:col-span-3">
@@ -121,7 +106,7 @@ function SkillCard({ slug, description, t, locale }: SkillCardProps) {
                             {frontmatter.description}
                         </p>
                     )}
-                    <SkillBody content={content} sha={meta.sha} slug={slug} />
+                    <SkillBody content={content} sha={sha} slug={slug} />
                 </div>
             </details>
             <div className="mt-auto flex items-baseline justify-between gap-x-4 px-6 pb-7">
@@ -140,10 +125,11 @@ function SkillCard({ slug, description, t, locale }: SkillCardProps) {
     );
 }
 
-export function ProjectPage({ locale }: { locale: Locale }) {
+export async function ProjectPage({ locale }: { locale: Locale }) {
     const t = copy[locale].projectPage;
     const lead = projectLead(locale);
-    const contents = parseContents(readme[locale]);
+    const [meta, readme] = await Promise.all([getMeta(), getReadme(locale)]);
+    const contents = parseContents(readme);
     return (
         <ProjectShell
             route="project_med_research"
@@ -164,7 +150,7 @@ export function ProjectPage({ locale }: { locale: Locale }) {
             </PageSection>
 
             <PageSection className="pt-14 md:pt-20">
-                <Readme content={readme[locale]} sha={meta.sha} liftContents={contents.length > 0} />
+                <Readme content={readme} sha={meta.sha} liftContents={contents.length > 0} />
             </PageSection>
 
             <PageSection className="pb-28 md:pb-40">
@@ -175,6 +161,7 @@ export function ProjectPage({ locale }: { locale: Locale }) {
                         <SkillCard
                             key={slug}
                             slug={slug}
+                            sha={meta.sha}
                             description={t.skills.find((skill) => skill.id === slug)?.description ?? ""}
                             t={t}
                             locale={locale}

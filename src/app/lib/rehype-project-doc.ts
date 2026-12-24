@@ -3,7 +3,7 @@ import type { Element, ElementContent, Root, RootContent, Text } from "hast";
 
 /**
  * Build-time transforms that turn the fetched GitHub-flavoured documents
- * (READMEs and SKILL.md files, see scripts/sync-project.mjs) into sections of
+ * (READMEs and SKILL.md files, see med-research-docs.ts) into sections of
  * this site. Runs after rehype-raw, on the hast tree:
  *
  * - readme mode: strips the GitHub listing chrome (centered icon, title,

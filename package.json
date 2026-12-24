@@ -4,12 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "dev:site": "npm run build:docs -- --if-missing && npm run build:images && NEXT_PUBLIC_PLAYGROUND_URL=http://localhost:5199 next dev",
+    "dev:site": "npm run build:images && NEXT_PUBLIC_PLAYGROUND_URL=http://localhost:5199 next dev",
     "dev:playground": "npm --prefix playground run dev",
-    "build": "npm run build:docs && npm run build:playground && npm run build:images && next build",
-    "build:docs": "node scripts/sync-project.mjs",
+    "build": "npm run build:playground && npm run build:images && next build",
     "build:playground": "npm --prefix playground run build",
     "build:images": "node scripts/optimize-images.mjs",
+    "update:demo": "node scripts/update-demo.mjs",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "clean": "rm -rf .next node_modules package-lock.json && npm install"

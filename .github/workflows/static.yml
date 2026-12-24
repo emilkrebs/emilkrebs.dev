@@ -34,10 +34,10 @@ jobs:
       # cuts.css is generated from art/cities: fails when one was changed without the other
       - name: Check generated cuts
         run: node art/cuts.mjs && git diff --exit-code src/app/city/cuts.css
-      # Fetches the med-research-mcp documents first and fails when GitHub cannot
-      # be reached; the site then stays as it was. The token raises the API limit,
-      # which shared runners exhaust without one.
-      # next build also type-checks the project
+      # next build also type-checks the project. It fetches the med-research-mcp
+      # documents and fails when GitHub cannot be reached; the site then stays as
+      # it was. The token raises the API limit, which shared runners exhaust
+      # without one.
       - name: Build
         run: npm run build
         env:

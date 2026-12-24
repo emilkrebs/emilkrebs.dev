@@ -7,7 +7,7 @@ import type { Locale } from "../lib/i18n";
  * made the strongest asset on the page behave like a leaked video. DESIGN.md
  * > Motion carries this as a scoped exception for record pages.
  *
- * Ships as animated WebP (scripts/sync-project.mjs re-encodes the upstream GIF
+ * Ships as animated WebP (scripts/update-demo.mjs re-encodes the upstream GIF
  * at 1120px, about a third of the bytes). It lives under public/media rather
  * than public/pictures on purpose: the responsive-image pipeline scans
  * pictures/ and would render four unused variants of an animation. A plain img
