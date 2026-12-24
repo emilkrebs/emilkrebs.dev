@@ -59,6 +59,8 @@ export interface ProjectCardProps {
     notice?: boolean;
     status?: string;
     image?: string;
+    /** No photo yet: a blank sheet says so where the image will be. */
+    photoPending?: boolean;
     /** Eyes lie on the image until a visitor points at the card. */
     watched?: boolean;
     /** Names the link's destination; falls back to the generic "Open". */
@@ -82,6 +84,7 @@ export function ProjectCard({
     notice,
     status,
     image,
+    photoPending,
     watched,
     linkLabel,
     extraLink,
@@ -103,11 +106,15 @@ export function ProjectCard({
 
     return (
         <article className={`group ${look.card}`}>
-            {(image || confidential) && (
-                <div className={`relative overflow-hidden bg-panel ${look.plate} ${mirrored ? "md:order-last" : ""} ${watched ? "watched" : ""}`}>
+            {(image || photoPending || confidential) && (
+                <div className={`relative overflow-hidden ${photoPending ? "" : "bg-panel"} ${look.plate} ${mirrored ? "md:order-last" : ""} ${watched ? "watched" : ""}`}>
                     {confidential ? (
                         <div className="absolute inset-0 grid place-items-center p-6">
                             <p className="bg-ground px-3 py-2 text-center text-base">{storyCopy[locale].confidentialNotice}</p>
+                        </div>
+                    ) : photoPending ? (
+                        <div className="sheet on-paper absolute inset-0 flex items-end p-3 md:p-6">
+                            <p className="text-base text-ink-soft">{storyCopy[locale].photoPending}</p>
                         </div>
                     ) : picture && (
                         <>

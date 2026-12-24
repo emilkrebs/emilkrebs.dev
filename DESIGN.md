@@ -131,7 +131,7 @@ English is the default and fallback language at `/`. zh-CN variants of the landi
 - **confidential-card:** real NDA work. A blank, dark plate with one line saying why. No image, no link, the action line reads "Private". Never invented clients.
 - **status-label:** a small red square and a word in ink-soft, beside the name, only for a real state (Preview, Concept, Active). It never pulses.
 - **event-list:** one line per event on the story's timeline: date, name, then place and role in ink-soft. Month precision. No photos, no logos.
-- **placeholder plate:** a blank white sheet, "Screenshot pending" and the plate's name, until a real screenshot is supplied. The frame never lies.
+- **placeholder plate:** a blank white sheet, "Screenshot pending" and the plate's name, until a real screenshot is supplied. The frame never lies. On a project card it reads "Photo pending" without the name, which stands beside it (`photoPending` on a story card).
 - **dialog:** the testing notice and the WeChat card share `dialog.tsx`: focus moves in, stays in, Escape closes, focus returns. Each is a cut sheet of white paper.
 - **crab-sprite:** the easter egg (`src/app/components/crab-sprite.tsx`), because Krebs is German for crab. The only pixel art left on the site, small, at the edge of the footer's paper. Inert until touched: hover blinks, a click waves, then the arrow keys walk it sideways; Escape or 20 idle seconds sit it down. `aria-hidden`, never in the tab order. Under reduced motion a click shows one still frame. Source and sheet contract: `art/README.md`.
 

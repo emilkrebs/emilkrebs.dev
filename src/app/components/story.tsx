@@ -92,6 +92,8 @@ interface ShowcaseProps {
     /** Comma-separated. */
     tags?: string;
     image?: string;
+    /** Until there is a photo to pass as `image`. */
+    photoPending?: boolean;
     /** One of the small early projects. */
     compact?: boolean;
     /** Work under NDA. */

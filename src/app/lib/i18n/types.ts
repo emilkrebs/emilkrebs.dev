@@ -47,6 +47,7 @@ export interface StoryCopy {
     description: string;
     contents: string;
     confidentialNotice: string;
+    photoPending: string;
     events: string;
     waterkant: { place: string; role: string };
 }
