@@ -37,8 +37,9 @@ npm run build
 The build needs a connection to GitHub: Next.js fetches the READMEs and agent
 skills shown on [/med-research-mcp](https://emilkrebs.dev/med-research-mcp/) from
 [their repository](https://github.com/emilkrebs/med-research-mcp) while it
-prerenders the page. They are not committed here. A daily build on GitHub Actions
-publishes changes made there.
+prerenders the page. They are not committed here. A change there goes live with
+the next deploy; to publish it right away, run the deploy workflow by hand:
+`gh workflow run static.yml`.
 
 ## For developers
 
