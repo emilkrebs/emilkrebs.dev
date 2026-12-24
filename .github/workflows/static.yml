@@ -1,10 +1,15 @@
-# Builds and lints every pull request; deploys main to GitHub Pages.
+# Builds and lints every pull request; deploys main to GitHub Pages, on every
+# push and once a day.
 name: Deploy to GH-Pages
 
 on:
   push:
     branches: ["main"]
   pull_request:
+  # The build fetches the med-research-mcp documents, and a change there does not
+  # trigger a build here. Off the full hour, when GitHub delays scheduled runs.
+  schedule:
+    - cron: "43 3 * * *"
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
