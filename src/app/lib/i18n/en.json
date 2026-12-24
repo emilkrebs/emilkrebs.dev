@@ -149,7 +149,6 @@
         "title": "My Story",
         "description": "The personal journey, background, and software engineering philosophy of Emil Krebs.",
         "contents": "Contents",
-        "photoPending": "Photo pending",
         "events": "Events",
         "waterkant": { "place": "Kiel", "role": "Attendee" }
     },

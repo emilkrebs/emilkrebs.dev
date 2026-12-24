@@ -159,7 +159,6 @@
         "title": "我的故事",
         "description": "Emil Krebs 的个人经历、成长背景与软件工程理念。",
         "contents": "目录",
-        "photoPending": "照片待补",
         "events": "活动",
         "waterkant": { "place": "基尔", "role": "参会者" }
     },

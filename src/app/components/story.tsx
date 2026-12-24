@@ -92,8 +92,8 @@ interface ShowcaseProps {
     /** Comma-separated. */
     tags?: string;
     image?: string;
-    /** Until there is a photo to pass as `image`. */
-    photoPending?: boolean;
+    /** What the image shows, where it is not a screenshot. */
+    imageAlt?: string;
     /** One of the small early projects. */
     compact?: boolean;
     locale?: Locale;

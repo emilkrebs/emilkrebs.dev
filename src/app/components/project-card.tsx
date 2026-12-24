@@ -3,7 +3,7 @@ import { ExternalNotice } from "./external-notice";
 import { SmartLink } from "./smart-link";
 import { StatusLabel, TagLine } from "./tag";
 import { Watched } from "./watched";
-import { copy, storyCopy, type Locale } from "../lib/i18n";
+import { copy, type Locale } from "../lib/i18n";
 
 /** The looks a card can have. Each owns its sizes, so no page restyles a card from outside. */
 const VARIANTS = {
@@ -51,8 +51,8 @@ export interface ProjectCardProps {
     notice?: boolean;
     status?: string;
     image?: string;
-    /** No photo yet: a blank sheet says so where the image will be. */
-    photoPending?: boolean;
+    /** What the image shows, where it is not a screenshot. */
+    imageAlt?: string;
     /** Eyes lie on the image until a visitor points at the card. */
     watched?: boolean;
     /** Names the link's destination; falls back to the generic "Open". */
@@ -76,7 +76,7 @@ export function ProjectCard({
     notice,
     status,
     image,
-    photoPending,
+    imageAlt,
     watched,
     linkLabel,
     extraLink,
@@ -97,21 +97,13 @@ export function ProjectCard({
 
     return (
         <article className={`group ${look.card}`}>
-            {(image || photoPending) && (
-                <div className={`relative overflow-hidden ${photoPending ? "" : "bg-panel"} ${look.plate} ${mirrored ? "md:order-last" : ""} ${watched ? "watched" : ""}`}>
-                    {photoPending ? (
-                        <div className="sheet on-paper absolute inset-0 flex items-end p-3 md:p-6">
-                            <p className="text-base text-ink-soft">{storyCopy[locale].photoPending}</p>
-                        </div>
-                    ) : picture && (
-                        <>
-                            <Image {...picture} alt={`${name}${t.screenshotAltSuffix}`} />
-                            {watched && (
-                                <Watched>
-                                    <Image {...picture} alt="" />
-                                </Watched>
-                            )}
-                        </>
+            {picture && (
+                <div className={`relative overflow-hidden bg-panel ${look.plate} ${mirrored ? "md:order-last" : ""} ${watched ? "watched" : ""}`}>
+                    <Image {...picture} alt={imageAlt ?? `${name}${t.screenshotAltSuffix}`} />
+                    {watched && (
+                        <Watched>
+                            <Image {...picture} alt="" />
+                        </Watched>
                     )}
                 </div>
             )}
