@@ -8,9 +8,10 @@ import { SHARE_SIZE, type OgImage } from "../lib/metadata";
 
 /**
  * The record page for med-research-mcp, shared by both locales. Everything
- * documentary is vendored at a pinned SHA by scripts/sync-project.mjs; this
- * shell only renders it. No third-party assets: not even the site analytics
- * script runs here (see components/analytics.tsx).
+ * documentary is fetched at one commit before the build, by
+ * scripts/sync-project.mjs; this shell only renders it. No third-party
+ * assets: not even the site analytics script runs here (see
+ * components/analytics.tsx).
  *
  * One document, one heading system: the README's own h2s are the page's
  * sections, so the page carries no "DEMO"/"README" wrapper labels on top
@@ -76,7 +77,7 @@ export function projectOgImage(locale: Locale): OgImage {
     return { url: OG_IMAGE[locale], ...SHARE_SIZE, alt: projectLead(locale) };
 }
 
-/** Upstream byte size of a vendored SKILL.md (the provenance line is ours). */
+/** Upstream byte size of a fetched SKILL.md (the provenance line is ours). */
 function skillKilobytes(content: string): string {
     const bytes = Buffer.byteLength(content) - (content.indexOf("\n") + 1);
     return (bytes / 1000).toFixed(1);

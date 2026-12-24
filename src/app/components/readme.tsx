@@ -6,17 +6,18 @@ import { AlertLabel, DocHeading, PROSE, PROSE_MEASURE } from "./project-layout";
 import { SmartLink } from "./smart-link";
 
 /**
- * Renders the vendored GitHub-flavoured project documents (the READMEs and
+ * Renders the fetched GitHub-flavoured project documents (the READMEs and
  * the SKILL.md files) as sections of this site: GFM tables and alerts, raw
- * HTML, GitHub heading slugs, links pinned to the vendored SHA. The transforms
+ * HTML, GitHub heading slugs, links pinned to the fetched SHA. The transforms
  * live in lib/rehype-project-doc.ts.
  *
  * rehype-raw widens what the renderer accepts. That is acceptable only because
- * the input is a vendored copy of our own repo at a pinned SHA
- * (scripts/sync-project.mjs): never point it at a URL, a PR branch or a fork.
+ * the input is the main branch of our own repo, fetched before the build at one
+ * commit (scripts/sync-project.mjs): never point it at a PR branch, a fork or
+ * someone else's repo.
  */
 
-const PROVENANCE = /^<!-- vendored from [^\n]*-->\n/;
+const PROVENANCE = /^<!-- fetched from [^\n]*-->\n/;
 const FRONTMATTER = /^---\n([\s\S]*?)\n---\n/;
 const CENTERED_BLOCK = /<p align="center">([\s\S]*?)<\/p>/g;
 const ANCHOR_LINK = /<a href="(#[^"]+)">([^<]+)<\/a>/g;
@@ -42,7 +43,7 @@ export function parseContents(content: string): { href: string; label: string }[
     return [];
 }
 
-/** The vendored SKILL.md split into its frontmatter description and body. */
+/** The fetched SKILL.md split into its frontmatter description and body. */
 export function parseSkill(content: string): { description: string; body: string } {
     const text = content.replace(PROVENANCE, "");
     const match = FRONTMATTER.exec(text);
@@ -127,7 +128,7 @@ const components = {
 };
 
 interface ReadmeProps {
-    /** Vendored markdown, provenance comment included. */
+    /** Fetched markdown, provenance comment included. */
     content: string;
     sha: string;
     /** The page head carries the contents line (see parseContents). */

@@ -2,7 +2,7 @@ import GithubSlugger from "github-slugger";
 import type { Element, ElementContent, Root, RootContent, Text } from "hast";
 
 /**
- * Build-time transforms that turn the vendored GitHub-flavoured documents
+ * Build-time transforms that turn the fetched GitHub-flavoured documents
  * (READMEs and SKILL.md files, see scripts/sync-project.mjs) into sections of
  * this site. Runs after rehype-raw, on the hast tree:
  *
@@ -14,7 +14,7 @@ import type { Element, ElementContent, Root, RootContent, Text } from "hast";
  * - headings get GitHub-style slugs so the README's #install, #privacy and
  *   #medical-disclaimer anchors resolve; skill headings are demoted one level
  *   (the page owns the h1) and prefixed so the three documents' ids stay apart;
- * - links to the repo's blob/tree at main are pinned to the vendored SHA, and
+ * - links to the repo's blob/tree at main are pinned to the fetched SHA, and
  *   relative links resolve against GitHub at that SHA;
  * - any image that survives is dropped: the page serves no third-party assets.
  */
@@ -24,7 +24,7 @@ const REPO_BLOB_MAIN = /^https?:\/\/github\.com\/emilkrebs\/med-research-mcp\/(b
 const ALERT_MARKER = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*\r?\n?/;
 
 export interface ProjectDocOptions {
-    /** The commit the document was vendored at; links are pinned to it. */
+    /** The commit the document was fetched at; links are pinned to it. */
     sha: string;
     mode: "readme" | "skill";
     /** Skill mode: prefix for heading ids, unique per skill. */
