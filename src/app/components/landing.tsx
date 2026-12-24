@@ -83,7 +83,7 @@ const PROJECT_BASE: ProjectBase[] = [
         id: "langium-showcase",
         href: "https://langium.org/showcase/",
         tags: ["Langium", "TypeScript", "DSLs"],
-        image: "/pictures/langium-minilogo.webp",
+        image: "/pictures/langium-showcase.webp",
     },
     {
         id: "this-site",
