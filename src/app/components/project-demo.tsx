@@ -7,11 +7,15 @@ import type { Locale } from "../lib/i18n";
  * made the strongest asset on the page behave like a leaked video. DESIGN.md
  * > Motion carries this as a scoped exception for record pages.
  *
- * Ships as animated WebP (scripts/update-demo.mjs re-encodes the upstream GIF
- * at 1120px, about a third of the bytes). It lives under public/media rather
- * than public/pictures on purpose: the responsive-image pipeline scans
- * pictures/ and would render four unused variants of an animation. A plain img
- * keeps it out of that pipeline and out of next/image.
+ * Ships as animated WebP, about a third of the bytes of the GIF in the
+ * project's repository (docs/media). Converted by hand with sharp: animated,
+ * resized to 1120px (the page's widest content column), WebP quality 55,
+ * effort 6.
+ *
+ * It lives under public/media rather than public/pictures on purpose: the
+ * responsive-image pipeline scans pictures/ and would render four unused
+ * variants of an animation. A plain img keeps it out of that pipeline and out
+ * of next/image.
  */
 const DEMO: Record<Locale, string> = {
     en: "/media/med-research-mcp/med-research-mcp-demo.webp",

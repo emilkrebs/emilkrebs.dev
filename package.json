@@ -9,7 +9,6 @@
     "build": "npm run build:playground && npm run build:images && next build",
     "build:playground": "npm --prefix playground run build",
     "build:images": "node scripts/optimize-images.mjs",
-    "update:demo": "node scripts/update-demo.mjs",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "clean": "rm -rf .next node_modules package-lock.json && npm install"

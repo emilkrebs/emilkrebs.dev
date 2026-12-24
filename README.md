@@ -52,9 +52,6 @@ also opens offline, from the cache in `.next`, except on a hard refresh. GitHub
 allows 60 of these requests an hour without a token; set `GITHUB_TOKEN` if that is
 not enough.
 
-The demo recordings on that page are committed. When they change, run
-`npm run update:demo`, which takes about a minute, and commit the result.
-
 ## Generative-engine optimisation
 
 The static export publishes [llms.txt](./public/llms.txt) without a route handler.
