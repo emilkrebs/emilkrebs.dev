@@ -36,7 +36,7 @@
     "strengths": [
         {
             "title": "Developer tooling",
-            "proof": "At TypeFox I build VS Code extensions, Langium DSLs, language servers on the LSP, and the IDEs around them. The Healthstack language runs its own language server in your browser."
+            "proof": "At TypeFox I build VS Code extensions, Langium DSLs, language servers on the LSP, and the IDEs around them. Healthstack's language server runs in your browser."
         },
         {
             "title": "Products and frontend",
@@ -44,7 +44,7 @@
         },
         {
             "title": "Security & privacy",
-            "proof": "Zero-knowledge encryption in VailNote, phone locking from the watch in WatchLock, and the CSP and security-header middleware I contributed to the Fresh framework."
+            "proof": "Zero-knowledge encryption in VailNote, locking your phone from your watch with WatchLock, and the CSP and security-header middleware I contributed to the Fresh framework."
         },
         {
             "title": "Open source",
@@ -52,7 +52,7 @@
         }
     ],
     "workHeading": "Work",
-    "workBlurb": "Software engineer in a full role since October 2025, on client projects with large, international teams. Before that, an internship at fifteen and a year and a half part-time. Alongside the job, I am studying full-time for a Bachelor's in Computer Science and Sociology at Kiel University.",
+    "workBlurb": "Software engineer in a professional role since October 2025, on client projects with large, international teams. Before that, an internship at fifteen and a year and a half part-time. Alongside the job, I am studying full-time for a Bachelor's in Computer Science and Sociology at Kiel University.",
     "projectsHeading": "Projects",
     "storyLink": "Earlier projects, and how it started at ten, are in the story",
     "open": "Open",
@@ -79,19 +79,19 @@
         {
             "id": "med-research-mcp",
             "name": "Med Research MCP",
-            "description": "Med Research MCP is an MCP server for evidence-graded scientific literature search for AI agents, covering PubMed, Europe PMC, ChinaXiv and RussiaRxiv.",
+            "description": "Med Research MCP is an MCP server that gives AI agents evidence-graded scientific literature search across PubMed, Europe PMC, ChinaXiv and RussiaRxiv.",
             "linkLabel": "Read the Med Research MCP page"
         },
         {
             "id": "vailnote",
             "name": "VailNote",
-            "description": "VailNote is an encrypted note-sharing app with zero-knowledge encryption and self-destructing notes.",
+            "description": "VailNote is a note-sharing app with zero-knowledge encryption and self-destructing notes.",
             "linkLabel": "Open vailnote.com"
         },
         {
             "id": "watchlock",
             "name": "WatchLock",
-            "description": "WatchLock lets you lock your phone with your smartwatch. WearOS and Android, built for personal security.",
+            "description": "WatchLock lets you lock your phone with your smartwatch. Wear OS and Android, built for personal security.",
             "linkLabel": "Source on GitHub"
         },
         {

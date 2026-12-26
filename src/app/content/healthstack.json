@@ -20,7 +20,7 @@
         "id": "the-language",
         "heading": "The language",
         "short": "Language",
-        "body": "Protocols are data, not prose, and the language's type system is written in the language itself: `substance`, `intervention`, `stack`, and `protocol` are user-extendable `type` declarations in `.bio`, not hardcoded in the grammar. The editor below runs the real language server in this tab. Your data never leaves your machine. It opens with a sample that defines its own types, then extends them; the other samples cover a curated supplement library and the live interaction checker.",
+        "body": "Protocols are data, not prose, and the language's type system is written in the language itself: `substance`, `intervention`, `stack`, and `protocol` are user-extensible `type` declarations in `.bio`, not hardcoded in the grammar. The editor below runs the real language server in this tab. Your data never leaves your machine. It opens with a sample that defines its own types, then extends them; the other samples cover a curated supplement library and the live interaction checker.",
         "caption": "Live - .bio language server, running in this tab",
         "openFullScreen": "Open full screen",
         "iframeTitle": ".bio protocol playground",
