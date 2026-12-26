@@ -70,7 +70,7 @@ const PROJECT_BASE: ProjectBase[] = [
     {
         id: "watchlock",
         href: "https://github.com/emilkrebs/WatchLock",
-        tags: ["Kotlin", "Android", "WearOS"],
+        tags: ["Kotlin", "Android", "Wear OS"],
         image: "/pictures/watchlock.webp",
     },
     {
